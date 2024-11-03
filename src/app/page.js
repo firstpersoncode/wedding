@@ -11,13 +11,13 @@ export default function Home() {
     window.scrollTo(0, 0);
   }, []);
 
-  return (
-    <>
-      <ClockSection />
-      <RevealSection />
-      <PanelSection />
-    </>
-  );
+  // return (
+  //   <>
+  //     <ClockSection />
+  //     <RevealSection />
+  //     <PanelSection />
+  //   </>
+  // );
 
   return (
     <ReactLenis
