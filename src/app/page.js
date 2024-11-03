@@ -5,6 +5,9 @@ import ClockSection from '@/components/ClockSection';
 import { Suspense, useEffect } from 'react';
 import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
+import Box from '@mui/material/Box';
+import ShowCaseSection from '@/components/ShowCaseSection';
+import OpeningSection from '@/components/OpeningSection';
 
 export default function Home() {
   useEffect(() => {
@@ -12,11 +15,15 @@ export default function Home() {
   }, []);
 
   // return (
-  //   <>
+  //   <Suspense>
   //     <ClockSection />
-  //     <RevealSection />
+  //     <Box sx={{ height: '100vh' }} />
   //     <PanelSection />
-  //   </>
+  //     <Box sx={{ height: '100vh' }} />
+  //     <RevealSection />
+  //     <Box sx={{ height: '100vh' }} />
+  //     <ShowCaseSection />
+  //   </Suspense>
   // );
 
   return (
@@ -30,8 +37,12 @@ export default function Home() {
       }}
     >
       <Suspense>
+        <OpeningSection />
         <ClockSection />
+        <Box sx={{ height: '100vh' }} />
         <RevealSection />
+        <Box sx={{ height: '100vh' }} />
+        <ShowCaseSection />
         <PanelSection />
       </Suspense>
     </ReactLenis>

@@ -14,7 +14,7 @@ import { BottomSheet } from 'react-spring-bottom-sheet';
 import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation';
 
 export default function ClockSection() {
   gsap.registerPlugin(ScrollTrigger);
@@ -39,20 +39,21 @@ export default function ClockSection() {
   const infoScrollRef = useRef(null);
   const calendarRef = useRef(null);
   const locationRef = useRef(null);
+  const soundRef = useRef(null);
 
   const search = useSearchParams();
-  const recipient = search.get("recipient");
+  const recipient = search.get('recipient');
   const _recipient = useMemo(() => {
     if (recipient) {
       return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
     }
-    return 'There';
+    return 'Penerima';
   }, [recipient]);
 
   const introHeaders = [
-    `<span>Hi</span> ${_recipient}`,
-    '<span>Mark</span> the date 🗓',
-    '<span>Mark</span> the location 📍',
+    `<span>Yth.</span> ${_recipient}`,
+    '<span>Tanggal &</span> waktu 🗓',
+    '<span>Lokasi</span> acara 📍',
   ];
 
   const imagesHandlers = [
@@ -88,31 +89,10 @@ export default function ClockSection() {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    return `${months} month${months !== 1 ? 's' : ''}, ${days} day${
-      days !== 1 ? 's' : ''
-    }, ${hours.toString()} hour${
-      hours !== 1 ? 's' : ''
-    }, ${minutes.toString()} minute${
-      minutes !== 1 ? 's' : ''
-    }, ${seconds.toString()} second${seconds !== 1 ? 's' : ''}`;
+    return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
   };
 
   useEffect(() => {
-    const reveal = () => {
-      if (h2ElementRef.current)
-        gsap.to(h2ElementRef.current, { x: 0, duration: 0.5 });
-
-      if (handRef.current) gsap.to(handRef.current, { y: 0, duration: 0.5 });
-
-      if (stickyRef.current)
-        gsap.to(stickyRef.current, { opacity: 1, duration: 0.5 });
-
-      if (infoScrollRef.current)
-        gsap.to(infoScrollRef.current, { opacity: 1, duration: 0.5 });
-    };
-
-    reveal();
-
     const interval = setInterval(() => {
       setCountDown(calculateCountdown());
     }, 1000);
@@ -153,6 +133,8 @@ export default function ClockSection() {
 
         onUpdate: (self) => {
           const progress = self.progress;
+
+          gsap.to(stickyRef.current, { opacity: 1, duration: 0.5 });
 
           const rotationProgress = Math.min((progress * steps) / 5, 1);
           const totalRotation = rotationProgress * 1800 - 90;
@@ -299,7 +281,7 @@ export default function ClockSection() {
             gsap.set(handRef.current, { opacity: newOpacity });
           }
 
-          if (progress >= 5.5 / steps) {
+          if (progress >= 5.5 / steps && progress < 7 / steps) {
             const revealProgress = Math.max(
               0,
               (progress - 5.5 / steps) / (1 / steps)
@@ -328,8 +310,28 @@ export default function ClockSection() {
                 stagger: 0.5,
               }
             );
-          } else {
-            gsap.set(websiteContentRef.current, { opacity: 0 });
+
+            gsap.to(soundRef.current, {
+              opacity: 1,
+              bottom: '130px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
+          }
+
+          if (progress >= 7 / steps) {
+            const animationProgress = Math.max(
+              0,
+              (progress - 7 / steps) / (1 / steps)
+            );
+
+            const newHeight = gsap.utils.interpolate(100, 0, animationProgress);
+
+            gsap.set(
+              websiteContentRef.current.querySelector('.video-content'),
+              { height: `${newHeight}vh` }
+            );
           }
 
           updateHeaderText();
@@ -347,13 +349,18 @@ export default function ClockSection() {
 
   return (
     <>
-      <Box ref={containerRef} className='section-container'>
+      <Box
+        ref={containerRef}
+        className='section-container'
+        sx={{ backgroundColor: '#000', overflow: 'hidden' }}
+      >
         <Box
           ref={stickyRef}
           sx={{
             position: 'sticky',
             height: '100vh',
             opacity: 0,
+            overflow: 'hidden',
           }}
         >
           <Box
@@ -367,12 +374,12 @@ export default function ClockSection() {
               right: 0,
               textAlign: 'center',
               px: 2,
-              transform: 'translateX(20px)',
+              // transform: 'translateX(20px)',
               fontSize: { xs: '60px', lg: '100px' },
               opacity: 0,
             }}
           >
-            Wedding Invitation
+            Undangan Pernikahan
           </Box>
 
           <Box
@@ -404,7 +411,7 @@ export default function ClockSection() {
                 height: '50%',
                 backgroundColor: 'rgb(238, 238, 238)',
                 borderRadius: '1000px',
-                transform: 'translateY(-20px)',
+                // transform: 'translateY(-20px)',
                 willChange: 'transform',
                 overflow: 'hidden',
               }}
@@ -448,7 +455,7 @@ export default function ClockSection() {
                 '& > span': { color: '#666' },
               }}
             >
-              <span>Hi</span> {_recipient}
+              <span>Yth.</span> {_recipient}
             </Box>
 
             <Box
@@ -472,7 +479,7 @@ export default function ClockSection() {
                   color: '#444',
                 }}
               >
-                You&apos;re invited!
+                di tempat.
               </Box>
             </Box>
 
@@ -497,7 +504,7 @@ export default function ClockSection() {
                   color: '#444',
                 }}
               >
-                Saturday, 7th December, 2024. 07:00 AM
+                Sabtu, 7 Desember, 2024. 07:00 Pagi
               </Box>
               <Box
                 component='p'
@@ -511,7 +518,7 @@ export default function ClockSection() {
                   color: '#444',
                 }}
               >
-                in {countDown}
+                {countDown}
               </Box>
             </Box>
 
@@ -567,7 +574,7 @@ export default function ClockSection() {
               p: 2,
               animation: 'bounce 1s infinite alternate',
               color: '#666',
-              opacity: 0,
+              // opacity: 0,
               fontSize: '12px',
             }}
           >
@@ -594,6 +601,7 @@ export default function ClockSection() {
             }}
           >
             <Box
+              className='video-content'
               component='video'
               autoPlay
               loop
@@ -715,30 +723,28 @@ export default function ClockSection() {
                 </Box>
               </Box>
             </Box>
-
-            <Box
-              sx={{
-                position: 'absolute',
-                bottom: '100px',
-                right: 0,
-                left: 0,
-                textAlign: 'center',
-                zIndex: 2,
-              }}
-            >
-              <Button
-                variant='outlined'
-                sx={{ borderColor: '#fff', color: '#fff', m: 0 }}
-                onClick={handlePlay}
-              >
-                {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
-              </Button>
-            </Box>
           </Box>
         </Box>
       </Box>
 
       <audio ref={audioRef} id='audio' src='/audios/bg.mp3' loop />
+
+      <Box
+        ref={soundRef}
+        sx={{
+          position: 'fixed',
+          bottom: '50%',
+          right: '50%',
+          opacity: 0,
+          zIndex: 5,
+          scale: 5,
+          display: !Boolean(bottomSheet) ? 'block' : 'none',
+        }}
+      >
+        <IconButton sx={{ color: '#fff' }} onClick={handlePlay}>
+          {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
+        </IconButton>
+      </Box>
 
       <Box
         ref={calendarRef}
@@ -802,13 +808,13 @@ export default function ClockSection() {
         >
           {bottomSheet === 'DATE' ? (
             <Box>
-              <Box component='p'>Saturday,</Box>
-              <Box component='p'>7th December, 2024.</Box>
+              <Box component='p'>Sabtu,</Box>
+              <Box component='p'>7 Desember, 2024.</Box>
               <Box component='p' sx={{ mb: 2 }}>
-                07:00 AM
+                07:00 Pagi
               </Box>
               <Box component='p' sx={{ fontSize: '12px' }}>
-                in {countDown}
+                {countDown}
               </Box>
             </Box>
           ) : bottomSheet === 'CALENDAR' ? (
@@ -839,7 +845,7 @@ export default function ClockSection() {
                   <MapIcon />
                 </IconButton>
                 <Box component='p' sx={{ fontSize: '12px' }}>
-                  Direction
+                  Petunjuk
                 </Box>
                 <IconButton sx={{ color: (theme) => theme.palette.error.main }}>
                   <DirectionsIcon sx={{ width: '35px', height: '35px' }} />

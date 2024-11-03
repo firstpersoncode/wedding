@@ -54,6 +54,14 @@ export default function RevealSection() {
           const newOpacity = gsap.utils.interpolate(0, 1, opacityProgress);
 
           gsap.set(contentRef.current, { opacity: newOpacity });
+
+          // const radiusProgress = Math.min(progress, 1);
+          // const newRadius = gsap.utils.interpolate(0, 100, radiusProgress);
+
+          // gsap.set(mainRef.current, {
+          //   borderBottomLeftRadius: `${newRadius}%`,
+          //   borderBottomRightRadius: `${newRadius}%`,
+          // });
         },
       });
 
@@ -77,14 +85,14 @@ export default function RevealSection() {
         justifyContent: 'center',
         height: '170vh',
         flexDirection: 'column',
+        overflow: 'hidden',
 
-        backgroundImage: 'url(/images/img-0.jpg)',
+        backgroundImage: 'url(/images/img-4.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
 
-        borderBottomLeftRadius: '50%',
-        borderBottomRightRadius: '50%',
+        borderRadius: "50%"
       }}
     >
       <Box
@@ -215,7 +223,7 @@ export default function RevealSection() {
           <Box className='row'>
             <Card
               className='card card-left'
-              sx={{ borderTopLeftRadius: '50%', overflow: 'hidden' }}
+              sx={{ borderTopLeftRadius: '100%', overflow: 'hidden' }}
             >
               <Box
                 component='video'
@@ -236,7 +244,10 @@ export default function RevealSection() {
                 {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
               </Box>
             </Card>
-            <Card className='card card-right' sx={{ borderTopRightRadius: '50%', overflow: 'hidden' }}>
+            <Card
+              className='card card-right'
+              sx={{ borderTopRightRadius: '100%', overflow: 'hidden' }}
+            >
               <Image src={`/images/img-2.jpg`} alt='' fill objectFit='cover' />
             </Card>
           </Box>
@@ -268,7 +279,10 @@ export default function RevealSection() {
           </Box>
 
           <Box className='row'>
-            <Card className='card card-left' sx={{ borderBottomLeftRadius: '50%', overflow: 'hidden' }}>
+            <Card
+              className='card card-left'
+              sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
+            >
               <Box
                 component='video'
                 autoPlay
@@ -288,7 +302,10 @@ export default function RevealSection() {
                 {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
               </Box>
             </Card>
-            <Card className='card card-right' sx={{ borderBottomRightRadius: '50%', overflow: 'hidden' }}>
+            <Card
+              className='card card-right'
+              sx={{ borderBottomRightRadius: '100%', overflow: 'hidden' }}
+            >
               <Image src={`/images/img-6.jpg`} alt='' fill objectFit='cover' />
             </Card>
           </Box>

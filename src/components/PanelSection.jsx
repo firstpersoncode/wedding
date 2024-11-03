@@ -11,17 +11,29 @@ export default function PanelSection() {
 
   const sectionColRef = useRef(null);
   const columnsRef = useRef(null);
+  const titleRef = useRef(null);
 
   useGSAP(
     () => {
       ScrollTrigger.create({
         trigger: columnsRef.current,
-        start: "top center",
+        start: 'top center',
         scrub: true,
         onUpdate: (self) => {
           const progress = self.progress;
-
           const animationProgress = Math.min(progress, 1);
+
+          if (progress > 0.1 && progress < 1) {
+            gsap.set(titleRef.current, {
+              opacity: 1,
+              y: gsap.utils.interpolate(-500, 30, animationProgress),
+            });
+          } else {
+            gsap.to(titleRef.current, {
+              opacity: 0,
+              y: -500,
+            });
+          }
 
           const newScale = gsap.utils.interpolate(1.5, 1, animationProgress);
           const newOpacity = gsap.utils.interpolate(0, 1, animationProgress);
@@ -34,11 +46,9 @@ export default function PanelSection() {
 
           gsap.set(document.querySelectorAll('.column-wrap'), {
             // ease: 'none',
-            y: (pos) => pos * -5 * progress * 100,
-            
+            y: (pos) => (pos + 0.5) * -5 * progress * 100,
           });
 
-         
           // gsap.set(document.querySelectorAll('.col-item'), {
           //   opacity: newOpacity,
           //   stagger: 0.1,
@@ -61,15 +71,51 @@ export default function PanelSection() {
       className='section-col'
       sx={{
         position: 'relative',
-        height: { xs: '100vh', lg: '200vh' },
-        overflow: 'hidden',
+        height: '200vh',
+        backgroundColor: '#fff',
+
+        // overflow: 'hidden',
+        // borderBottomLeftRadius: "60%",
+        // borderBottomRightRadius: "40%",
+        // borderTopLeftRadius: "35%",
+        // borderTopRightRadius: "70%",
         // backgroundImage: 'url(/images/img-4.jpg)',
         // backgroundSize: 'cover',
         // backgroundPosition: 'center',
         // backgroundAttachment: 'fixed',
+        // backgroundColor: "#000"
       }}
     >
       <Box
+        ref={titleRef}
+        sx={{
+          position: 'fixed',
+          opacity: 0,
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          transform: 'translateY(-500px)',
+          p: 2,
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <Box
+          component='h4'
+          sx={{
+            fontSize: { xs: '20px', lg: '30px' },
+            fontWeight: 300,
+            color: '#000',
+          }}
+        >
+          Kehadiran Anda adalah suatu kehormatan bagi kami
+        </Box>
+      </Box>
+
+      {/* <Box
         sx={{
           position: 'absolute',
           top: 0,
@@ -78,7 +124,7 @@ export default function PanelSection() {
           height: '100%',
           backgroundColor: 'rgba(0,0,0,0.75)',
         }}
-      />
+      /> */}
 
       <Box
         ref={columnsRef}
@@ -94,11 +140,11 @@ export default function PanelSection() {
           alignItems: 'center',
           willChange: 'transform',
           opacity: 0,
+          // filter: 'blur(2.5px)',
 
           '& .col-item': {
-            width: { xs: '35vw', lg: '25vw' },
-            height: { xs: '35vw', lg: '25vw' },
-            
+            width: { xs: '40vw', lg: '25vw' },
+            height: { xs: '40vw', lg: '25vw' },
           },
         }}
       >
@@ -115,7 +161,10 @@ export default function PanelSection() {
         >
           <Box
             className='column'
-            sx={{ position: 'relative', '& img': { willChange: 'transform' } }}
+            sx={{
+              position: 'relative',
+              '& img': { willChange: 'transform' },
+            }}
           >
             <Card
               className='col-item'
@@ -247,7 +296,10 @@ export default function PanelSection() {
         >
           <Box
             className='column'
-            sx={{ position: 'relative', '& img': { willChange: 'transform' } }}
+            sx={{
+              position: 'relative',
+              '& img': { willChange: 'transform' },
+            }}
           >
             <Card
               className='col-item'
@@ -397,7 +449,10 @@ export default function PanelSection() {
         >
           <Box
             className='column'
-            sx={{ position: 'relative', '& img': { willChange: 'transform' } }}
+            sx={{
+              position: 'relative',
+              '& img': { willChange: 'transform' },
+            }}
           >
             <Card
               className='col-item'
