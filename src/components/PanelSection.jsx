@@ -73,7 +73,7 @@ export default function PanelSection() {
         position: 'relative',
         height: '200vh',
         backgroundColor: '#fff',
-        // overflow: 'hidden',
+        overflow: 'hidden',
 
         // overflow: 'hidden',
         // borderBottomLeftRadius: "60%",
