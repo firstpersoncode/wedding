@@ -113,7 +113,7 @@ export default function ShowCaseSection() {
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-0'),
               {
-                scale: newScale,
+                scale: newScale / 2,
                 opacity: newOpacity,
               }
             );
@@ -121,7 +121,7 @@ export default function ShowCaseSection() {
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-1'),
               {
-                scale: newScale,
+                scale: newScale / 2,
                 opacity: newOpacity,
               }
             );
@@ -177,10 +177,6 @@ export default function ShowCaseSection() {
               height: newHeight,
             });
           } else {
-            // gsap.to(showCaseFourRef.current.querySelector('.showcase-image'), {
-            //   opacity: 0,
-            //   duration: 0.3,
-            // });
 
             gsap.to(showCaseFourRef.current.querySelector('.showcase-copy'), {
               opacity: 0,
@@ -195,7 +191,7 @@ export default function ShowCaseSection() {
             );
 
             const newOpacity = gsap.utils.interpolate(1, 0, revealProgress);
-            const newScale = gsap.utils.interpolate(1, 10, revealProgress);
+            const newScale = gsap.utils.interpolate(1, 5, revealProgress);
 
             gsap.set(showCaseFourRef.current.querySelector('.showcase-image'), {
               scale: newScale,
@@ -217,7 +213,7 @@ export default function ShowCaseSection() {
 
             const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
 
-            const newScale = gsap.utils.interpolate(5.5, 10, revealProgress);
+            const newScale = gsap.utils.interpolate(3, 5, revealProgress);
 
             const _newOpacity = gsap.utils.interpolate(1, 0, revealProgress);
 
@@ -286,7 +282,7 @@ export default function ShowCaseSection() {
 
               overflow: 'hidden',
 
-              scale: 0,
+              transform: 'scale(0)',
               transformOrigin: 'center center',
               willChange: 'transform',
             }}
@@ -345,7 +341,7 @@ export default function ShowCaseSection() {
 
               overflow: 'hidden',
 
-              scale: 0,
+              transform: 'scale(0)',
               transformOrigin: 'center center',
               willChange: 'transform',
             }}
@@ -472,7 +468,7 @@ export default function ShowCaseSection() {
               overflow: 'hidden',
               borderRadius: '100%',
 
-              scale: 0,
+              transform: 'scale(0)',
               transformOrigin: 'center center',
               willChange: 'transform',
               backgroundColor: '#fff',
