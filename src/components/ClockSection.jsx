@@ -375,7 +375,7 @@ export default function ClockSection() {
               textAlign: 'center',
               px: 2,
               // transform: 'translateX(20px)',
-              fontSize: { xs: '60px', lg: '100px' },
+              fontSize: { xs: '50px', lg: '100px' },
               opacity: 0,
             }}
           >
