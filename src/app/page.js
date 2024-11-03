@@ -2,7 +2,7 @@
 
 import { ReactLenis } from '@studio-freight/react-lenis';
 import ClockSection from '@/components/ClockSection';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
 
@@ -29,9 +29,11 @@ export default function Home() {
         smooth: true, // Smooth scroll for desktop (obviously)
       }}
     >
-      <ClockSection />
-      <RevealSection />
-      <PanelSection />
+      <Suspense>
+        <ClockSection />
+        <RevealSection />
+        <PanelSection />
+      </Suspense>
     </ReactLenis>
   );
 }
