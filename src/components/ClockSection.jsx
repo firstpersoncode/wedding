@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -14,6 +14,7 @@ import { BottomSheet } from 'react-spring-bottom-sheet';
 import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
+import { useSearchParams } from 'next/navigation'
 
 export default function ClockSection() {
   gsap.registerPlugin(ScrollTrigger);
@@ -39,8 +40,17 @@ export default function ClockSection() {
   const calendarRef = useRef(null);
   const locationRef = useRef(null);
 
+  const search = useSearchParams();
+  const recipient = search.get("recipient");
+  const _recipient = useMemo(() => {
+    if (recipient) {
+      return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
+    }
+    return 'There';
+  }, [recipient]);
+
   const introHeaders = [
-    '<span>Hi</span> Nasser',
+    `<span>Hi</span> ${_recipient}`,
     '<span>Mark</span> the date 🗓',
     '<span>Mark</span> the location 📍',
   ];
@@ -438,7 +448,7 @@ export default function ClockSection() {
                 '& > span': { color: '#666' },
               }}
             >
-              <span>Hi</span> Nasser
+              <span>Hi</span> {_recipient}
             </Box>
 
             <Box
