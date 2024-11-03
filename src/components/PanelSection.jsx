@@ -73,6 +73,7 @@ export default function PanelSection() {
         position: 'relative',
         height: '200vh',
         backgroundColor: '#fff',
+        overflow: 'hidden',
 
         // overflow: 'hidden',
         // borderBottomLeftRadius: "60%",
@@ -101,6 +102,7 @@ export default function PanelSection() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
+          willChange: 'transform, opacity',
         }}
       >
         <Box
@@ -138,7 +140,7 @@ export default function PanelSection() {
           height: '100%',
           transform: 'rotate(-45deg)',
           alignItems: 'center',
-          willChange: 'transform',
+          willChange: 'opacity, transform',
           opacity: 0,
           // filter: 'blur(2.5px)',
 
@@ -146,6 +148,10 @@ export default function PanelSection() {
             width: { xs: '40vw', lg: '25vw' },
             height: { xs: '40vw', lg: '25vw' },
           },
+
+          '& .column-wrap': {
+            willChange: 'transform',
+          }
         }}
       >
         <Box
@@ -156,7 +162,7 @@ export default function PanelSection() {
             pt: '5vh',
             px: 0,
             pb: '15vh',
-            willChange: 'transform',
+            
           }}
         >
           <Box
@@ -291,7 +297,7 @@ export default function PanelSection() {
             px: 0,
             pb: '15vh',
             mt: '20vh',
-            willChange: 'transform',
+            
           }}
         >
           <Box
@@ -444,7 +450,7 @@ export default function PanelSection() {
             px: 0,
             pb: '15vh',
             mt: '50vh',
-            willChange: 'transform',
+            
           }}
         >
           <Box
