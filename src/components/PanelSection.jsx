@@ -111,6 +111,7 @@ export default function PanelSection() {
             fontSize: { xs: '20px', lg: '30px' },
             fontWeight: 300,
             color: '#000',
+            textAlign: 'center',
           }}
         >
           Kehadiran Anda adalah suatu kehormatan bagi kami

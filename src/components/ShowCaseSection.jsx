@@ -107,15 +107,13 @@ export default function ShowCaseSection() {
               (progress - 3 / steps) / (1 / steps)
             );
 
-            const newScale = gsap.utils.interpolate(0.5, 1, revealProgress);
+            const newScale = gsap.utils.interpolate(0, 1, revealProgress);
             const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
 
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-0'),
               {
-                y: gsap.utils.interpolate(1000, 0, revealProgress) / 2,
                 scale: newScale,
-                rotateY: gsap.utils.interpolate(180, 0, revealProgress) / 2,
                 opacity: newOpacity,
               }
             );
@@ -123,10 +121,7 @@ export default function ShowCaseSection() {
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-1'),
               {
-                y: gsap.utils.interpolate(1000, 0, revealProgress) / 2,
                 scale: newScale,
-                rotateY: gsap.utils.interpolate(180, 0, revealProgress) / 2,
-                delay: 0.3,
                 opacity: newOpacity,
               }
             );
@@ -408,7 +403,7 @@ export default function ShowCaseSection() {
               height: '500px',
               overflow: 'hidden',
               willChange: 'transform',
-              transform: 'translateY(1000px) scale(0.5) rotateY(180deg)',
+              transform: 'scale(0)',
             }}
           >
             <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
@@ -422,7 +417,7 @@ export default function ShowCaseSection() {
               height: '500px',
               overflow: 'hidden',
               willChange: 'transform',
-              transform: 'translateY(1000px) scale(0.5) rotateY(180deg)',
+              transform: 'scale(0)',
             }}
           >
             <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
