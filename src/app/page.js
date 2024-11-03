@@ -12,8 +12,10 @@ import OpeningSection from '@/components/OpeningSection';
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
-    window.scrollTo(0, 0);
-    setIsMounted(true);
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      setIsMounted(true);
+    }, 1000);
   }, []);
 
   // return (

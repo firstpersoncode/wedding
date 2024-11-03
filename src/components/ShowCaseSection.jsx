@@ -310,7 +310,10 @@ export default function ShowCaseSection() {
               Nasser Maronie Bin Jimmy Maronie
             </Box>
             <Box sx={{ fontSize: '11px' }} component='p'>
-              Adalah putra kedua dari pasangan Bpk. Jimmy Maronie dan Ibu.
+              Adalah putra kedua
+            </Box>
+            <Box sx={{ fontSize: '11px' }} component='p'>
+              dari pasangan Bpk. Jimmy Maronie dan Ibu.
               Nurlenny Muin
             </Box>
             <Box sx={{ fontSize: '11px' }} component='p'>
@@ -369,7 +372,10 @@ export default function ShowCaseSection() {
               Anindya Salsabila Binti Sugiyanto
             </Box>
             <Box sx={{ fontSize: '12px' }} component='p'>
-              Adalah putri kedua dari pasangan Bpk. Sugiyanto dan Ibu. Elly
+              Adalah putri kedua
+            </Box>
+            <Box sx={{ fontSize: '12px' }} component='p'>
+              dari pasangan Bpk. Sugiyanto dan Ibu. Elly
               Nurlaili
             </Box>
             <Box sx={{ fontSize: '12px' }} component='p'>
