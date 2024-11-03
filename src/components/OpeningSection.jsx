@@ -5,7 +5,7 @@ export default function OpeningSection() {
     <>
       <Box
         sx={{
-          height: '100vh',
+          height: '80vh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -18,7 +18,7 @@ export default function OpeningSection() {
       </Box>
       <Box
         sx={{
-          height: '100vh',
+          height: '80vh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
