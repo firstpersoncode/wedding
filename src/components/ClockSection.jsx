@@ -618,7 +618,7 @@ export default function ClockSection() {
                 transform: 'scale(1.3)',
               }}
             >
-              <source src='/videos/bg-video-low.mp4' type='video/mp4' />
+              <source src='/videos/bg-video-2.mp4' type='video/mp4' />
               {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
             </Box>
 

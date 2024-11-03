@@ -102,7 +102,7 @@ export default function PanelSection() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          willChange: 'transform, opacity',
+          willChange: 'transform',
         }}
       >
         <Box
@@ -141,7 +141,7 @@ export default function PanelSection() {
           height: '100%',
           transform: 'rotate(-45deg)',
           alignItems: 'center',
-          willChange: 'opacity, transform',
+          willChange: 'transform',
           opacity: 0,
           // filter: 'blur(2.5px)',
 
@@ -152,7 +152,7 @@ export default function PanelSection() {
 
           '& .column-wrap': {
             willChange: 'transform',
-          }
+          },
         }}
       >
         <Box
@@ -163,14 +163,12 @@ export default function PanelSection() {
             pt: '5vh',
             px: 0,
             pb: '15vh',
-            
           }}
         >
           <Box
             className='column'
             sx={{
               position: 'relative',
-              '& img': { willChange: 'transform' },
             }}
           >
             <Card
@@ -298,14 +296,12 @@ export default function PanelSection() {
             px: 0,
             pb: '15vh',
             mt: '20vh',
-            
           }}
         >
           <Box
             className='column'
             sx={{
               position: 'relative',
-              '& img': { willChange: 'transform' },
             }}
           >
             <Card
@@ -451,14 +447,12 @@ export default function PanelSection() {
             px: 0,
             pb: '15vh',
             mt: '50vh',
-            
           }}
         >
           <Box
             className='column'
             sx={{
               position: 'relative',
-              '& img': { willChange: 'transform' },
             }}
           >
             <Card
