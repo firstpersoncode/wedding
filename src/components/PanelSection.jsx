@@ -26,12 +26,12 @@ export default function PanelSection() {
           if (progress > 0.1 && progress < 1) {
             gsap.set(titleRef.current, {
               opacity: gsap.utils.interpolate(0, 1, animationProgress),
-              y: gsap.utils.interpolate(-500, 30, animationProgress),
+              y: gsap.utils.interpolate(500, 0, animationProgress),
             });
           } else {
             gsap.to(titleRef.current, {
               opacity: 0,
-              y: -500,
+              y: 500,
             });
           }
 
@@ -96,7 +96,7 @@ export default function PanelSection() {
           left: 0,
           right: 0,
           bottom: 0,
-          transform: 'translateY(-500px)',
+          transform: 'translateY(500px)',
           p: 2,
           zIndex: 2,
           display: 'flex',
