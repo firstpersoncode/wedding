@@ -23,6 +23,8 @@ export default function OpeningSection() {
         textAlign: 'center',
         flexDirection: 'column',
         position: 'relative',
+        maxWidth: "600px",
+        mx: "auto",
       }}
     >
       <Box component='p' sx={{ fontSize: '40px' }}>

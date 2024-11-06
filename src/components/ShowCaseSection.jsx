@@ -34,8 +34,6 @@ export default function ShowCaseSection() {
           const progress = self.progress;
 
           if (progress >= 0 / steps && progress < 1.5 / steps) {
-
-
             const revealProgress = Math.max(
               0,
               (progress - 0 / steps) / (1.5 / steps)
@@ -67,7 +65,6 @@ export default function ShowCaseSection() {
           }
 
           if (progress >= 1.5 / steps && progress < 3 / steps) {
-
             const revealProgress = Math.max(
               0,
               (progress - 1.5 / steps) / (1.5 / steps)
@@ -255,14 +252,7 @@ export default function ShowCaseSection() {
   );
 
   return (
-    <Box
-      ref={containerRef}
-      className='section-container'
-      sx={{
-        backgroundColor: '#000',
-        overflow: 'hidden',
-      }}
-    >
+    <Box ref={containerRef} className='section-container'>
       <Box
         ref={stickyRef}
         sx={{

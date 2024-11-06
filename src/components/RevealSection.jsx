@@ -109,13 +109,17 @@ export default function RevealSection() {
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'column',
+        maxWidth: '600px',
+        mx: 'auto',
 
         backgroundImage: 'url(/images/img-4.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
 
-        borderRadius: '100%',
+        borderBottomLeftRadius: '100%',
+        borderBottomRightRadius: '100%',
+        overflow: 'hidden',
       }}
     >
       <Box
@@ -245,7 +249,7 @@ export default function RevealSection() {
 
                 '& .card': {
                   position: 'relative',
-                  width: { xs: '45%', lg: '25%' },
+                  width: { xs: '150px', lg: '200px' },
                   height: { xs: '240px', lg: '360px' },
                   overflow: 'hidden',
                   willChange: 'transform',
