@@ -44,7 +44,6 @@ export default function Home() {
           <ClockSection />
           <Box sx={{ height: '100vh' }} />
           <RevealSection />
-          <Box sx={{ height: '100vh' }} />
           <ShowCaseSection />
           <PanelSection />
         </Box>
