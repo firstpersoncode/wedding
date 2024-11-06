@@ -10,12 +10,14 @@ import { Divider } from '@mui/material';
 export default function RevealSection() {
   gsap.registerPlugin(ScrollTrigger);
   const mainRef = useRef(null);
-  // const mainContentRef = useRef(null);
   const contentRef = useRef(null);
   const triggerRef = useRef(null);
+  const stickyRef = useRef(null);
 
   useGSAP(
     () => {
+      const pinnedHeight = window.innerHeight * 3;
+
       const leftXValues = [-400, -450, -350];
       const rightXValues = [400, 450, 350];
       const leftRotationValues = [-30, -20, -35];
@@ -23,9 +25,17 @@ export default function RevealSection() {
       const yValues = [100, -150, -400];
 
       ScrollTrigger.create({
-        trigger: triggerRef.current,
+        // trigger: triggerRef.current,
+        // start: 'top top',
+        // scrub: true,
+
+        trigger: stickyRef.current,
         start: 'top top',
+        end: `+=${pinnedHeight}`,
+        pin: true,
+        pinSpacing: true,
         scrub: true,
+
         onUpdate: (self) => {
           const progress = self.progress;
 
@@ -83,20 +93,17 @@ export default function RevealSection() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        height: '170vh',
         flexDirection: 'column',
-        overflow: 'hidden',
 
         backgroundImage: 'url(/images/img-4.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
 
-        borderRadius: "50%"
+        borderRadius: '50%',
       }}
     >
       <Box
-        ref={triggerRef}
         sx={{
           position: 'absolute',
           top: 0,
@@ -106,24 +113,29 @@ export default function RevealSection() {
           backgroundColor: 'rgba(0,0,0,0.75)',
         }}
       />
-      <Box className='main-content'>
-        <Box
-          ref={contentRef}
-          sx={{
-            position: 'relative',
-            // position: 'absolute',
-            top: 0,
-            left: 0,
-            // top: '50%',
-            // left: '50%',
-            // transform: 'translate(-50%,-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            opacity: 0,
-          }}
-        >
-          {/* <Box
+
+      <Box
+        ref={stickyRef}
+        sx={{
+          position: 'sticky',
+          width: '100vw',
+          height: '100vh',
+          overflow: 'hidden',
+          display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: "center"
+        }}
+      >
+        <Box className='main-content'>
+          <Box
+            ref={contentRef}
+            sx={{
+              position: 'relative',
+              opacity: 0,
+            }}
+          >
+            {/* <Box
             className='logo'
             sx={{
               position: 'relative',
@@ -137,177 +149,196 @@ export default function RevealSection() {
             <Image src='/images/logo.png' alt='' fill objectFit='cover' />
           </Box> */}
 
-          <Box
-            className='copy'
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              position: 'relative',
-              //   transform: 'scale(0)',
-              width: '300px',
-
-              '& .divider': {
+            <Box
+              className='copy'
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
                 position: 'relative',
-                margin: '0.5em 0',
-                borderColor: '#555',
-                width: '100%',
-              },
+                // top: '50%',
+                // transform: 'translateY(-50%)',
+                width: '300px',
 
-              '& .line': {
-                position: 'relative',
-                margin: '0.5em 0',
-                textAlign: 'center',
-
-                '& p': {
+                '& .divider': {
                   position: 'relative',
-                  color: '#fff',
-                  // fontWeight: 300,
-                  //   fontSize: '24px',
+                  margin: '0.5em 0',
+                  borderColor: '#555',
+                  width: '100%',
+                },
+
+                '& .line': {
+                  position: 'relative',
+                  margin: '0.5em 0',
+                  textAlign: 'center',
+
+                  '& p': {
+                    position: 'relative',
+                    color: '#fff',
+                    // fontWeight: 300,
+                    //   fontSize: '24px',
+                  },
+                },
+              }}
+            >
+              <Box className='line' sx={{ '& p': { fontSize: '24px' } }}>
+                <p>
+                  وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
+                  اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ
+                  مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ
+                  يَّتَفَكَّرُوْنَ
+                </p>
+              </Box>
+              <Divider className='divider' />
+              <Box className='line'>
+                <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah</p>
+              </Box>
+              <Box className='line'>
+                <p>
+                  Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                  sendiri,
+                </p>
+              </Box>
+              <Box className='line'>
+                <p>
+                  agar kamu cenderung dan merasa tenteram kepadanya, dan Dia
+                  menjadikan di antaramu rasa kasih dan sayang.
+                </p>
+              </Box>
+              <Divider className='divider' />
+              <Box className='line' sx={{ '& p': { fontWeight: 'bold' } }}>
+                <p>QS Ar-rum 21</p>
+              </Box>
+            </Box>
+          </Box>
+
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '50%',
+                transform: 'translateY(-50%)',
+              left: 0,
+              '& .row': {
+                position: 'relative',
+                width: '100vw',
+                display: 'flex',
+                justifyContent: 'center',
+
+                '& .card': {
+                  position: 'relative',
+                  width: { xs: '45%', lg: '25%' },
+                  height: { xs: '240px', lg: '360px' },
+                  overflow: 'hidden',
+                  willChange: 'transform',
                 },
               },
             }}
           >
-            <Box className='line' sx={{ '& p': { fontSize: '24px' } }}>
-              <p>
-                وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
-                اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ
-                مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ
-                يَّتَفَكَّرُوْنَ
-              </p>
-            </Box>
-            <Divider className='divider' />
-            <Box className='line'>
-              <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah</p>
-            </Box>
-            <Box className='line'>
-              <p>
-                Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri,
-              </p>
-            </Box>
-            <Box className='line'>
-              <p>
-                agar kamu cenderung dan merasa tenteram kepadanya, dan Dia
-                menjadikan di antaramu rasa kasih dan sayang.
-              </p>
-            </Box>
-            <Divider className='divider' />
-            <Box className='line' sx={{ '& p': { fontWeight: 'bold' } }}>
-              <p>QS Ar-rum 21</p>
-            </Box>
-          </Box>
-        </Box>
-
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '40vh',
-            left: 0,
-            '& .row': {
-              position: 'relative',
-              width: '100vw',
-              display: 'flex',
-              justifyContent: 'center',
-
-              '& .card': {
-                position: 'relative',
-                width: { xs: '50%', lg: '40%' },
-                height: { xs: '240px', lg: '360px' },
-                overflow: 'hidden',
-                willChange: 'transform',
-              },
-            },
-          }}
-        >
-          <Box className='row'>
-            <Card
-              className='card card-left'
-              sx={{ borderTopLeftRadius: '100%', overflow: 'hidden' }}
-            >
-              <Box
-                component='video'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
+            <Box className='row'>
+              <Card
+                className='card card-left'
+                sx={{ borderTopLeftRadius: '100%', overflow: 'hidden' }}
               >
-                <source src='/videos/bg-video-3.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
-              </Box>
-            </Card>
-            <Card
-              className='card card-right'
-              sx={{ borderTopRightRadius: '100%', overflow: 'hidden' }}
-            >
-              <Image src={`/images/img-2.jpg`} alt='' fill objectFit='cover' />
-            </Card>
-          </Box>
-
-          <Box className='row'>
-            <Card className='card card-left'>
-              <Image src={`/images/img-3.jpg`} alt='' fill objectFit='cover' />
-            </Card>
-            <Card className='card card-right'>
-              <Box
-                component='video'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
+                <Box
+                  component='video'
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                >
+                  <source src='/videos/bg-video-3.mp4' type='video/mp4' />
+                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                </Box>
+              </Card>
+              <Card
+                className='card card-right'
+                sx={{ borderTopRightRadius: '100%', overflow: 'hidden' }}
               >
-                <source src='/videos/bg-video-1.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
-              </Box>
-            </Card>
-          </Box>
+                <Image
+                  src={`/images/img-2.jpg`}
+                  alt=''
+                  fill
+                  objectFit='cover'
+                />
+              </Card>
+            </Box>
 
-          <Box className='row'>
-            <Card
-              className='card card-left'
-              sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
-            >
-              <Box
-                component='video'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
+            <Box className='row'>
+              <Card className='card card-left'>
+                <Image
+                  src={`/images/img-3.jpg`}
+                  alt=''
+                  fill
+                  objectFit='cover'
+                />
+              </Card>
+              <Card className='card card-right'>
+                <Box
+                  component='video'
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                >
+                  <source src='/videos/bg-video-1.mp4' type='video/mp4' />
+                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                </Box>
+              </Card>
+            </Box>
+
+            <Box className='row'>
+              <Card
+                className='card card-left'
+                sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
               >
-                <source src='/videos/bg-video-2.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
-              </Box>
-            </Card>
-            <Card
-              className='card card-right'
-              sx={{ borderBottomRightRadius: '100%', overflow: 'hidden' }}
-            >
-              <Image src={`/images/img-6.jpg`} alt='' fill objectFit='cover' />
-            </Card>
+                <Box
+                  component='video'
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                >
+                  <source src='/videos/bg-video-2.mp4' type='video/mp4' />
+                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                </Box>
+              </Card>
+              <Card
+                className='card card-right'
+                sx={{ borderBottomRightRadius: '100%', overflow: 'hidden' }}
+              >
+                <Image
+                  src={`/images/img-6.jpg`}
+                  alt=''
+                  fill
+                  objectFit='cover'
+                />
+              </Card>
+            </Box>
           </Box>
         </Box>
       </Box>

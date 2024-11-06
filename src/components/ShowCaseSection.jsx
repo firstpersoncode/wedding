@@ -177,7 +177,6 @@ export default function ShowCaseSection() {
               height: newHeight,
             });
           } else {
-
             gsap.to(showCaseFourRef.current.querySelector('.showcase-copy'), {
               opacity: 0,
               duration: 0.3,
@@ -203,15 +202,18 @@ export default function ShowCaseSection() {
                 opacity: newOpacity * 2,
               }
             );
+
+            gsap.to(containerRef.current, {
+              backgroundColor: '#000',
+              duration: 0.3,
+            });
           }
 
-          if (progress >= 6 / steps) {
+          if (progress >= 6 / steps && progress < 7 / steps) {
             const revealProgress = Math.max(
               0,
               (progress - 6 / steps) / (1 / steps)
             );
-
-            const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
 
             const newScale = gsap.utils.interpolate(3, 5, revealProgress);
 
@@ -221,6 +223,20 @@ export default function ShowCaseSection() {
               scale: newScale,
               opacity: _newOpacity,
             });
+
+            gsap.to(containerRef.current, {
+              backgroundColor: '#fff',
+              duration: 0.3,
+            });
+          }
+
+          if (progress >= 7 / steps) {
+            const revealProgress = Math.max(
+              0,
+              (progress - 7 / steps) / (1 / steps)
+            );
+
+            const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
 
             gsap.set(showCaseFiveRef.current, {
               opacity: newOpacity,
@@ -313,8 +329,7 @@ export default function ShowCaseSection() {
               Adalah putra kedua
             </Box>
             <Box sx={{ fontSize: '11px' }} component='p'>
-              dari pasangan Bpk. Jimmy Maronie dan Ibu.
-              Nurlenny Muin
+              dari pasangan Bpk. Jimmy Maronie dan Ibu. Nurlenny Muin
             </Box>
             <Box sx={{ fontSize: '11px' }} component='p'>
               Lahir pada tanggal 27 Maret 1992, di Makassar
@@ -375,8 +390,7 @@ export default function ShowCaseSection() {
               Adalah putri kedua
             </Box>
             <Box sx={{ fontSize: '12px' }} component='p'>
-              dari pasangan Bpk. Sugiyanto dan Ibu. Elly
-              Nurlaili
+              dari pasangan Bpk. Sugiyanto dan Ibu. Elly Nurlaili
             </Box>
             <Box sx={{ fontSize: '12px' }} component='p'>
               Lahir pada tanggal 23 February 1999, di Jakarta
@@ -529,7 +543,19 @@ export default function ShowCaseSection() {
             mx: 'auto',
             textWrap: 'nowrap',
           }}
-        />
+        >
+          <Box
+            component='h4'
+            sx={{
+              fontSize: '14px',
+              fontWeight: 300,
+              color: '#000',
+              textAlign: 'center',
+            }}
+          >
+            Kehadiran Anda adalah suatu kehormatan bagi kami
+          </Box>
+        </Box>
       </Box>
     </Box>
   );

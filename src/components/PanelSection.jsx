@@ -107,14 +107,14 @@ export default function PanelSection() {
       >
         <Box
           component='h4'
+          className='centralwell'
           sx={{
-            fontSize: { xs: '20px', lg: '30px' },
-            fontWeight: 300,
+            fontSize: { xs: '30px', lg: '50px' },
             color: '#000',
             textAlign: 'center',
           }}
         >
-          Kehadiran Anda adalah suatu kehormatan bagi kami
+          Nasser & Nindy
         </Box>
       </Box>
 

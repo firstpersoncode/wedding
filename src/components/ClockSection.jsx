@@ -134,7 +134,7 @@ export default function ClockSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          gsap.to(stickyRef.current, { opacity: 1, duration: 0.5 });
+          // gsap.to(stickyRef.current, { opacity: 1, duration: 0.5 });
 
           const rotationProgress = Math.min((progress * steps) / 5, 1);
           const totalRotation = rotationProgress * 1800 - 90;
@@ -352,15 +352,15 @@ export default function ClockSection() {
       <Box
         ref={containerRef}
         className='section-container'
-        sx={{ backgroundColor: '#000', overflow: 'hidden' }}
+        sx={{ backgroundColor: '#000' }}
       >
         <Box
           ref={stickyRef}
           sx={{
             position: 'sticky',
             height: '100vh',
-            opacity: 0,
-            overflow: 'hidden',
+            // opacity: 0,
+            // overflow: 'hidden',
           }}
         >
           <Box
@@ -376,7 +376,7 @@ export default function ClockSection() {
               px: 2,
               // transform: 'translateX(20px)',
               fontSize: { xs: '50px', lg: '100px' },
-              opacity: 0,
+              opacity: 1,
             }}
           >
             Undangan Pernikahan
@@ -699,6 +699,7 @@ export default function ClockSection() {
                 >
                   Nasser
                 </Box>
+
                 <Box
                   component='span'
                   sx={{
@@ -710,6 +711,7 @@ export default function ClockSection() {
                 >
                   &
                 </Box>
+
                 <Box
                   component='span'
                   sx={{
