@@ -1,6 +1,18 @@
-import { Box, Divider } from '@mui/material';
+import Divider from '@mui/material/Divider';
+import Box from '@mui/material/Box';
+import { useSearchParams } from 'next/navigation';
+import { useMemo } from 'react';
 
 export default function OpeningSection() {
+  const search = useSearchParams();
+  const recipient = search.get('recipient');
+  const _recipient = useMemo(() => {
+    if (recipient) {
+      return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
+    }
+    return 'Penerima';
+  }, [recipient]);
+
   return (
     <Box
       sx={{
@@ -13,15 +25,28 @@ export default function OpeningSection() {
         position: 'relative',
       }}
     >
-      <Box component='p' sx={{ fontSize: '30px' }}>
+      <Box component='p' sx={{ fontSize: '40px' }}>
         بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
       </Box>
 
-      <Divider sx={{ my: 4, width: '80%', borderColor: '#555' }} />
+      <Divider sx={{ width: '80%', my: 6, borderColor: '#555' }} />
 
-      <Box component='p' sx={{ fontSize: '24px' }}>
-        اَلسَلامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ
+      <Box component='p' sx={{ '& span': { color: '#888' }, mb: 2 }}>
+        <span>Yth.</span> {_recipient}
       </Box>
+      <Box component='p' sx={{ fontSize: '12px', color: '#888' }}>
+        di tempat
+      </Box>
+
+      {/* <Box
+        component='p'
+        className='centralwell'
+        sx={{ fontSize: '40px', mb: 2 }}
+      >
+        Undangan Pernikahan
+      </Box>
+
+      <Box component='p'  className='centralwell'  sx={{ fontSize: '30px', mb: 2 }}>Nasser & Nindy</Box> */}
 
       <Box
         // ref={infoScrollRef}

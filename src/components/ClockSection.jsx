@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import Button from '@mui/material/Button';
 import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import Image from 'next/image';
@@ -15,6 +14,7 @@ import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
 import { useSearchParams } from 'next/navigation';
+import Divider from '@mui/material/Divider';
 
 export default function ClockSection() {
   gsap.registerPlugin(ScrollTrigger);
@@ -28,39 +28,11 @@ export default function ClockSection() {
   const handContainerRef = useRef(null);
   const handRef = useRef(null);
   const handImageRef = useRef(null);
-  const introRef = useRef(null);
-  const h1ElementRef = useRef(null);
-  const h2ElementRef = useRef(null);
-  const introWelcomeRef = useRef(null);
-  const introDateRef = useRef(null);
-  const introLocationRef = useRef(null);
-  const websiteContentRef = useRef(null);
-  const websiteContentFirstRef = useRef(null);
-  const infoScrollRef = useRef(null);
   const calendarRef = useRef(null);
   const locationRef = useRef(null);
   const soundRef = useRef(null);
 
-  const search = useSearchParams();
-  const recipient = search.get('recipient');
-  const _recipient = useMemo(() => {
-    if (recipient) {
-      return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
-    }
-    return 'Penerima';
-  }, [recipient]);
-
-  const introHeaders = [
-    `<span>Yth.</span> ${_recipient}`,
-    '<span>Tanggal &</span> waktu 🗓',
-    '<span>Lokasi</span> acara 📍',
-  ];
-
-  const imagesHandlers = [
-    '/images/img-2.jpg',
-    '/images/img-3.jpg',
-    '/images/img-4.jpg',
-  ];
+ 
 
   const handlePlay = () => {
     setIsMuted((v) => {
@@ -102,26 +74,8 @@ export default function ClockSection() {
 
   useGSAP(
     () => {
-      let currentCycle = -1;
       let steps = 8;
       const pinnedHeight = window.innerHeight * steps;
-
-      const updateHeaderText = () => {
-        if (h1ElementRef.current) {
-          h1ElementRef.current.innerHTML =
-            introHeaders[Math.min(currentCycle, introHeaders.length - 1)];
-        }
-      };
-
-      const updateImage = () => {
-        if (handImageRef.current) {
-          gsap.to(handImageRef.current, { opacity: 0, duration: 0.1 });
-          setCurrentImage(
-            imagesHandlers[Math.min(currentCycle, imagesHandlers.length - 1)]
-          );
-          gsap.to(handImageRef.current, { opacity: 1, duration: 1 });
-        }
-      };
 
       ScrollTrigger.create({
         trigger: stickyRef.current,
@@ -133,9 +87,6 @@ export default function ClockSection() {
 
         onUpdate: (self) => {
           const progress = self.progress;
-
-          // gsap.to(stickyRef.current, { opacity: 1, duration: 0.5 });
-
           const rotationProgress = Math.min((progress * steps) / 5, 1);
           const totalRotation = rotationProgress * 1800 - 90;
           const rotationInCycle = ((totalRotation + 90) % 360) - 90;
@@ -143,198 +94,217 @@ export default function ClockSection() {
           const newCycle = Math.floor((totalRotation + 90) / 360);
 
           if (newCycle === 0) {
-            gsap.to(introWelcomeRef.current.querySelectorAll('p'), {
-              x: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.1,
-            });
+            gsap.to(
+              stickyRef.current
+                .querySelector('.intro-copy')
+                .querySelectorAll('p'),
+              {
+                x: 0,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.1,
+              }
+            );
+
+         
           } else {
-            gsap.to(introWelcomeRef.current.querySelectorAll('p'), {
-              x: 20,
-              opacity: 0,
-              duration: 0.5,
-              stagger: 0.1,
-            });
+            gsap.to(
+              stickyRef.current
+                .querySelector('.intro-copy')
+                .querySelectorAll('p'),
+              {
+                x: 20,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.1,
+              }
+            );
           }
 
-          if (newCycle === 1) {
-            gsap.to(introDateRef.current.querySelectorAll('p'), {
-              x: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.1,
-            });
+          // if (newCycle === 1) {
+          //   gsap.to(introDateRef.current.querySelectorAll('p'), {
+          //     x: 0,
+          //     opacity: 1,
+          //     duration: 0.5,
+          //     stagger: 0.1,
+          //   });
 
-            gsap.to(calendarRef.current, {
-              opacity: 1,
-              bottom: '30px',
-              right: '30px',
-              duration: 1,
-              scale: 1,
+          //   gsap.to(calendarRef.current, {
+          //     opacity: 1,
+          //     bottom: '30px',
+          //     right: '30px',
+          //     duration: 1,
+          //     scale: 1,
+          //   });
+          // } else {
+          //   gsap.to(introDateRef.current.querySelectorAll('p'), {
+          //     x: 20,
+          //     opacity: 0,
+          //     duration: 0.5,
+          //     stagger: 0.1,
+          //   });
+          // }
+
+          // if (newCycle === 2) {
+          //   gsap.to(introLocationRef.current.querySelectorAll('p'), {
+          //     x: 0,
+          //     opacity: 1,
+          //     duration: 0.5,
+          //     stagger: 0.1,
+          //   });
+          //   gsap.to(locationRef.current, {
+          //     opacity: 1,
+          //     bottom: '80px',
+          //     right: '30px',
+          //     duration: 1,
+          //     scale: 1,
+          //   });
+          // } else {
+          //   gsap.to(introLocationRef.current.querySelectorAll('p'), {
+          //     x: 20,
+          //     opacity: 0,
+          //     duration: 0.5,
+          //     stagger: 0.1,
+          //   });
+          // }
+
+          if (progress >= 1 / steps) {
+            gsap.set(handContainerRef.current, {
+              rotationZ: 270,
+            });
+            gsap.to(handImageRef.current, { opacity: 0, duration: 0.3 });
+            gsap.set(handImageRef.current, { rotationZ: -270 });
+            stickyRef.current.querySelector('.info-scroll').innerHTML =
+              'Keep scrolling';
+
+            gsap.to(stickyRef.current.querySelector('.greetings'), {
+              opacity: 0,
+              duration: 0.3,
             });
           } else {
-            gsap.to(introDateRef.current.querySelectorAll('p'), {
-              x: 20,
-              opacity: 0,
-              duration: 0.5,
-              stagger: 0.1,
+            gsap.set(handContainerRef.current, {
+              rotationZ: rotationInCycle,
             });
-          }
-
-          if (newCycle === 2) {
-            gsap.to(introLocationRef.current.querySelectorAll('p'), {
-              x: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.1,
-            });
-            gsap.to(locationRef.current, {
-              opacity: 1,
-              bottom: '80px',
-              right: '30px',
-              duration: 1,
-              scale: 1,
-            });
-          } else {
-            gsap.to(introLocationRef.current.querySelectorAll('p'), {
-              x: 20,
-              opacity: 0,
-              duration: 0.5,
-              stagger: 0.1,
-            });
-          }
-
-          if (progress <= 3 / steps) {
-            gsap.set(handContainerRef.current, { rotationZ: rotationInCycle });
+            gsap.to(handImageRef.current, { opacity: 1, duration: 0.3 });
             gsap.set(handImageRef.current, { rotationZ: -rotationInCycle });
 
-            if (totalRotation >= 20 && infoScrollRef.current)
-              infoScrollRef.current.innerHTML = 'Keep scrolling';
-
-            if (
-              newCycle !== currentCycle &&
-              newCycle >= 0 &&
-              newCycle < introHeaders.length
-            ) {
-              currentCycle = newCycle;
-              updateHeaderText();
-              updateImage();
-            }
-          } else {
-            gsap.set(handContainerRef.current, { rotationZ: -90 });
-            gsap.set(handImageRef.current, { rotationZ: 90 });
+            gsap.to(stickyRef.current.querySelector('.greetings'), {
+              opacity: 1,
+              duration: 0.3,
+            });
           }
 
-          if (progress <= 4 / steps) {
-            const animationProgress = Math.max(
-              0,
-              (progress - 3 / steps) / (1 / steps)
-            );
-            const newHeight = gsap.utils.interpolate(
-              50,
-              100,
-              animationProgress
-            );
-            const newOpacity = gsap.utils.interpolate(1, 0, animationProgress);
-            gsap.set(handRef.current, { height: `${newHeight}%` });
-            gsap.set(introRef.current, { opacity: 1 });
-            gsap.set(h1ElementRef.current, { opacity: newOpacity });
-            gsap.set(h1ElementRef.current.querySelector('span'), {
+          if (progress >= 1 / steps && progress < 2 / steps) {
+            const aProgress = (progress - 1 / steps) / (1 / steps);
+            const newHeight = gsap.utils.interpolate(50, 100, aProgress);
+            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
+            const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
+            gsap.set(stickyRef.current.querySelector('.heading'), {
               opacity: newOpacity,
             });
-
-            const _opacityProgress = Math.max(
-              0,
-              (progress - 3 / steps) / (1 / steps)
-            );
-            const _newOpacity = gsap.utils.interpolate(1, 0, _opacityProgress);
-
-            gsap.set(handImageRef.current, { opacity: _newOpacity });
-          } else {
-            gsap.set(introRef.current, { opacity: 0 });
+            gsap.set(handRef.current, { height: `${newHeight}%` });
+            gsap.set(stickyRef.current.querySelector('.intro-title'), {
+              opacity: _newOpacity,
+            });
           }
 
-          if (progress <= 5 / steps) {
-            const scaleProgress = Math.max(
-              0,
-              (progress - 4 / steps) / (1 / steps)
-            );
-            const opacityProgress = Math.min(
-              (progress - 4 / steps) / (1 / steps),
-              1
-            );
-            const newScale = gsap.utils.interpolate(1, 20, scaleProgress);
-            const newOpacity = gsap.utils.interpolate(1, 0, opacityProgress);
-
+          if (progress >= 2 / steps && progress < 3 / steps) {
+            const aProgress = (progress - 2 / steps) / (1 / steps);
+            const newScale = gsap.utils.interpolate(1, 20, aProgress);
+            const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(handRef.current, { scale: newScale });
-            gsap.set(h2ElementRef.current, { opacity: newOpacity });
-            gsap.set(infoScrollRef.current, { opacity: newOpacity });
+            gsap.set(stickyRef.current.querySelector('.heading'), {
+              opacity: newOpacity,
+            });
+            gsap.set(stickyRef.current.querySelector('.info-scroll'), {
+              opacity: newOpacity,
+            });
           }
 
-          if (progress <= 5.5 / steps) {
-            const opacityProgress = Math.min(
-              (progress - 5 / steps) / (0.5 / steps),
-              1
-            );
-            const newOpacity = gsap.utils.interpolate(1, 0, opacityProgress);
+          if (progress >= 3 / steps && progress < 4 / steps) {
+            const aProgress = (progress - 3 / steps) / (1 / steps);
+            const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(handRef.current, { opacity: newOpacity });
           }
 
-          if (progress >= 5.5 / steps && progress < 7 / steps) {
-            const revealProgress = Math.max(
-              0,
-              (progress - 5.5 / steps) / (1 / steps)
-            );
-            const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
-            gsap.set(websiteContentRef.current, { opacity: newOpacity });
-
-            const newHeight = gsap.utils.interpolate(0, 80, revealProgress);
-
-            gsap.set(websiteContentFirstRef.current.querySelectorAll('span'), {
-              height: newHeight,
+          if (progress >= 4 / steps && progress < 7 / steps) {
+            const aProgress = (progress - 4 / steps) / (3 / steps);
+            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
+            gsap.set(stickyRef.current.querySelector('.content'), {
+              opacity: newOpacity,
             });
 
-            const newScale = gsap.utils.interpolate(0, 0.5, revealProgress);
-
-            gsap.set(websiteContentFirstRef.current.querySelector('.spinner'), {
-              scale: newScale,
-            });
+            const newHeight = gsap.utils.interpolate(0, 100, aProgress);
 
             gsap.set(
-              websiteContentFirstRef.current.querySelectorAll(
-                '.spinner .spinner-inner'
-              ),
+              stickyRef.current
+                .querySelector('.content')
+                .querySelectorAll('span'),
               {
-                rotateZ: revealProgress * 360,
+                height: newHeight,
+              }
+            );
+
+            const newScale = gsap.utils.interpolate(0, 1, aProgress);
+
+            gsap.set(
+              stickyRef.current
+                .querySelector('.content-spinner')
+                .querySelector('.spinner'),
+              {
+                scale: newScale,
+              }
+            );
+
+            gsap.set(
+              stickyRef.current
+                .querySelector('.content-spinner')
+                .querySelectorAll('.spinner .spinner-inner'),
+              {
+                rotateZ: aProgress * 360,
                 stagger: 0.5,
               }
             );
 
-            gsap.to(soundRef.current, {
+            gsap.to(locationRef.current, {
               opacity: 1,
               bottom: '130px',
               right: '30px',
               duration: 1,
               scale: 1,
             });
+
+            gsap.to(calendarRef.current, {
+              opacity: 1,
+              bottom: '80px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
+
+            gsap.to(soundRef.current, {
+              opacity: 1,
+              bottom: '30px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
           }
 
-          if (progress >= 7 / steps) {
-            const animationProgress = Math.max(
-              0,
-              (progress - 7 / steps) / (1 / steps)
-            );
+          if (progress >= 6 / steps) {
+            const aProgress = Math.max(0, (progress - 6 / steps) / (2 / steps));
 
-            const newHeight = gsap.utils.interpolate(100, 0, animationProgress);
+            const newHeight = gsap.utils.interpolate(100, 0, aProgress);
 
             gsap.set(
-              websiteContentRef.current.querySelector('.video-content'),
+              stickyRef.current
+                .querySelector('.content')
+                .querySelector('.video-content'),
               { height: `${newHeight}vh` }
             );
           }
 
-          updateHeaderText();
+          // updateHeaderText();
 
           return () => {
             ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
@@ -364,9 +334,8 @@ export default function ClockSection() {
           }}
         >
           <Box
-            component='h2'
-            className='centralwell'
-            ref={h2ElementRef}
+            component='h1'
+            className='centralwell greetings'
             sx={{
               position: 'absolute',
               top: '30%',
@@ -375,11 +344,32 @@ export default function ClockSection() {
               textAlign: 'center',
               px: 2,
               // transform: 'translateX(20px)',
-              fontSize: { xs: '50px', lg: '100px' },
-              opacity: 1,
+              fontSize: "40px",
+
+              '& span': {
+                color: '#666',
+              },
             }}
           >
             Undangan Pernikahan
+          </Box>
+
+          <Box
+            component='h2'
+            className='centralwell heading'
+            sx={{
+              position: 'absolute',
+              top: '30%',
+              left: 0,
+              right: 0,
+              textAlign: 'center',
+              px: 2,
+              // transform: 'translateX(20px)',
+              fontSize: "40px",
+              opacity: 0,
+            }}
+          >
+            Anda diundang
           </Box>
 
           <Box
@@ -434,7 +424,6 @@ export default function ClockSection() {
           </Box>
 
           <Box
-            ref={introRef}
             className='intro'
             sx={{
               position: 'absolute',
@@ -446,16 +435,16 @@ export default function ClockSection() {
             }}
           >
             <Box
-              ref={h1ElementRef}
-              component='h1'
+              className='intro-title'
+              component='h3'
               sx={{
-                fontSize: { xs: '18px', md: '20px', lg: '30px' },
+                fontSize: "14px",
                 fontWeight: 500,
                 letterSpacing: '-0.01em',
-                '& > span': { color: '#666' },
+                '& span': { color: '#666' },
               }}
             >
-              <span>Yth.</span> {_recipient}
+              Nasser <span>&</span> Nindy
             </Box>
 
             <Box
@@ -465,43 +454,45 @@ export default function ClockSection() {
                 willChange: 'transform',
               }}
               className='intro-copy'
-              ref={introWelcomeRef}
             >
               <Box
                 component='p'
                 sx={{
                   position: 'relative',
-                  fontSize: { xs: '14px', lg: '16px' },
+                  fontSize: '12px',
                   marginTop: '0.75rem',
                   transform: 'translateX(20px)',
                   lineHeight: '130%',
                   opacity: 0,
-                  color: '#444',
+                  // color: '#444',
                 }}
               >
-                di tempat.
+                Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
               </Box>
-            </Box>
-
-            <Box
-              sx={{
-                maxWidth: '80%',
-                position: 'absolute',
-                willChange: 'transform',
-              }}
-              className='intro-copy'
-              ref={introDateRef}
-            >
               <Box
                 component='p'
                 sx={{
                   position: 'relative',
-                  fontSize: { xs: '14px', lg: '16px' },
+                  fontSize: '12px',
                   marginTop: '0.75rem',
                   transform: 'translateX(20px)',
                   lineHeight: '130%',
                   opacity: 0,
-                  color: '#444',
+                  color: '#555',
+                }}
+              >
+                Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
+                Khusus Ibukota Jakarta 12210.
+              </Box>
+              <Box
+                component='p'
+                sx={{
+                  position: 'relative',
+                  fontSize: '12px',
+                  marginTop: '0.75rem',
+                  transform: 'translateX(20px)',
+                  lineHeight: '130%',
+                  opacity: 0,
                 }}
               >
                 Sabtu, 7 Desember, 2024. 07:00 Pagi
@@ -515,7 +506,7 @@ export default function ClockSection() {
                   transform: 'translateX(20px)',
                   lineHeight: '130%',
                   opacity: 0,
-                  color: '#444',
+                  color: '#555',
                 }}
               >
                 {countDown}
@@ -529,7 +520,6 @@ export default function ClockSection() {
                 willChange: 'transform',
               }}
               className='intro-copy'
-              ref={introLocationRef}
             >
               <Box
                 component='p'
@@ -564,7 +554,7 @@ export default function ClockSection() {
           </Box>
 
           <Box
-            ref={infoScrollRef}
+            className='info-scroll'
             component='span'
             sx={{
               position: 'absolute',
@@ -582,8 +572,7 @@ export default function ClockSection() {
           </Box>
 
           <Box
-            ref={websiteContentRef}
-            className='website-content'
+            className='content'
             sx={{
               position: 'absolute',
               opacity: 0,
@@ -623,7 +612,7 @@ export default function ClockSection() {
             </Box>
 
             <Box
-              ref={websiteContentFirstRef}
+              className='content-spinner'
               sx={{
                 display: 'flex',
                 flexDirection: 'column',

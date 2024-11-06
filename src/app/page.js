@@ -18,18 +18,6 @@ export default function Home() {
     }, 1000);
   }, []);
 
-  // return (
-  //   <Suspense>
-  //     <ClockSection />
-  //     <Box sx={{ height: '100vh' }} />
-  //     <PanelSection />
-  //     <Box sx={{ height: '100vh' }} />
-  //     <RevealSection />
-  //     <Box sx={{ height: '100vh' }} />
-  //     <ShowCaseSection />
-  //   </Suspense>
-  // );
-
   return (
     <ReactLenis
       root

@@ -34,18 +34,18 @@ export default function ShowCaseSection() {
           const progress = self.progress;
 
           if (progress >= 0 / steps && progress < 1.5 / steps) {
-            console.log(0);
+
 
             const revealProgress = Math.max(
               0,
-              (progress - 0 / steps) / (1 / steps)
+              (progress - 0 / steps) / (1.5 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
 
             gsap.set(showCaseOneRef.current.querySelector('.showcase-image'), {
               opacity: newScale,
-              scale: newScale / 2,
+              scale: newScale,
             });
 
             const newHeight = gsap.utils.interpolate(0, 100, revealProgress);
@@ -67,18 +67,17 @@ export default function ShowCaseSection() {
           }
 
           if (progress >= 1.5 / steps && progress < 3 / steps) {
-            console.log(1);
 
             const revealProgress = Math.max(
               0,
-              (progress - 1.5 / steps) / (1 / steps)
+              (progress - 1.5 / steps) / (1.5 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
 
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-image'), {
               opacity: newScale,
-              scale: newScale / 2,
+              scale: newScale,
             });
 
             const newHeight = gsap.utils.interpolate(0, 100, revealProgress);
@@ -100,11 +99,9 @@ export default function ShowCaseSection() {
           }
 
           if (progress >= 3 / steps && progress < 4.5 / steps) {
-            console.log(2);
-
             const revealProgress = Math.max(
               0,
-              (progress - 3 / steps) / (1 / steps)
+              (progress - 3 / steps) / (1.5 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -113,7 +110,7 @@ export default function ShowCaseSection() {
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-0'),
               {
-                scale: newScale / 2,
+                scale: newScale,
                 opacity: newOpacity,
               }
             );
@@ -121,7 +118,7 @@ export default function ShowCaseSection() {
             gsap.set(
               showCaseThreeRef.current.querySelector('.showcase-image-1'),
               {
-                scale: newScale / 2,
+                scale: newScale,
                 opacity: newOpacity,
               }
             );
@@ -156,8 +153,6 @@ export default function ShowCaseSection() {
           }
 
           if (progress >= 4.5 / steps && progress < 5.5 / steps) {
-            console.log(3);
-
             const revealProgress = Math.max(
               0,
               (progress - 4.5 / steps) / (1 / steps)
@@ -186,7 +181,7 @@ export default function ShowCaseSection() {
           if (progress >= 5.5 / steps && progress < 6 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 5.5 / steps) / (1 / steps)
+              (progress - 5.5 / steps) / (0.5 / steps)
             );
 
             const newOpacity = gsap.utils.interpolate(1, 0, revealProgress);

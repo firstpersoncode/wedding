@@ -60,10 +60,25 @@ export default function RevealSection() {
             cardRight.style.opacity = 1 - progress * 2;
           });
 
-          const opacityProgress = Math.min(progress * 2, 1);
-          const newOpacity = gsap.utils.interpolate(0, 1, opacityProgress);
+          if (progress >= 0.5 / 3 && progress < 2 / 3) {
+            const opacityProgress = (progress - 0.5 / 3) / (1.5 / 3);
+            const newOpacity = gsap.utils.interpolate(0, 1, opacityProgress);
 
-          gsap.set(contentRef.current, { opacity: newOpacity });
+            gsap.set(contentRef.current.querySelectorAll('.line'), {
+              opacity: newOpacity,
+              stagger: 0.1,
+            });
+          }
+
+          if (progress >= 2 / 3) {
+            const opacityProgress = (progress - 2 / 3) / (1 / 3);
+            const newOpacity = gsap.utils.interpolate(1, 0, opacityProgress);
+
+            gsap.set(contentRef.current.querySelectorAll('.line'), {
+              opacity: newOpacity,
+              stagger: 0.1,
+            });
+          }
 
           // const radiusProgress = Math.min(progress, 1);
           // const newRadius = gsap.utils.interpolate(0, 100, radiusProgress);
@@ -100,7 +115,7 @@ export default function RevealSection() {
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
 
-        borderRadius: '50%',
+        borderRadius: '100%',
       }}
     >
       <Box
@@ -122,9 +137,9 @@ export default function RevealSection() {
           height: '100vh',
           overflow: 'hidden',
           display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: "center"
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
         <Box className='main-content'>
@@ -132,7 +147,6 @@ export default function RevealSection() {
             ref={contentRef}
             sx={{
               position: 'relative',
-              opacity: 0,
             }}
           >
             {/* <Box
@@ -172,17 +186,21 @@ export default function RevealSection() {
                   position: 'relative',
                   margin: '0.5em 0',
                   textAlign: 'center',
+                  opacity: 0,
 
                   '& p': {
                     position: 'relative',
                     color: '#fff',
                     // fontWeight: 300,
-                    //   fontSize: '24px',
+                    fontSize: '12px',
                   },
                 },
               }}
             >
-              <Box className='line' sx={{ '& p': { fontSize: '24px' } }}>
+              <Box
+                className='line arabic'
+                sx={{ '& p': { fontSize: '24px !important' } }}
+              >
                 <p>
                   وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
                   اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ
@@ -217,7 +235,7 @@ export default function RevealSection() {
             sx={{
               position: 'absolute',
               top: '50%',
-                transform: 'translateY(-50%)',
+              transform: 'translateY(-50%)',
               left: 0,
               '& .row': {
                 position: 'relative',
