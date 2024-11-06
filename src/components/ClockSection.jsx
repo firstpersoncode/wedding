@@ -451,7 +451,9 @@ export default function ClockSection() {
               sx={{
                 maxWidth: '80%',
                 position: 'absolute',
-                willChange: 'opacity',
+                "& p": {
+                  willChange: 'transform, opacity',
+                }
               }}
               className='intro-copy'
             >
@@ -464,7 +466,6 @@ export default function ClockSection() {
                   transform: 'translateX(20px)',
                   lineHeight: '130%',
                   opacity: 0,
-                  // color: '#444',
                 }}
               >
                 Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
@@ -517,7 +518,9 @@ export default function ClockSection() {
               sx={{
                 maxWidth: '80%',
                 position: 'absolute',
-                willChange: 'opacity',
+                "& p": {
+                  willChange: 'transform, opacity',
+                }
               }}
               className='intro-copy'
             >
