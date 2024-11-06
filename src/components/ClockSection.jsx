@@ -21,18 +21,12 @@ export default function ClockSection() {
   const [bottomSheet, setBottomSheet] = useState(null);
   const [countDown, setCountDown] = useState('');
   const [isMuted, setIsMuted] = useState(true);
-  const [currentImage, setCurrentImage] = useState('/images/img-0.jpg');
   const audioRef = useRef(null);
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
-  const handContainerRef = useRef(null);
-  const handRef = useRef(null);
-  const handImageRef = useRef(null);
   const calendarRef = useRef(null);
   const locationRef = useRef(null);
   const soundRef = useRef(null);
-
- 
 
   const handlePlay = () => {
     setIsMuted((v) => {
@@ -87,17 +81,12 @@ export default function ClockSection() {
 
         onUpdate: (self) => {
           const progress = self.progress;
-          const rotationProgress = Math.min((progress * steps) / 5, 1);
-          const totalRotation = rotationProgress * 1800 - 90;
-          const rotationInCycle = ((totalRotation + 90) % 360) - 90;
 
-          const newCycle = Math.floor((totalRotation + 90) / 360);
-
-          if (newCycle === 0) {
+          if (progress >= 0 / steps && progress < 1 / steps) {
             gsap.to(
               stickyRef.current
                 .querySelector('.intro-copy')
-                .querySelectorAll('p'),
+                .querySelectorAll('.location'),
               {
                 x: 0,
                 opacity: 1,
@@ -106,14 +95,36 @@ export default function ClockSection() {
               }
             );
 
-         
+            gsap.to(
+              stickyRef.current
+                .querySelector('.intro-copy')
+                .querySelectorAll('.date'),
+              {
+                x: 0,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.1,
+              }
+            );
           } else {
             gsap.to(
               stickyRef.current
                 .querySelector('.intro-copy')
-                .querySelectorAll('p'),
+                .querySelectorAll('.location'),
               {
-                x: 20,
+                x: -20,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.1,
+              }
+            );
+
+            gsap.to(
+              stickyRef.current
+                .querySelector('.intro-copy')
+                .querySelectorAll('.date'),
+              {
+                x: -20,
                 opacity: 0,
                 duration: 0.5,
                 stagger: 0.1,
@@ -121,59 +132,7 @@ export default function ClockSection() {
             );
           }
 
-          // if (newCycle === 1) {
-          //   gsap.to(introDateRef.current.querySelectorAll('p'), {
-          //     x: 0,
-          //     opacity: 1,
-          //     duration: 0.5,
-          //     stagger: 0.1,
-          //   });
-
-          //   gsap.to(calendarRef.current, {
-          //     opacity: 1,
-          //     bottom: '30px',
-          //     right: '30px',
-          //     duration: 1,
-          //     scale: 1,
-          //   });
-          // } else {
-          //   gsap.to(introDateRef.current.querySelectorAll('p'), {
-          //     x: 20,
-          //     opacity: 0,
-          //     duration: 0.5,
-          //     stagger: 0.1,
-          //   });
-          // }
-
-          // if (newCycle === 2) {
-          //   gsap.to(introLocationRef.current.querySelectorAll('p'), {
-          //     x: 0,
-          //     opacity: 1,
-          //     duration: 0.5,
-          //     stagger: 0.1,
-          //   });
-          //   gsap.to(locationRef.current, {
-          //     opacity: 1,
-          //     bottom: '80px',
-          //     right: '30px',
-          //     duration: 1,
-          //     scale: 1,
-          //   });
-          // } else {
-          //   gsap.to(introLocationRef.current.querySelectorAll('p'), {
-          //     x: 20,
-          //     opacity: 0,
-          //     duration: 0.5,
-          //     stagger: 0.1,
-          //   });
-          // }
-
           if (progress >= 1 / steps) {
-            gsap.set(handContainerRef.current, {
-              rotationZ: 270,
-            });
-            gsap.to(handImageRef.current, { opacity: 0, duration: 0.3 });
-            gsap.set(handImageRef.current, { rotationZ: -270 });
             stickyRef.current.querySelector('.info-scroll').innerHTML =
               'Keep scrolling';
 
@@ -182,11 +141,11 @@ export default function ClockSection() {
               duration: 0.3,
             });
           } else {
-            gsap.set(handContainerRef.current, {
-              rotationZ: rotationInCycle,
-            });
-            gsap.to(handImageRef.current, { opacity: 1, duration: 0.3 });
-            gsap.set(handImageRef.current, { rotationZ: -rotationInCycle });
+            // gsap.set(handContainerRef.current, {
+            //   rotationZ: rotationInCycle,
+            // });
+            // gsap.to(handImageRef.current, { opacity: 1, duration: 0.3 });
+            // gsap.set(handImageRef.current, { rotationZ: -rotationInCycle });
 
             gsap.to(stickyRef.current.querySelector('.greetings'), {
               opacity: 1,
@@ -196,13 +155,20 @@ export default function ClockSection() {
 
           if (progress >= 1 / steps && progress < 2 / steps) {
             const aProgress = (progress - 1 / steps) / (1 / steps);
-            const newHeight = gsap.utils.interpolate(50, 100, aProgress);
+            const newHeight = gsap.utils.interpolate(0, 5, aProgress);
+            const newWidth = gsap.utils.interpolate(50, 100, aProgress);
+            const newRadius = gsap.utils.interpolate(50, 0, aProgress);
             const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.heading'), {
               opacity: newOpacity,
             });
-            gsap.set(handRef.current, { height: `${newHeight}%` });
+            gsap.set(stickyRef.current.querySelector('.dot'), {
+              height: `${newHeight}%`,
+              width: `${newWidth}%`,
+              borderRadius: `${newRadius}%`,
+              opacity: gsap.utils.interpolate(0.3, 1, aProgress)
+            });
             gsap.set(stickyRef.current.querySelector('.intro-title'), {
               opacity: _newOpacity,
             });
@@ -212,7 +178,9 @@ export default function ClockSection() {
             const aProgress = (progress - 2 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
-            gsap.set(handRef.current, { scale: newScale });
+            gsap.set(stickyRef.current.querySelector('.dot'), {
+              scale: newScale,
+            });
             gsap.set(stickyRef.current.querySelector('.heading'), {
               opacity: newOpacity,
             });
@@ -224,7 +192,9 @@ export default function ClockSection() {
           if (progress >= 3 / steps && progress < 4 / steps) {
             const aProgress = (progress - 3 / steps) / (1 / steps);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
-            gsap.set(handRef.current, { opacity: newOpacity });
+            gsap.set(stickyRef.current.querySelector('.dot'), {
+              opacity: newOpacity,
+            });
           }
 
           if (progress >= 4 / steps && progress < 7 / steps) {
@@ -234,7 +204,7 @@ export default function ClockSection() {
               opacity: newOpacity,
             });
 
-            const newHeight = gsap.utils.interpolate(0, 100, aProgress);
+            const newHeight = gsap.utils.interpolate(0, 150, aProgress);
 
             gsap.set(
               stickyRef.current
@@ -334,226 +304,142 @@ export default function ClockSection() {
           }}
         >
           <Box
-            component='h1'
-            className='centralwell greetings'
             sx={{
-              position: 'absolute',
-              top: '30%',
-              left: 0,
-              right: 0,
-              textAlign: 'center',
-              px: 2,
-              // transform: 'translateX(20px)',
-              fontSize: "40px",
-
-              '& span': {
-                color: '#666',
-              },
-            }}
-          >
-            Undangan Pernikahan
-          </Box>
-
-          <Box
-            component='h2'
-            className='centralwell heading'
-            sx={{
-              position: 'absolute',
-              top: '30%',
-              left: 0,
-              right: 0,
-              textAlign: 'center',
-              px: 2,
-              // transform: 'translateX(20px)',
-              fontSize: "40px",
-              opacity: 0,
-            }}
-          >
-            Anda diundang
-          </Box>
-
-          <Box
-            ref={handContainerRef}
-            className='hand-container'
-            sx={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%) rotate(-90deg)',
-              width: '800px',
-              height: '800px',
               display: 'flex',
               justifyContent: 'center',
-              alignItems: 'flex-start',
-              transformOrigin: 'center center',
-              transformStyle: 'preserve-3d',
-              willChange: 'transform',
-              zIndex: 2,
+              alignItems: 'center',
+              flexDirection: 'column',
+              height: '100vh',
             }}
           >
             <Box
-              ref={handRef}
-              className='hand'
+              component='h1'
+              className='corinthia greetings'
               sx={{
-                position: 'absolute',
-                width: '5.5%',
-                // height: '52.75%',
-                height: '50%',
-                backgroundColor: 'rgb(238, 238, 238)',
-                borderRadius: '1000px',
-                // transform: 'translateY(-20px)',
-                willChange: 'transform',
-                overflow: 'hidden',
+                textAlign: 'center',
+                px: 2,
+                fontSize: '50px',
+                '& span': {
+                  color: '#666',
+                },
               }}
             >
-              <Box
-                ref={handImageRef}
-                sx={{
-                  position: 'relative',
-                  width: '800px',
-                  height: '800px',
-                  transformOrigin: 'center center',
-                  transform: 'translate(-45%, -45%)',
-                  transformStyle: 'preserve-3d',
-                  willChange: 'transform',
-                }}
-              >
-                <Image src={currentImage} alt='' fill objectFit='cover' />
-              </Box>
+              Wedding Invitation
             </Box>
-          </Box>
 
-          <Box
-            className='intro'
-            sx={{
-              position: 'absolute',
-              px: 2,
-              top: 'calc(50% - 20px)',
-              left: { xs: 0, md: '32.5%' },
-              width: { xs: '100%', md: '22.5%' },
-              willChange: 'transform',
-            }}
-          >
+            <Box
+              component='h2'
+              className='corinthia heading'
+              sx={{
+                textAlign: 'center',
+                px: 2,
+                fontSize: '50px',
+                opacity: 0,
+              }}
+            >
+              Please join us
+            </Box>
+
             <Box
               className='intro-title'
               component='h3'
               sx={{
-                fontSize: "14px",
                 fontWeight: 500,
-                letterSpacing: '-0.01em',
                 '& span': { color: '#666' },
+                mb: 4,
+                fontSize: '24px',
               }}
             >
               Nasser <span>&</span> Nindy
             </Box>
 
             <Box
+              className='intro'
               sx={{
-                maxWidth: '80%',
-                position: 'absolute',
-                "& p": {
-                  willChange: 'transform, opacity',
-                }
+                px: 2,
+                willChange: 'transform',
               }}
-              className='intro-copy'
             >
               <Box
-                component='p'
                 sx={{
-                  position: 'relative',
-                  fontSize: '12px',
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
+                  '& p': {
+                    textAlign: 'center',
+                    willChange: 'transform, opacity',
+                  },
                 }}
+                className='intro-copy'
               >
-                Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
-              </Box>
-              <Box
-                component='p'
-                sx={{
-                  position: 'relative',
-                  fontSize: '12px',
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
-                  color: '#555',
-                }}
-              >
-                Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
-                Khusus Ibukota Jakarta 12210.
-              </Box>
-              <Box
-                component='p'
-                sx={{
-                  position: 'relative',
-                  fontSize: '12px',
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
-                }}
-              >
-                Sabtu, 7 Desember, 2024. 07:00 Pagi
-              </Box>
-              <Box
-                component='p'
-                sx={{
-                  position: 'relative',
-                  fontSize: { xs: '12px', lg: '14px' },
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
-                  color: '#555',
-                }}
-              >
-                {countDown}
+                <Box
+                  component='p'
+                  className='location'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    transform: 'translateX(20px)',
+                    lineHeight: '130%',
+                    opacity: 0,
+                  }}
+                >
+                  Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
+                </Box>
+                <Box
+                  component='p'
+                  className='location'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    transform: 'translateX(20px)',
+                    lineHeight: '130%',
+                    opacity: 0,
+                    color: '#888',
+                  }}
+                >
+                  Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
+                  Khusus Ibukota Jakarta 12210.
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    transform: 'translateX(20px)',
+                    lineHeight: '130%',
+                    opacity: 0,
+                  }}
+                >
+                  Sabtu, 7 Desember, 2024. 07:00 Pagi
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    transform: 'translateX(20px)',
+                    lineHeight: '130%',
+                    opacity: 0,
+                    color: '#888',
+                  }}
+                >
+                  {countDown}
+                </Box>
               </Box>
             </Box>
 
             <Box
+              className='dot'
               sx={{
-                maxWidth: '80%',
                 position: 'absolute',
-                "& p": {
-                  willChange: 'transform, opacity',
-                }
+                borderRadius: '50%',
+                backgroundColor: '#fff',
+                width: "50%",
+                height: "1px",
+                willChange: 'transform',
+                transform: 'scale(1)',
+                opacity: 0.3,
               }}
-              className='intro-copy'
-            >
-              <Box
-                component='p'
-                sx={{
-                  position: 'relative',
-                  fontSize: { xs: '14px', lg: '16px' },
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
-                  color: '#444',
-                }}
-              >
-                Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
-              </Box>
-              <Box
-                component='p'
-                sx={{
-                  position: 'relative',
-                  fontSize: { xs: '14px', lg: '16px' },
-                  marginTop: '0.75rem',
-                  transform: 'translateX(20px)',
-                  lineHeight: '130%',
-                  opacity: 0,
-                  color: '#444',
-                }}
-              >
-                Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
-                Khusus Ibukota Jakarta 12210.
-              </Box>
-            </Box>
+            />
           </Box>
 
           <Box
@@ -561,14 +447,11 @@ export default function ClockSection() {
             component='span'
             sx={{
               position: 'absolute',
-              bottom: '100px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              p: 2,
+              bottom: '50px',
+              width: '100%',
+              textAlign: 'center',
               animation: 'bounce 1s infinite alternate',
               color: '#666',
-              // opacity: 0,
-              fontSize: '12px',
             }}
           >
             Scroll
@@ -631,7 +514,7 @@ export default function ClockSection() {
             >
               <Box
                 component='h1'
-                className='centralwell'
+                className='corinthia'
                 sx={{
                   position: 'relative',
                   fontSize: { xs: '50px', lg: '100px' },
@@ -682,6 +565,7 @@ export default function ClockSection() {
 
                 <Box
                   component='span'
+                  className='monsieur'
                   sx={{
                     display: 'block',
                     textAlign: 'left',
@@ -689,23 +573,23 @@ export default function ClockSection() {
                     overflow: 'hidden',
                   }}
                 >
-                  Nasser
+                  The
                 </Box>
-
                 <Box
                   component='span'
+                  className='monsieur'
                   sx={{
                     display: 'block',
-                    textAlign: 'center',
                     height: 0,
                     overflow: 'hidden',
+                    textAlign: 'center',
                   }}
                 >
-                  &
+                  .
                 </Box>
-
                 <Box
                   component='span'
+                  className='monsieur'
                   sx={{
                     display: 'block',
                     textAlign: 'right',
@@ -713,7 +597,7 @@ export default function ClockSection() {
                     overflow: 'hidden',
                   }}
                 >
-                  Nindy
+                  Wedding
                 </Box>
               </Box>
             </Box>

@@ -5,22 +5,39 @@
 
 * {
   margin: 0;
-  padding: 0
+  padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100vw;
   overflow-x: hidden;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans);
+  font-family: var(--font-poiret-one);
 }
 
-.centralwell {
-  font-family: var(--font-centralwell) !important;
+/* .corinthia {
+  font-family: var(--font-corinthia) !important;
+} */
+
+.monsieur {
+  font-family: var(--font-monsieur) !important;
+}
+
+.corinthia {
+  font-family: var(--font-corinthia) !important;
+}
+
+.poiret-one {
+  font-family: var(--font-poiret-one) !important;
 }
 
 @keyframes bounce {
-  0% { transform: translateX(-50%) translateY(0); }
-  100% { transform: translateX(-50%) translateY(-10px); }
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
 }

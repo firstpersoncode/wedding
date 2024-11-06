@@ -8,6 +8,7 @@ import PanelSection from '@/components/PanelSection';
 import Box from '@mui/material/Box';
 import ShowCaseSection from '@/components/ShowCaseSection';
 import OpeningSection from '@/components/OpeningSection';
+import Section from '@/components/Section';
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -42,7 +43,9 @@ export default function Home() {
         >
           <OpeningSection />
           <ClockSection />
-          <Box sx={{ height: '100vh' }} />
+          <Section>
+            <p>We are getting married!</p>
+          </Section>
           <RevealSection />
           <ShowCaseSection />
           <PanelSection />

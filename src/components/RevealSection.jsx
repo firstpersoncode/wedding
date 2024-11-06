@@ -196,23 +196,11 @@ export default function RevealSection() {
                     position: 'relative',
                     color: '#fff',
                     // fontWeight: 300,
-                    fontSize: '12px',
+                    // fontSize: '12px',
                   },
                 },
               }}
             >
-              <Box
-                className='line arabic'
-                sx={{ '& p': { fontSize: '24px !important' } }}
-              >
-                <p>
-                  وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
-                  اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ
-                  مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ
-                  يَّتَفَكَّرُوْنَ
-                </p>
-              </Box>
-              <Divider className='divider' />
               <Box className='line'>
                 <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah</p>
               </Box>
@@ -228,7 +216,6 @@ export default function RevealSection() {
                   menjadikan di antaramu rasa kasih dan sayang.
                 </p>
               </Box>
-              <Divider className='divider' />
               <Box className='line' sx={{ '& p': { fontWeight: 'bold' } }}>
                 <p>QS Ar-rum 21</p>
               </Box>
@@ -260,7 +247,7 @@ export default function RevealSection() {
             <Box className='row'>
               <Card
                 className='card card-left'
-                sx={{ borderTopLeftRadius: '100%', overflow: 'hidden' }}
+                sx={{ overflow: 'hidden' }}
               >
                 <Box
                   component='video'
@@ -283,7 +270,7 @@ export default function RevealSection() {
               </Card>
               <Card
                 className='card card-right'
-                sx={{ borderTopRightRadius: '100%', overflow: 'hidden' }}
+                sx={{overflow: 'hidden' }}
               >
                 <Image
                   src={`/images/img-2.jpg`}

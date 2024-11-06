@@ -107,7 +107,7 @@ export default function PanelSection() {
       >
         <Box
           component='h4'
-          className='centralwell'
+          className='monsieur'
           sx={{
             fontSize: { xs: '30px', lg: '50px' },
             color: '#000',

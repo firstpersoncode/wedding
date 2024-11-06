@@ -19,7 +19,7 @@ export default function ShowCaseSection() {
 
   useGSAP(
     () => {
-      let steps = 8;
+      let steps = 10;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -33,10 +33,10 @@ export default function ShowCaseSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 1.5 / steps) {
+          if (progress >= 0 / steps && progress < 2 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 0 / steps) / (1.5 / steps)
+              (progress - 0 / steps) / (2 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -64,10 +64,10 @@ export default function ShowCaseSection() {
             });
           }
 
-          if (progress >= 1.5 / steps && progress < 3 / steps) {
+          if (progress >= 2 / steps && progress < 4 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 1.5 / steps) / (1.5 / steps)
+              (progress - 2 / steps) / (2 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -95,10 +95,10 @@ export default function ShowCaseSection() {
             });
           }
 
-          if (progress >= 3 / steps && progress < 4.5 / steps) {
+          if (progress >= 4 / steps && progress < 6 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 3 / steps) / (1.5 / steps)
+              (progress - 4 / steps) / (2 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -149,10 +149,10 @@ export default function ShowCaseSection() {
             });
           }
 
-          if (progress >= 4.5 / steps && progress < 5.5 / steps) {
+          if (progress >= 6 / steps && progress < 8 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 4.5 / steps) / (1 / steps)
+              (progress - 6 / steps) / (2 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -175,10 +175,10 @@ export default function ShowCaseSection() {
             });
           }
 
-          if (progress >= 5.5 / steps && progress < 6 / steps) {
+          if (progress >= 8 / steps && progress < 8.5 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 5.5 / steps) / (0.5 / steps)
+              (progress - 8 / steps) / (0.5 / steps)
             );
 
             const newOpacity = gsap.utils.interpolate(1, 0, revealProgress);
@@ -196,15 +196,15 @@ export default function ShowCaseSection() {
             );
 
             gsap.to(containerRef.current, {
-              backgroundColor: '#000',
+              backgroundColor: '#0a0a0a',
               duration: 0.3,
             });
           }
 
-          if (progress >= 6 / steps && progress < 7 / steps) {
+          if (progress >= 8.5 / steps && progress < 9 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 6 / steps) / (1 / steps)
+              (progress - 8.5 / steps) / (0.5 / steps)
             );
 
             const newScale = gsap.utils.interpolate(3, 5, revealProgress);
@@ -222,16 +222,21 @@ export default function ShowCaseSection() {
             });
           }
 
-          if (progress >= 7 / steps) {
+          if (progress >= 9 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 7 / steps) / (1 / steps)
+              (progress - 9 / steps) / (1 / steps)
             );
 
             const newOpacity = gsap.utils.interpolate(0, 1, revealProgress);
 
             gsap.set(showCaseFiveRef.current, {
               opacity: newOpacity,
+            });
+
+            gsap.set(showCaseFiveRef.current.querySelectorAll('p'), {
+              opacity: newOpacity,
+              stagger: 0.3,
             });
           } else {
             gsap.to(showCaseFiveRef.current, {
@@ -303,20 +308,19 @@ export default function ShowCaseSection() {
               height: 0,
               opacity: 0,
               overflow: 'hidden',
-              p: 2,
               textAlign: 'center',
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
               Nasser Maronie Bin Jimmy Maronie
             </Box>
-            <Box sx={{ fontSize: '11px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               Adalah putra kedua
             </Box>
-            <Box sx={{ fontSize: '11px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               dari pasangan Bpk. Jimmy Maronie dan Ibu. Nurlenny Muin
             </Box>
-            <Box sx={{ fontSize: '11px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               Lahir pada tanggal 27 Maret 1992, di Makassar
             </Box>
           </Box>
@@ -364,20 +368,19 @@ export default function ShowCaseSection() {
               height: 0,
               opacity: 0,
               overflow: 'hidden',
-              p: 2,
               textAlign: 'center',
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
               Anindya Salsabila Binti Sugiyanto
             </Box>
-            <Box sx={{ fontSize: '12px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               Adalah putri kedua
             </Box>
-            <Box sx={{ fontSize: '12px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               dari pasangan Bpk. Sugiyanto dan Ibu. Elly Nurlaili
             </Box>
-            <Box sx={{ fontSize: '12px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               Lahir pada tanggal 23 February 1999, di Jakarta
             </Box>
           </Box>
@@ -436,15 +439,16 @@ export default function ShowCaseSection() {
               mx: 'auto',
               height: 0,
               overflow: 'hidden',
-              p: 2,
               textAlign: 'center',
             }}
           >
-            <Box sx={{ fontSize: '12px' }} component='p'>
-              Keduanya adalah pasangan yang saling mencintai dan saling
-              mendukung
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              Keduanya adalah pasangan yang saling mencintai
             </Box>
-            <Box sx={{ fontSize: '12px' }} component='p'>
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              dan saling mendukung
+            </Box>
+            <Box sx={{ fontSize: '14px' }} component='p'>
               Mereka selalu bersama dalam suka dan duka
             </Box>
           </Box>
@@ -503,11 +507,17 @@ export default function ShowCaseSection() {
               textAlign: 'center',
             }}
           >
-            <Box sx={{ fontSize: '12px' }} component='p'>
-              Mereka akan menempuh hidup baru dalam ikatan pernikahan
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              Mereka akan menempuh hidup baru
             </Box>
-            <Box sx={{ fontSize: '12px' }} component='p'>
-              Yang Insya Allah akan dilaksanakan pada tanggal 7 Desember 2024.
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              dalam ikatan pernikahan
+            </Box>
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              Yang Insya Allah akan dilaksanakan
+            </Box>
+            <Box sx={{ fontSize: '14px' }} component='p'>
+              pada tanggal 7 Desember 2024.
             </Box>
           </Box>
         </Box>
@@ -524,13 +534,17 @@ export default function ShowCaseSection() {
             justifyContent: 'center',
             alignItems: 'center',
             backgroundColor: '#fff',
+            flexDirection: 'column',
             opacity: 0,
-            mx: 'auto',
-            textWrap: 'nowrap',
+
+            '& p': {
+              opacity: 0,
+              willChange: 'opacity',
+            },
           }}
         >
           <Box
-            component='h4'
+            component='p'
             sx={{
               fontSize: '14px',
               fontWeight: 300,
@@ -538,7 +552,18 @@ export default function ShowCaseSection() {
               textAlign: 'center',
             }}
           >
-            Kehadiran Anda adalah suatu kehormatan bagi kami
+            Kehadiran Anda
+          </Box>
+          <Box
+            component='p'
+            sx={{
+              fontSize: '14px',
+              fontWeight: 300,
+              color: '#000',
+              textAlign: 'center',
+            }}
+          >
+            Adalah suatu kehormatan bagi kami
           </Box>
         </Box>
       </Box>

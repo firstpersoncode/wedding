@@ -23,32 +23,42 @@ export default function OpeningSection() {
         textAlign: 'center',
         flexDirection: 'column',
         position: 'relative',
-        maxWidth: "600px",
-        mx: "auto",
+        maxWidth: '600px',
+        mx: 'auto',
       }}
     >
-      <Box component='p' sx={{ fontSize: '40px' }}>
+      <Box
+        component='p'
+        sx={{
+          position: 'absolute',
+          top: '50px',
+          textAlign: 'center',
+          width: '100%',
+          fontSize: '24px',
+        }}
+      >
         بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
       </Box>
 
-      <Divider sx={{ width: '80%', my: 6, borderColor: '#555' }} />
-
-      <Box component='p' sx={{ '& span': { color: '#888' }, mb: 2 }}>
+      <Box component='p' sx={{ fontSize: '24px', '& span': { color: '#888' } }}>
         <span>Yth.</span> {_recipient}
       </Box>
-      <Box component='p' sx={{ fontSize: '12px', color: '#888' }}>
+      <Divider
+        sx={{ borderColor: '#fff', opacity: 0.3, width: '50%', my: 3 }}
+      />
+      <Box component='p' sx={{ color: '#888' }}>
         di tempat
       </Box>
 
       {/* <Box
         component='p'
-        className='centralwell'
+        className='corinthia'
         sx={{ fontSize: '40px', mb: 2 }}
       >
         Undangan Pernikahan
       </Box>
 
-      <Box component='p'  className='centralwell'  sx={{ fontSize: '30px', mb: 2 }}>Nasser & Nindy</Box> */}
+      <Box component='p'  className='corinthia'  sx={{ fontSize: '30px', mb: 2 }}>Nasser & Nindy</Box> */}
 
       <Box
         // ref={infoScrollRef}
@@ -56,13 +66,10 @@ export default function OpeningSection() {
         sx={{
           position: 'absolute',
           bottom: '50px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          p: 2,
+          width: '100%',
+          textAlign: 'center',
           animation: 'bounce 1s infinite alternate',
           color: '#666',
-          // opacity: 0,
-          fontSize: '12px',
         }}
       >
         Scroll
