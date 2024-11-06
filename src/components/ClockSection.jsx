@@ -451,7 +451,7 @@ export default function ClockSection() {
               sx={{
                 maxWidth: '80%',
                 position: 'absolute',
-                willChange: 'transform',
+                willChange: 'opacity',
               }}
               className='intro-copy'
             >
@@ -517,7 +517,7 @@ export default function ClockSection() {
               sx={{
                 maxWidth: '80%',
                 position: 'absolute',
-                willChange: 'transform',
+                willChange: 'opacity',
               }}
               className='intro-copy'
             >
