@@ -346,12 +346,24 @@ export default function ClockSection() {
               sx={{
                 fontWeight: 500,
                 '& span': { color: '#666' },
-                mb: 4,
                 fontSize: '24px',
               }}
             >
               Nasser <span>&</span> Nindy
             </Box>
+
+            <Box
+              className='dot'
+              sx={{
+                my: 3,
+                backgroundColor: '#fff',
+                width: "50%",
+                height: "1px",
+                willChange: 'transform',
+                transform: 'scale(1)',
+                opacity: 0.3,
+              }}
+            />
 
             <Box
               className='intro'
@@ -374,7 +386,6 @@ export default function ClockSection() {
                   className='location'
                   sx={{
                     position: 'relative',
-                    marginTop: '0.75rem',
                     transform: 'translateX(20px)',
                     lineHeight: '130%',
                     opacity: 0,
@@ -427,19 +438,7 @@ export default function ClockSection() {
               </Box>
             </Box>
 
-            <Box
-              className='dot'
-              sx={{
-                position: 'absolute',
-                borderRadius: '50%',
-                backgroundColor: '#fff',
-                width: "50%",
-                height: "1px",
-                willChange: 'transform',
-                transform: 'scale(1)',
-                opacity: 0.3,
-              }}
-            />
+         
           </Box>
 
           <Box

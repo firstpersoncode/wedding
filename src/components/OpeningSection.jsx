@@ -23,24 +23,23 @@ export default function OpeningSection() {
         textAlign: 'center',
         flexDirection: 'column',
         position: 'relative',
-        maxWidth: '600px',
-        mx: 'auto',
       }}
     >
       <Box
         component='p'
         sx={{
-          position: 'absolute',
-          top: '50px',
+          // position: 'absolute',
+          // top: '50px',
           textAlign: 'center',
           width: '100%',
-          fontSize: '24px',
+          fontSize: '40px',
+          mb: 6
         }}
       >
         بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
       </Box>
 
-      <Box component='p' sx={{ fontSize: '24px', '& span': { color: '#888' } }}>
+      <Box component='p' sx={{ fontSize: '20px', '& span': { color: '#888' } }}>
         <span>Yth.</span> {_recipient}
       </Box>
       <Divider
