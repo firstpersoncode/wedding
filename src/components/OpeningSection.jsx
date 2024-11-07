@@ -64,7 +64,7 @@ export default function OpeningSection() {
         component='span'
         sx={{
           position: 'absolute',
-          bottom: '50px',
+          bottom: '80px',
           width: '100%',
           textAlign: 'center',
           animation: 'bounce 1s infinite alternate',

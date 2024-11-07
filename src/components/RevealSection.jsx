@@ -2,13 +2,11 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import { useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
-import { Divider } from '@mui/material';
 
 export default function RevealSection() {
-  gsap.registerPlugin(ScrollTrigger);
   const mainRef = useRef(null);
   const contentRef = useRef(null);
   const triggerRef = useRef(null);
@@ -49,7 +47,7 @@ export default function RevealSection() {
               progress * leftRotationValues[index]
             }deg)`;
 
-            cardLeft.style.opacity = 1 - progress * 2;
+            cardLeft.style.opacity = 1 - (progress * 2) / 2;
 
             cardRight.style.transform = `translateX(${
               progress * rightXValues[index]
@@ -57,7 +55,7 @@ export default function RevealSection() {
               progress * rightRotationValues[index]
             }deg)`;
 
-            cardRight.style.opacity = 1 - progress * 2;
+            cardRight.style.opacity = 1 - (progress * 2) / 2;
           });
 
           if (progress >= 0.5 / 3 && progress < 2 / 3) {
@@ -89,10 +87,6 @@ export default function RevealSection() {
           // });
         },
       });
-
-      return () => {
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      };
     },
     {
       scope: mainRef,
@@ -245,10 +239,7 @@ export default function RevealSection() {
             }}
           >
             <Box className='row'>
-              <Card
-                className='card card-left'
-                sx={{ overflow: 'hidden' }}
-              >
+              <Card className='card card-left' sx={{ overflow: 'hidden' }}>
                 <Box
                   component='video'
                   autoPlay
@@ -268,10 +259,7 @@ export default function RevealSection() {
                   {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
                 </Box>
               </Card>
-              <Card
-                className='card card-right'
-                sx={{overflow: 'hidden' }}
-              >
+              <Card className='card card-right' sx={{ overflow: 'hidden' }}>
                 <Image
                   src={`/images/img-2.jpg`}
                   alt=''

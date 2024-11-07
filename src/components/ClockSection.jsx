@@ -1,31 +1,17 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
-import Image from 'next/image';
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import PlaceIcon from '@mui/icons-material/Place';
-import { BottomSheet } from 'react-spring-bottom-sheet';
-import Close from '@mui/icons-material/Close';
-import DirectionsIcon from '@mui/icons-material/Directions';
-import MapIcon from '@mui/icons-material/Map';
-import { useSearchParams } from 'next/navigation';
-import Divider from '@mui/material/Divider';
 
 export default function ClockSection() {
-  gsap.registerPlugin(ScrollTrigger);
-  const [bottomSheet, setBottomSheet] = useState(null);
-  const [countDown, setCountDown] = useState('');
   const [isMuted, setIsMuted] = useState(true);
   const audioRef = useRef(null);
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
-  const calendarRef = useRef(null);
-  const locationRef = useRef(null);
   const soundRef = useRef(null);
 
   const handlePlay = () => {
@@ -44,28 +30,6 @@ export default function ClockSection() {
     });
   };
 
-  const calculateCountdown = () => {
-    const targetDate = new Date('2024-12-07T07:00:00'); // Set your target date here
-    const now = new Date();
-    const totalSeconds = Math.floor((targetDate - now) / 1000);
-
-    const months = Math.floor(totalSeconds / (3600 * 24 * 30));
-    const days = Math.floor((totalSeconds % (3600 * 24 * 30)) / (3600 * 24));
-    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
-  };
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCountDown(calculateCountdown());
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   useGSAP(
     () => {
       let steps = 8;
@@ -83,51 +47,14 @@ export default function ClockSection() {
           const progress = self.progress;
 
           if (progress >= 0 / steps && progress < 1 / steps) {
-            gsap.to(
+            const aProgress = (progress - 0 / steps) / (1 / steps);
+            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
+            gsap.set(
               stickyRef.current
                 .querySelector('.intro-copy')
-                .querySelectorAll('.location'),
+                .querySelectorAll('.intro-title'),
               {
-                x: 0,
-                opacity: 1,
-                duration: 0.5,
-                stagger: 0.1,
-              }
-            );
-
-            gsap.to(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('.date'),
-              {
-                x: 0,
-                opacity: 1,
-                duration: 0.5,
-                stagger: 0.1,
-              }
-            );
-          } else {
-            gsap.to(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('.location'),
-              {
-                x: -20,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.1,
-              }
-            );
-
-            gsap.to(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('.date'),
-              {
-                x: -20,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.1,
+                opacity: newOpacity,
               }
             );
           }
@@ -135,22 +62,6 @@ export default function ClockSection() {
           if (progress >= 1 / steps) {
             stickyRef.current.querySelector('.info-scroll').innerHTML =
               'Keep scrolling';
-
-            gsap.to(stickyRef.current.querySelector('.greetings'), {
-              opacity: 0,
-              duration: 0.3,
-            });
-          } else {
-            // gsap.set(handContainerRef.current, {
-            //   rotationZ: rotationInCycle,
-            // });
-            // gsap.to(handImageRef.current, { opacity: 1, duration: 0.3 });
-            // gsap.set(handImageRef.current, { rotationZ: -rotationInCycle });
-
-            gsap.to(stickyRef.current.querySelector('.greetings'), {
-              opacity: 1,
-              duration: 0.3,
-            });
           }
 
           if (progress >= 1 / steps && progress < 2 / steps) {
@@ -158,41 +69,42 @@ export default function ClockSection() {
             const newHeight = gsap.utils.interpolate(0, 5, aProgress);
             const newWidth = gsap.utils.interpolate(50, 100, aProgress);
             const newRadius = gsap.utils.interpolate(50, 0, aProgress);
-            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
-            gsap.set(stickyRef.current.querySelector('.heading'), {
-              opacity: newOpacity,
-            });
-            gsap.set(stickyRef.current.querySelector('.dot'), {
+
+            gsap.set(stickyRef.current.querySelector('.bar'), {
               height: `${newHeight}%`,
               width: `${newWidth}%`,
               borderRadius: `${newRadius}%`,
-              opacity: gsap.utils.interpolate(0.3, 1, aProgress)
+              opacity: gsap.utils.interpolate(0.3, 1, aProgress),
             });
-            gsap.set(stickyRef.current.querySelector('.intro-title'), {
+
+            gsap.set(stickyRef.current.querySelector('.greetings'), {
               opacity: _newOpacity,
             });
+
+            gsap.set(
+              stickyRef.current
+                .querySelector('.intro-copy')
+                .querySelectorAll('.intro-title'),
+              {
+                opacity: _newOpacity,
+              }
+            );
           }
 
           if (progress >= 2 / steps && progress < 3 / steps) {
             const aProgress = (progress - 2 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
-            const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
-            gsap.set(stickyRef.current.querySelector('.dot'), {
+
+            gsap.set(stickyRef.current.querySelector('.bar'), {
               scale: newScale,
-            });
-            gsap.set(stickyRef.current.querySelector('.heading'), {
-              opacity: newOpacity,
-            });
-            gsap.set(stickyRef.current.querySelector('.info-scroll'), {
-              opacity: newOpacity,
             });
           }
 
           if (progress >= 3 / steps && progress < 4 / steps) {
             const aProgress = (progress - 3 / steps) / (1 / steps);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
-            gsap.set(stickyRef.current.querySelector('.dot'), {
+            gsap.set(stickyRef.current.querySelector('.bar'), {
               opacity: newOpacity,
             });
           }
@@ -236,22 +148,6 @@ export default function ClockSection() {
               }
             );
 
-            gsap.to(locationRef.current, {
-              opacity: 1,
-              bottom: '130px',
-              right: '30px',
-              duration: 1,
-              scale: 1,
-            });
-
-            gsap.to(calendarRef.current, {
-              opacity: 1,
-              bottom: '80px',
-              right: '30px',
-              duration: 1,
-              scale: 1,
-            });
-
             gsap.to(soundRef.current, {
               opacity: 1,
               bottom: '30px',
@@ -273,12 +169,6 @@ export default function ClockSection() {
               { height: `${newHeight}vh` }
             );
           }
-
-          // updateHeaderText();
-
-          return () => {
-            ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-          };
         },
       });
     },
@@ -319,46 +209,23 @@ export default function ClockSection() {
                 textAlign: 'center',
                 px: 2,
                 fontSize: '50px',
+                opacity: 1,
                 '& span': {
                   color: '#666',
                 },
+                willChange: 'opacity',
               }}
             >
               Wedding Invitation
             </Box>
 
             <Box
-              component='h2'
-              className='corinthia heading'
-              sx={{
-                textAlign: 'center',
-                px: 2,
-                fontSize: '50px',
-                opacity: 0,
-              }}
-            >
-              Please join us
-            </Box>
-
-            <Box
-              className='intro-title'
-              component='h3'
-              sx={{
-                fontWeight: 500,
-                '& span': { color: '#666' },
-                fontSize: '24px',
-              }}
-            >
-              Nasser <span>&</span> Nindy
-            </Box>
-
-            <Box
-              className='dot'
+              className='bar'
               sx={{
                 my: 3,
                 backgroundColor: '#fff',
-                width: "50%",
-                height: "1px",
+                width: '50%',
+                height: '1px',
                 willChange: 'transform',
                 transform: 'scale(1)',
                 opacity: 0.3,
@@ -382,63 +249,20 @@ export default function ClockSection() {
                 className='intro-copy'
               >
                 <Box
-                  component='p'
-                  className='location'
+                  className='intro-title'
+                  component='h3'
                   sx={{
-                    position: 'relative',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
+                    fontWeight: 500,
+                    '& span': { color: '#666' },
+                    fontSize: '30px',
                     opacity: 0,
+                    willChange: 'opacity',
                   }}
                 >
-                  Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
-                </Box>
-                <Box
-                  component='p'
-                  className='location'
-                  sx={{
-                    position: 'relative',
-                    marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
-                    opacity: 0,
-                    color: '#888',
-                  }}
-                >
-                  Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
-                  Khusus Ibukota Jakarta 12210.
-                </Box>
-                <Box
-                  component='p'
-                  className='date'
-                  sx={{
-                    position: 'relative',
-                    marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
-                    opacity: 0,
-                  }}
-                >
-                  Sabtu, 7 Desember, 2024. 07:00 Pagi
-                </Box>
-                <Box
-                  component='p'
-                  className='date'
-                  sx={{
-                    position: 'relative',
-                    marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
-                    opacity: 0,
-                    color: '#888',
-                  }}
-                >
-                  {countDown}
+                  Nasser <span>&</span> Nindy
                 </Box>
               </Box>
             </Box>
-
-         
           </Box>
 
           <Box
@@ -446,7 +270,7 @@ export default function ClockSection() {
             component='span'
             sx={{
               position: 'absolute',
-              bottom: '50px',
+              bottom: '80px',
               width: '100%',
               textAlign: 'center',
               animation: 'bounce 1s infinite alternate',
@@ -492,7 +316,7 @@ export default function ClockSection() {
                 transform: 'scale(1.3)',
               }}
             >
-              <source src='/videos/bg-video-2.mp4' type='video/mp4' />
+              <source src='/videos/bg-video-low.mp4' type='video/mp4' />
               {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
             </Box>
 
@@ -584,7 +408,7 @@ export default function ClockSection() {
                     textAlign: 'center',
                   }}
                 >
-                  .
+                  {' '}
                 </Box>
                 <Box
                   component='span'
@@ -615,123 +439,12 @@ export default function ClockSection() {
           opacity: 0,
           zIndex: 5,
           scale: 5,
-          display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
         <IconButton sx={{ color: '#fff' }} onClick={handlePlay}>
           {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
         </IconButton>
       </Box>
-
-      <Box
-        ref={calendarRef}
-        sx={{
-          position: 'fixed',
-          bottom: '50%',
-          right: '50%',
-          opacity: 0,
-          zIndex: 5,
-          scale: 5,
-          display: !Boolean(bottomSheet) ? 'block' : 'none',
-        }}
-      >
-        <IconButton
-          sx={{ color: '#fff' }}
-          onClick={() => setBottomSheet('DATE')}
-        >
-          <CalendarMonthIcon />
-        </IconButton>
-      </Box>
-
-      <Box
-        ref={locationRef}
-        sx={{
-          position: 'fixed',
-          bottom: '50%',
-          right: '50%',
-          opacity: 0,
-          zIndex: 5,
-          scale: 5,
-          display: !Boolean(bottomSheet) ? 'block' : 'none',
-        }}
-      >
-        <IconButton
-          sx={{ color: '#fff' }}
-          onClick={() => setBottomSheet('CALENDAR')}
-        >
-          <PlaceIcon />
-        </IconButton>
-      </Box>
-
-      <BottomSheet
-        scrollLocking
-        open={!!Boolean(bottomSheet)}
-        onDismiss={() => setBottomSheet('')}
-      >
-        <IconButton
-          onClick={() => setBottomSheet('')}
-          sx={{ position: 'absolute', top: 0, right: 0, opacity: 0.5 }}
-        >
-          <Close />
-        </IconButton>
-        <Box
-          sx={{
-            backgroundColor: '#fff',
-            color: '#000 !important',
-            // minHeight: '300px',
-            p: 2,
-            pb: 4,
-          }}
-        >
-          {bottomSheet === 'DATE' ? (
-            <Box>
-              <Box component='p'>Sabtu,</Box>
-              <Box component='p'>7 Desember, 2024.</Box>
-              <Box component='p' sx={{ mb: 2 }}>
-                07:00 Pagi
-              </Box>
-              <Box component='p' sx={{ fontSize: '12px' }}>
-                {countDown}
-              </Box>
-            </Box>
-          ) : bottomSheet === 'CALENDAR' ? (
-            <Box>
-              <Box component='p' sx={{ mb: 2 }}>
-                Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
-              </Box>
-              <Box component='p' sx={{ fontSize: '12px' }}>
-                Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
-                Khusus Ibukota Jakarta 12210.
-              </Box>
-              <Box
-                sx={{
-                  justifyContent: 'flex-end',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-                role='button'
-                onClick={() => {
-                  // open google map in new tab
-                  window.open(
-                    'https://www.google.com/maps/search/?api=1&query=Restaurant+Kampung+Kecil+Senayan,+Jl.+Tentara+Pelajar,+Grogol+Utara,+Kec.+Kby.+Lama,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12210',
-                    '_blank'
-                  );
-                }}
-              >
-                <IconButton>
-                  <MapIcon />
-                </IconButton>
-                <Box component='p' sx={{ fontSize: '12px' }}>
-                  Petunjuk
-                </Box>
-                <IconButton sx={{ color: (theme) => theme.palette.error.main }}>
-                  <DirectionsIcon sx={{ width: '35px', height: '35px' }} />
-                </IconButton>
-              </Box>
-            </Box>
-          ) : null}
-        </Box>
-      </BottomSheet>
     </>
   );
 }

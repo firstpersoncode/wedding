@@ -244,10 +244,6 @@ export default function ShowCaseSection() {
               duration: 0.3,
             });
           }
-
-          return () => {
-            ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-          };
         },
       });
     },

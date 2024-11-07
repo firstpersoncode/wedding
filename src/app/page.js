@@ -6,9 +6,17 @@ import { Suspense, useEffect, useState } from 'react';
 import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
 import Box from '@mui/material/Box';
-import ShowCaseSection from '@/components/ShowCaseSection';
+import GroomSection from '@/components/GroomSection';
 import OpeningSection from '@/components/OpeningSection';
 import Section from '@/components/Section';
+import LocationSection from '@/components/LocationSection';
+import DateSection from '@/components/DateSection';
+import BrideSection from '@/components/BrideSection';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollToPlugin from 'gsap/ScrollToPlugin';
+import gsap from 'gsap';
+
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -17,6 +25,10 @@ export default function Home() {
       window.scrollTo(0, 0);
       setIsMounted(true);
     }, 1000);
+
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
   }, []);
 
   return (
@@ -43,11 +55,17 @@ export default function Home() {
         >
           <OpeningSection />
           <ClockSection />
+          <LocationSection />
+          <DateSection />
           <Section>
-            <p>We are getting married!</p>
+            <Box sx={{ fontSize: '18px' }}>We are getting married!</Box>
           </Section>
           <RevealSection />
-          <ShowCaseSection />
+          <Section>
+            <Box sx={{ fontSize: '18px' }}>The Couples</Box>
+          </Section>
+          <GroomSection />
+          <BrideSection />
           <PanelSection />
         </Box>
       </Suspense>

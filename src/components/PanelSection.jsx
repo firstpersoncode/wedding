@@ -2,13 +2,11 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import { useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 
 export default function PanelSection() {
-  gsap.registerPlugin(ScrollTrigger);
-
   const sectionColRef = useRef(null);
   const columnsRef = useRef(null);
   const titleRef = useRef(null);
@@ -55,10 +53,6 @@ export default function PanelSection() {
           // });
         },
       });
-
-      return () => {
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      };
     },
     {
       scope: sectionColRef,
