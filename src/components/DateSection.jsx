@@ -12,7 +12,7 @@ export default function DateSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
   const [countDown, setCountDown] = useState('');
   const containerRef = useRef(null);
-  const stickyRef = useRef(null);
+  const triggerRef = useRef(null);
   const dateRef = useRef(null);
 
   const calculateCountdown = () => {
@@ -43,53 +43,15 @@ export default function DateSection() {
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
-        trigger: stickyRef.current,
+        trigger: triggerRef.current,
         start: 'top top',
         end: `+=${pinnedHeight}`,
-        pin: true,
-        pinSpacing: true,
         scrub: true,
 
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 0.25 / steps) {
-            const aProgress = (progress - 0 / steps) / (0.25 / steps);
-            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
-            const newX = gsap.utils.interpolate(-20, 0, aProgress);
-
-            gsap.set(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('.date'),
-              {
-                x: newX,
-                opacity: newOpacity,
-                stagger: 0.1,
-              }
-            );
-          }
-
           if (progress >= 0.25 / steps) {
-            stickyRef.current.querySelector('.info-scroll').innerHTML =
-              'Keep scrolling';
-
-            // const aProgress = (progress - 1 / steps) / (1 / steps);
-            // const newOpacity = gsap.utils.interpolate(1, 0.5, aProgress);
-
-            // const newX = gsap.utils.interpolate(0, 20, aProgress);
-
-            // gsap.set(
-            //   stickyRef.current
-            //     .querySelector('.intro-copy')
-            //     .querySelectorAll('.date'),
-            //   {
-            //     x: newX,
-            //     opacity: newOpacity,
-            //     stagger: 0.1,
-            //   }
-            // );
-
             gsap.to(dateRef.current, {
               opacity: 1,
               bottom: '80px',
@@ -108,101 +70,61 @@ export default function DateSection() {
 
   return (
     <>
-      <Box ref={containerRef} className='section-container'>
+      <Box
+        ref={containerRef}
+        className='section-container'
+        sx={{ height: '100vh', position: 'relative' }}
+      >
         <Box
-          ref={stickyRef}
+          ref={triggerRef}
           sx={{
-            position: 'sticky',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: 'column',
             height: '100vh',
           }}
         >
           <Box
+            className='intro'
             sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              flexDirection: 'column',
-              height: '100vh',
+              px: 2,
+              willChange: 'transform',
             }}
           >
             <Box
-              component='h3'
               sx={{
-                textAlign: 'center',
-                p: 2,
-                mt: 4,
-                fontSize: '50px',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
+                '& p': {
+                  textAlign: 'center',
+                },
               }}
-              className='corinthia'
-            >
-              Waktu
-            </Box>
-
-            <Box
-              className='intro'
-              sx={{
-                px: 2,
-                willChange: 'transform',
-              }}
+              className='intro-copy'
             >
               <Box
+                component='p'
+                className='date'
                 sx={{
-                  '& p': {
-                    textAlign: 'center',
-                    willChange: 'transform, opacity',
-                  },
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  fontSize: '20px',
                 }}
-                className='intro-copy'
               >
-                <Box
-                  component='p'
-                  className='date'
-                  sx={{
-                    position: 'relative',
-                    marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
-                    opacity: 0,
-                    fontSize: '20px',
-                  }}
-                >
-                  Sabtu, 7 Desember, 2024. 07:00 Pagi
-                </Box>
-                <Box
-                  component='p'
-                  className='date'
-                  sx={{
-                    position: 'relative',
-                    marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
-                    lineHeight: '130%',
-                    opacity: 0,
-                    color: '#888',
-                  }}
-                >
-                  {countDown}
-                </Box>
+                Sabtu, 7 Desember, 2024. 07:00 Pagi
+              </Box>
+              <Box
+                component='p'
+                className='date'
+                sx={{
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  color: '#888',
+                }}
+              >
+                {countDown}
               </Box>
             </Box>
-          </Box>
-
-          <Box
-            className='info-scroll'
-            component='span'
-            sx={{
-              position: 'absolute',
-              bottom: '80px',
-              width: '100%',
-              textAlign: 'center',
-              animation: 'bounce 1s infinite alternate',
-              color: '#666',
-            }}
-          >
-            Scroll
           </Box>
         </Box>
       </Box>

@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import Image from 'next/image';
 import { Card } from '@mui/material';
 
 export default function GroomSection() {
@@ -161,7 +160,7 @@ export default function GroomSection() {
             top: 0,
             left: 0,
             right: 0,
-            zIndex: 2
+            zIndex: 2,
           }}
         >
           <Box component='h2' className='corinthia' sx={{ fontSize: '50px' }}>
@@ -196,7 +195,12 @@ export default function GroomSection() {
               willChange: 'transform',
             }}
           >
-            <Image src='/images/img-1.jpg' alt='' fill objectFit='cover' />
+            <Box
+              component='img'
+              src='/images/img-1.jpg'
+              alt=''
+              sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            />
           </Card>
 
           <Box
@@ -247,7 +251,12 @@ export default function GroomSection() {
               willChange: 'transform',
             }}
           >
-            <Image src='/images/img-0.jpg' alt='' fill objectFit='cover' />
+            <Box
+              component='img'
+              src='/images/img-0.jpg'
+              alt=''
+              sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            />
           </Card>
 
           <Box

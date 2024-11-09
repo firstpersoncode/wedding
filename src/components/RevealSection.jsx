@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import Image from 'next/image';
 
 export default function RevealSection() {
   const mainRef = useRef(null);
@@ -14,7 +13,7 @@ export default function RevealSection() {
 
   useGSAP(
     () => {
-      let steps = 2
+      let steps = 3;
       const pinnedHeight = window.innerHeight * steps;
 
       const leftXValues = [-400, -450, -350];
@@ -159,20 +158,6 @@ export default function RevealSection() {
               position: 'relative',
             }}
           >
-            {/* <Box
-            className='logo'
-            sx={{
-              position: 'relative',
-              width: '150px',
-              height: ' 150px',
-              borderRadius: '100%',
-              overflow: 'hidden',
-              //   transform: 'scale(0)',
-            }}
-          >
-            <Image src='/images/logo.png' alt='' fill objectFit='cover' />
-          </Box> */}
-
             <Box
               className='copy'
               sx={{
@@ -272,22 +257,22 @@ export default function RevealSection() {
                 </Box>
               </Card>
               <Card className='card card-right' sx={{ overflow: 'hidden' }}>
-                <Image
+                <Box
+                  component='img'
                   src={`/images/img-2.jpg`}
                   alt=''
-                  fill
-                  objectFit='cover'
+                  sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
                 />
               </Card>
             </Box>
 
             <Box className='row'>
               <Card className='card card-left'>
-                <Image
+                <Box
+                  component='img'
                   src={`/images/img-3.jpg`}
                   alt=''
-                  fill
-                  objectFit='cover'
+                  sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
                 />
               </Card>
               <Card className='card card-right'>
@@ -340,11 +325,11 @@ export default function RevealSection() {
                 className='card card-right'
                 sx={{ borderBottomRightRadius: '100%', overflow: 'hidden' }}
               >
-                <Image
+                <Box
+                  component='img'
                   src={`/images/img-6.jpg`}
                   alt=''
-                  fill
-                  objectFit='cover'
+                  sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
                 />
               </Card>
             </Box>

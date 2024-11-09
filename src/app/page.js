@@ -7,8 +7,7 @@ import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
 import Box from '@mui/material/Box';
 import GroomSection from '@/components/GroomSection';
-import OpeningSection from '@/components/OpeningSection';
-import Section from '@/components/Section';
+// import Section from '@/components/Section';
 import LocationSection from '@/components/LocationSection';
 import DateSection from '@/components/DateSection';
 import BrideSection from '@/components/BrideSection';
@@ -53,7 +52,6 @@ export default function Home() {
             transition: 'opacity 0.5s ease-in',
           }}
         >
-          {/* <OpeningSection /> */}
           <ClockSection />
           <DateSection />
           <LocationSection />

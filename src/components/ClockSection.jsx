@@ -225,9 +225,11 @@ export default function ClockSection() {
             >
               <Box
                 component='p'
+                className='reemkufi'
                 sx={{
                   fontSize: '24px',
                   mb: 2,
+                  color: "#555"
                 }}
               >
                 بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
@@ -235,8 +237,10 @@ export default function ClockSection() {
 
               <Box
                 component='p'
+                className='reemkufi'
                 sx={{
-                  fontSize: '24px',
+                  fontSize: '20px',
+                  color: "#555"
                 }}
               >
                 ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
@@ -354,6 +358,9 @@ export default function ClockSection() {
                 left: 0,
                 opacity: 0.65,
                 transform: 'scale(1.3)',
+              }}
+              onPlay={() => {
+                console.log('loadedd');
               }}
             >
               <source src='/videos/bg-video-low.mp4' type='video/mp4' />

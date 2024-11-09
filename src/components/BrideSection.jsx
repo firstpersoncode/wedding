@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import Image from 'next/image';
 import { Card } from '@mui/material';
 
 export default function BrideSection() {
@@ -196,7 +195,12 @@ export default function BrideSection() {
               willChange: 'transform',
             }}
           >
-            <Image src='/images/img-5.jpg' alt='' fill objectFit='cover' />
+            <Box
+              component='img'
+              src='/images/img-5.jpg'
+              alt=''
+              sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            />
           </Card>
 
           <Box
@@ -247,7 +251,12 @@ export default function BrideSection() {
               willChange: 'transform',
             }}
           >
-            <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+            <Box
+              component='img'
+              src='/images/img-2.jpg'
+              alt=''
+              sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            />
           </Card>
 
           <Box

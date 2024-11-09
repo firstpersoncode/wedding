@@ -15,7 +15,7 @@ import Image from 'next/image';
 export default function LocationSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
   const containerRef = useRef(null);
-  const stickyRef = useRef(null);
+  const triggerRef = useRef(null);
   const locationRef = useRef(null);
 
   useGSAP(
@@ -24,53 +24,15 @@ export default function LocationSection() {
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
-        trigger: stickyRef.current,
+        trigger: triggerRef.current,
         start: 'top top',
         end: `+=${pinnedHeight}`,
-        pin: true,
-        pinSpacing: true,
         scrub: true,
 
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 0.25 / steps) {
-            const aProgress = (progress - 0 / steps) / (0.25 / steps);
-            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
-            const newX = gsap.utils.interpolate(-20, 0, aProgress);
-
-            gsap.set(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('.location'),
-              {
-                x: newX,
-                opacity: newOpacity,
-                stagger: 0.1,
-              }
-            );
-          }
-
           if (progress >= 0.25 / steps) {
-            stickyRef.current.querySelector('.info-scroll').innerHTML =
-              'Keep scrolling';
-
-            // const aProgress = (progress - 1 / steps) / (1 / steps);
-            // const newOpacity = gsap.utils.interpolate(1, 0.5, aProgress);
-
-            // const newX = gsap.utils.interpolate(0, 20, aProgress);
-
-            // gsap.set(
-            //   stickyRef.current
-            //     .querySelector('.intro-copy')
-            //     .querySelectorAll('.location'),
-            //   {
-            //     x: newX,
-            //     opacity: newOpacity,
-            //     stagger: 0.1,
-            //   }
-            // );
-
             gsap.to(locationRef.current, {
               opacity: 1,
               bottom: '130px',
@@ -89,37 +51,57 @@ export default function LocationSection() {
 
   return (
     <>
-      <Box ref={containerRef} className='section-container'>
+      <Box
+        ref={containerRef}
+        className='section-container'
+        sx={{
+          height: '100vh',
+          position: 'relative',
+          perspective: '1px',
+          overflow: 'hidden',
+         
+        }}
+      >
         <Box
-          ref={stickyRef}
           sx={{
-            position: 'sticky',
-            height: '100vh',
+            width: '100%',
+            height: '50%',
+            position: 'absolute',
+            overflow: 'hidden',
+            opacity: 0.3,
+            borderTopLeftRadius: '50%',
+            borderTopRightRadius: '50%',
           }}
         >
           <Box
             sx={{
-              width: '100vw',
-              height: '50vh',
               position: 'absolute',
-              overflow: 'hidden',
-              opacity: 0.3,
-              filter: 'blur(2px)',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              filter: 'blur(1.8px)',
+              backgroundImage: 'url(/images/location.jpg)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundAttachment: 'fixed',
+              // transform: 'scale(1.1)',
             }}
-          >
-            <Image src='/images/location.jpg' alt='' fill objectFit='cover' />
-            <Box
-              sx={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: '50%',
-                background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
-              }}
-            />
-          </Box>
+          />
 
+          <Box
+            sx={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              top: 0,
+              background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+            }}
+          />
+        </Box>
+
+        <Box ref={triggerRef}>
           <Box
             sx={{
               display: 'flex',
@@ -130,23 +112,6 @@ export default function LocationSection() {
               position: 'relative',
             }}
           >
-            <Box
-              component='h3'
-              sx={{
-                textAlign: 'center',
-                p: 2,
-                mt: 4,
-                fontSize: '50px',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-              }}
-              className='corinthia'
-            >
-              Tempat
-            </Box>
-
             <Box
               className='intro'
               sx={{
@@ -169,9 +134,7 @@ export default function LocationSection() {
                   className='location'
                   sx={{
                     position: 'relative',
-                    transform: 'translateX(20px)',
                     lineHeight: '130%',
-                    opacity: 0,
                     fontSize: '20px',
                   }}
                 >
@@ -183,9 +146,7 @@ export default function LocationSection() {
                   sx={{
                     position: 'relative',
                     marginTop: '0.75rem',
-                    transform: 'translateX(20px)',
                     lineHeight: '130%',
-                    opacity: 0,
                     color: '#888',
                   }}
                 >
@@ -194,21 +155,6 @@ export default function LocationSection() {
                 </Box>
               </Box>
             </Box>
-          </Box>
-
-          <Box
-            className='info-scroll'
-            component='span'
-            sx={{
-              position: 'absolute',
-              bottom: '80px',
-              width: '100%',
-              textAlign: 'center',
-              animation: 'bounce 1s infinite alternate',
-              color: '#666',
-            }}
-          >
-            Scroll
           </Box>
         </Box>
       </Box>
