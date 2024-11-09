@@ -119,6 +119,18 @@ export default function GroomSection() {
         }}
       >
         <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
+          }}
+        />
+
+        <Box
           className='video-content'
           component='video'
           autoPlay
@@ -149,6 +161,7 @@ export default function GroomSection() {
             top: 0,
             left: 0,
             right: 0,
+            zIndex: 2
           }}
         >
           <Box component='h2' className='corinthia' sx={{ fontSize: '50px' }}>
@@ -294,6 +307,17 @@ export default function GroomSection() {
             </Box>
           </Box>
         </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+          }}
+        />
       </Box>
     </Box>
   );

@@ -291,7 +291,7 @@ export default function ClockSection() {
                   willChange: 'opacity',
                 }}
               >
-                Nasser <span>&</span> Nindy
+                Nindy <span>&</span> Nasser
               </Box>
             </Box>
 

@@ -57,15 +57,15 @@ export default function Home() {
           <ClockSection />
           <DateSection />
           <LocationSection />
-          <Section>
+          {/* <Section>
             <Box sx={{ fontSize: '18px' }}>We are getting married!</Box>
-          </Section>
+          </Section> */}
           <RevealSection />
-          <Section>
+          {/* <Section>
             <Box sx={{ fontSize: '18px' }}>The Couples</Box>
-          </Section>
-          <GroomSection />
+          </Section> */}
           <BrideSection />
+          <GroomSection />
           <PanelSection />
         </Box>
       </Suspense>

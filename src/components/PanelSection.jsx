@@ -66,7 +66,7 @@ export default function PanelSection() {
       sx={{
         position: 'relative',
         height: '200vh',
-        backgroundColor: '#fff',
+        backgroundColor: 'rgba(255,255,255,1) !important',
         overflow: 'hidden',
 
         // overflow: 'hidden',
@@ -107,7 +107,7 @@ export default function PanelSection() {
             textAlign: 'center',
           }}
         >
-          Nasser & Nindy
+          Nindy & Nasser
         </Box>
       </Box>
 

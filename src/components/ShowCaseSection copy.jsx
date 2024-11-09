@@ -196,7 +196,7 @@ export default function ShowCaseSection() {
             );
 
             gsap.to(containerRef.current, {
-              backgroundColor: '#0a0a0a',
+              backgroundColor: '#000',
               duration: 0.3,
             });
           }

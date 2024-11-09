@@ -121,6 +121,17 @@ export default function RevealSection() {
           position: 'absolute',
           top: 0,
           left: 0,
+          right: 0,
+          height: '50%',
+          background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
+        }}
+      />
+
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
           width: '100%',
           height: '100%',
           backgroundColor: 'rgba(0,0,0,0.75)',
@@ -339,6 +350,17 @@ export default function RevealSection() {
           </Box>
         </Box>
       </Box>
+
+      <Box
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '50%',
+          background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+        }}
+      />
     </Box>
   );
 }
