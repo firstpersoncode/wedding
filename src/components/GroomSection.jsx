@@ -16,7 +16,7 @@ export default function GroomSection() {
 
   useGSAP(
     () => {
-      let steps = 5;
+      let steps = 2;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -30,10 +30,10 @@ export default function GroomSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 2 / steps) {
+          if (progress >= 0 / steps && progress < 0.5 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 0 / steps) / (2 / steps)
+              (progress - 0 / steps) / (0.5 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -51,10 +51,10 @@ export default function GroomSection() {
             });
           }
 
-          if (progress >= 2 / steps && progress < 4 / steps) {
+          if (progress >= 0.5 / steps && progress < 1 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 2 / steps) / (2 / steps)
+              (progress - 0.5 / steps) / (0.5 / steps)
             );
 
             const newX = gsap.utils.interpolate(0, 100, revealProgress);
@@ -79,10 +79,10 @@ export default function GroomSection() {
             });
           }
 
-          if (progress >= 4 / steps) {
+          if (progress >= 1 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 4 / steps) / (1 / steps)
+              (progress - 1 / steps) / (1 / steps)
             );
 
             const newX = gsap.utils.interpolate(0, -100, revealProgress);

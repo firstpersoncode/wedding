@@ -43,7 +43,7 @@ export default function ClockSection() {
 
   useGSAP(
     () => {
-      let steps = 8;
+      let steps = 5;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -59,38 +59,7 @@ export default function ClockSection() {
 
           if (progress >= 0 / steps && progress < 1 / steps) {
             const aProgress = (progress - 0 / steps) / (1 / steps);
-            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
-            gsap.set(
-              stickyRef.current
-                .querySelector('.greetings')
-                .querySelectorAll('p'),
-              {
-                opacity: newOpacity,
-                stagger: 0.3,
-              }
-            );
-          }
-
-          if (progress >= 1 / steps && progress < 2 / steps) {
-            stickyRef.current.querySelector('.info-scroll').innerHTML =
-              'Keep scrolling';
-
-            const aProgress = (progress - 1 / steps) / (1 / steps);
-            const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
-            gsap.set(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('p'),
-              {
-                opacity: newOpacity,
-                stagger: 0.3,
-              }
-            );
-          }
-
-          if (progress >= 2 / steps && progress < 3 / steps) {
-            const aProgress = (progress - 2 / steps) / (1 / steps);
-            const newHeight = gsap.utils.interpolate(0, 5, aProgress);
+            const newHeight = gsap.utils.interpolate(0, 10, aProgress);
             const newWidth = gsap.utils.interpolate(50, 100, aProgress);
             const newRadius = gsap.utils.interpolate(50, 0, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
@@ -132,8 +101,12 @@ export default function ClockSection() {
             );
           }
 
-          if (progress >= 3 / steps && progress < 4 / steps) {
-            const aProgress = (progress - 3 / steps) / (1 / steps);
+          if (progress >= 1 / steps && progress < 2 / steps) {
+            stickyRef.current.querySelector('.info-scroll').innerHTML =
+              'Keep scrolling';
+
+
+            const aProgress = (progress - 1 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.bar'), {
@@ -145,16 +118,16 @@ export default function ClockSection() {
             });
           }
 
-          if (progress >= 4 / steps && progress < 5 / steps) {
-            const aProgress = (progress - 4 / steps) / (1 / steps);
+          if (progress >= 2 / steps && progress < 3 / steps) {
+            const aProgress = (progress - 2 / steps) / (1 / steps);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.bar'), {
               opacity: newOpacity,
             });
           }
 
-          if (progress >= 5 / steps && progress < 6 / steps) {
-            const aProgress = (progress - 5 / steps) / (1 / steps);
+          if (progress >= 3 / steps && progress < 4 / steps) {
+            const aProgress = (progress - 3 / steps) / (1 / steps);
             const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
             gsap.set(stickyRef.current.querySelector('.content'), {
               opacity: newOpacity,
@@ -201,8 +174,8 @@ export default function ClockSection() {
             });
           }
 
-          if (progress >= 6 / steps) {
-            const aProgress = Math.max(0, (progress - 6 / steps) / (2 / steps));
+          if (progress >= 4 / steps) {
+            const aProgress = Math.max(0, (progress - 4 / steps) / (1 / steps));
 
             const newHeight = gsap.utils.interpolate(100, 0, aProgress);
 
@@ -287,8 +260,6 @@ export default function ClockSection() {
                   fontWeight: 500,
                   '& span': { color: '#666' },
                   fontSize: '24px',
-                  opacity: 0,
-                  willChange: 'opacity',
                 }}
               >
                 Nindy <span>&</span> Nasser
@@ -300,11 +271,12 @@ export default function ClockSection() {
               sx={{
                 my: 3,
                 backgroundColor: '#fff',
-                width: 0,
-                height: 0,
+                width: "50%",
+                height: "1px",
                 willChange: 'transform',
                 transform: 'scale(1)',
                 opacity: 0.3,
+                borderBottom: '1px solid #fff',
               }}
             />
 
@@ -313,8 +285,6 @@ export default function ClockSection() {
                 px: 2,
                 '& p': {
                   textAlign: 'center',
-                  willChange: 'opacity',
-                  opacity: 0,
                 },
               }}
               className='intro-copy'

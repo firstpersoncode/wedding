@@ -14,7 +14,8 @@ export default function RevealSection() {
 
   useGSAP(
     () => {
-      const pinnedHeight = window.innerHeight * 3;
+      let steps = 2
+      const pinnedHeight = window.innerHeight * steps;
 
       const leftXValues = [-400, -450, -350];
       const rightXValues = [400, 450, 350];
@@ -58,8 +59,8 @@ export default function RevealSection() {
             cardRight.style.opacity = 1 - (progress * 2) / 2;
           });
 
-          if (progress >= 0.5 / 3 && progress < 2 / 3) {
-            const opacityProgress = (progress - 0.5 / 3) / (1.5 / 3);
+          if (progress >= 0.5 / steps && progress < 2 / steps) {
+            const opacityProgress = (progress - 0.5 / steps) / (1.5 / steps);
             const newOpacity = gsap.utils.interpolate(0, 1, opacityProgress);
 
             gsap.set(contentRef.current.querySelectorAll('.line'), {
@@ -68,8 +69,8 @@ export default function RevealSection() {
             });
           }
 
-          if (progress >= 2 / 3) {
-            const opacityProgress = (progress - 2 / 3) / (1 / 3);
+          if (progress >= 2 / steps) {
+            const opacityProgress = (progress - 2 / steps) / (1 / steps);
             const newOpacity = gsap.utils.interpolate(1, 0, opacityProgress);
 
             gsap.set(contentRef.current.querySelectorAll('.line'), {

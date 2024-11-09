@@ -39,7 +39,7 @@ export default function DateSection() {
 
   useGSAP(
     () => {
-      let steps = 2;
+      let steps = 0.5;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -53,8 +53,8 @@ export default function DateSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 1 / steps) {
-            const aProgress = (progress - 0 / steps) / (1 / steps);
+          if (progress >= 0 / steps && progress < 0.25 / steps) {
+            const aProgress = (progress - 0 / steps) / (0.25 / steps);
             const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
             const newX = gsap.utils.interpolate(-20, 0, aProgress);
 
@@ -70,7 +70,7 @@ export default function DateSection() {
             );
           }
 
-          if (progress >= 1 / steps) {
+          if (progress >= 0.25 / steps) {
             stickyRef.current.querySelector('.info-scroll').innerHTML =
               'Keep scrolling';
 
