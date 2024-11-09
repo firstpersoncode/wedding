@@ -92,7 +92,6 @@ export default function PanelSection() {
           bottom: 0,
           transform: 'translateY(500px)',
           p: 2,
-          zIndex: 2,
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',

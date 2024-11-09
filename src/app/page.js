@@ -53,10 +53,10 @@ export default function Home() {
             transition: 'opacity 0.5s ease-in',
           }}
         >
-          <OpeningSection />
+          {/* <OpeningSection /> */}
           <ClockSection />
-          <LocationSection />
           <DateSection />
+          <LocationSection />
           <Section>
             <Box sx={{ fontSize: '18px' }}>We are getting married!</Box>
           </Section>

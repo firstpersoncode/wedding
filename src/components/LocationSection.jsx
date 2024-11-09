@@ -9,6 +9,8 @@ import { BottomSheet } from 'react-spring-bottom-sheet';
 import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
+import { Button } from '@mui/material';
+import Image from 'next/image';
 
 export default function LocationSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
@@ -71,7 +73,7 @@ export default function LocationSection() {
 
             gsap.to(locationRef.current, {
               opacity: 1,
-              bottom: '80px',
+              bottom: '130px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -97,11 +99,35 @@ export default function LocationSection() {
         >
           <Box
             sx={{
+              width: '100vw',
+              height: '50vh',
+              position: 'absolute',
+              overflow: 'hidden',
+              opacity: 0.3,
+              filter: 'blur(2px)',
+            }}
+          >
+            <Image src='/images/location.jpg' alt='' fill objectFit='cover' />
+            <Box
+              sx={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: '50%',
+                background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+              }}
+            />
+          </Box>
+
+          <Box
+            sx={{
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
               flexDirection: 'column',
               height: '100vh',
+              position: 'relative',
             }}
           >
             <Box
@@ -126,6 +152,7 @@ export default function LocationSection() {
               sx={{
                 px: 2,
                 willChange: 'transform',
+                position: 'relative',
               }}
             >
               <Box
@@ -193,8 +220,8 @@ export default function LocationSection() {
           bottom: '50%',
           right: '50%',
           opacity: 0,
-          zIndex: 5,
           scale: 5,
+          zIndex: 2,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
@@ -218,11 +245,33 @@ export default function LocationSection() {
           sx={{
             backgroundColor: '#fff',
             color: '#000 !important',
-            // minHeight: '300px',
+            minHeight: '300px',
             p: 2,
             pb: 4,
+            position: 'relative',
           }}
         >
+          <Box
+            sx={{
+              position: 'absolute',
+              width: '100%',
+              height: '250px',
+              // borderRadius: '50%',
+              overflow: 'hidden',
+              left: 0,
+              bottom: 0,
+            }}
+          >
+            <iframe
+              src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.3259074946063!2d106.7883250764472!3d-6.220684993767328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1d1f0487115%3A0x2e1ec0ba2188e9d!2sKampung%20Kecil%20Senayan!5e0!3m2!1sen!2sid!4v1731156780100!5m2!1sen!2sid'
+              width='100%'
+              height='100%'
+              allowfullscreen=''
+              loading='lazy'
+              referrerpolicy='no-referrer-when-downgrade'
+            ></iframe>
+          </Box>
+
           <Box>
             <Box component='p' sx={{ mb: 2 }}>
               Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
@@ -231,32 +280,43 @@ export default function LocationSection() {
               Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus
               Ibukota Jakarta 12210.
             </Box>
-            <Box
-              sx={{
-                justifyContent: 'flex-end',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-              role='button'
-              onClick={() => {
-                // open google map in new tab
-                window.open(
-                  'https://www.google.com/maps/search/?api=1&query=Restaurant+Kampung+Kecil+Senayan,+Jl.+Tentara+Pelajar,+Grogol+Utara,+Kec.+Kby.+Lama,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12210',
-                  '_blank'
-                );
-              }}
-            >
-              <IconButton>
-                <MapIcon />
-              </IconButton>
-              <Box component='p' sx={{ fontSize: '12px' }}>
-                Petunjuk
-              </Box>
-              <IconButton sx={{ color: (theme) => theme.palette.error.main }}>
-                <DirectionsIcon sx={{ width: '35px', height: '35px' }} />
-              </IconButton>
-            </Box>
           </Box>
+
+          <Button
+            variant='contained'
+            sx={{
+              justifyContent: 'flex-end',
+              display: 'flex',
+              alignItems: 'center',
+              position: 'absolute',
+              bottom: '20px',
+              right: '50px',
+              zIndex: 15,
+              p: 0,
+              backgroundColor: '#fff',
+            }}
+            role='button'
+            onClick={() => {
+              // open google map in new tab
+              window.open(
+                'https://www.google.com/maps/search/?api=1&query=Restaurant+Kampung+Kecil+Senayan,+Jl.+Tentara+Pelajar,+Grogol+Utara,+Kec.+Kby.+Lama,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12210',
+                '_blank'
+              );
+            }}
+          >
+            <IconButton>
+              <MapIcon />
+            </IconButton>
+            <Box
+              component='p'
+              sx={{ fontSize: '12px', color: '#000', textTransform: 'none' }}
+            >
+              Petunjuk
+            </Box>
+            <IconButton sx={{ color: (theme) => theme.palette.error.main }}>
+              <DirectionsIcon sx={{ width: '35px', height: '35px' }} />
+            </IconButton>
+          </Button>
         </Box>
       </BottomSheet>
     </>

@@ -92,7 +92,7 @@ export default function DateSection() {
 
             gsap.to(dateRef.current, {
               opacity: 1,
-              bottom: '130px',
+              bottom: '80px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -214,7 +214,7 @@ export default function DateSection() {
           bottom: '50%',
           right: '50%',
           opacity: 0,
-          zIndex: 5,
+          zIndex: 2,
           scale: 5,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
