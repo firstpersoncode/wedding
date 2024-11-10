@@ -9,7 +9,7 @@ import Box from '@mui/material/Box';
 import GroomSection from '@/components/GroomSection';
 // import Section from '@/components/Section';
 import LocationSection from '@/components/LocationSection';
-import DateSection from '@/components/DateSection';
+// import DateSection from '@/components/DateSection';
 import BrideSection from '@/components/BrideSection';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollToPlugin from 'gsap/ScrollToPlugin';
@@ -53,17 +53,17 @@ export default function Home() {
           }}
         >
           <ClockSection />
-          <DateSection />
+          {/* <DateSection /> */}
           <LocationSection />
           {/* <Section>
             <Box sx={{ fontSize: '18px' }}>We are getting married!</Box>
           </Section> */}
-          <RevealSection />
           {/* <Section>
             <Box sx={{ fontSize: '18px' }}>The Couples</Box>
           </Section> */}
           <BrideSection />
           <GroomSection />
+          <RevealSection />
           <PanelSection />
         </Box>
       </Suspense>

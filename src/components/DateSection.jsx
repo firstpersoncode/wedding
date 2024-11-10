@@ -102,6 +102,16 @@ export default function DateSection() {
             >
               <Box
                 component='p'
+                className="corinthia date"
+                sx={{
+                  position: 'relative',
+                  fontSize: "30px"
+                }}
+              >
+                Dilaksanakan pada:
+              </Box>
+              <Box
+                component='p'
                 className='date'
                 sx={{
                   position: 'relative',
@@ -110,7 +120,19 @@ export default function DateSection() {
                   fontSize: '20px',
                 }}
               >
-                Sabtu, 7 Desember, 2024. 07:00 Pagi
+                Sabtu, 7 Desember, 2024
+              </Box>
+              <Box
+                component='p'
+                className='date'
+                sx={{
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  fontSize: '20px',
+                }}
+              >
+                07:00 - 11:00 WIB
               </Box>
               <Box
                 component='p'
@@ -170,7 +192,7 @@ export default function DateSection() {
             <Box component='p'>Sabtu,</Box>
             <Box component='p'>7 Desember, 2024.</Box>
             <Box component='p' sx={{ mb: 2 }}>
-              07:00 Pagi
+              07:00 - 11:00 WIB
             </Box>
             <Box component='p' sx={{ fontSize: '12px' }}>
               {countDown}

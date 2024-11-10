@@ -1,20 +1,25 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import { useSearchParams } from 'next/navigation';
-import { Divider } from '@mui/material';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import CloseIcon from '@mui/icons-material/Close';
+import { BottomSheet } from 'react-spring-bottom-sheet';
 
 export default function ClockSection() {
+  const [bottomSheet, setBottomSheet] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [countDown, setCountDown] = useState('');
   const audioRef = useRef(null);
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
   const soundRef = useRef(null);
+  const dateRef = useRef(null);
 
   const search = useSearchParams();
   const recipient = search.get('recipient');
@@ -40,6 +45,28 @@ export default function ClockSection() {
       return currValue;
     });
   };
+
+  const calculateCountdown = () => {
+    const targetDate = new Date('2024-12-07T07:00:00'); // Set your target date here
+    const now = new Date();
+    const totalSeconds = Math.floor((targetDate - now) / 1000);
+
+    const months = Math.floor(totalSeconds / (3600 * 24 * 30));
+    const days = Math.floor((totalSeconds % (3600 * 24 * 30)) / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCountDown(calculateCountdown());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   useGSAP(
     () => {
@@ -158,6 +185,15 @@ export default function ClockSection() {
             gsap.set(
               stickyRef.current
                 .querySelector('.content-spinner')
+                .querySelector('.intro-copy'),
+              {
+                scale: newScale,
+              }
+            );
+
+            gsap.set(
+              stickyRef.current
+                .querySelector('.content-spinner')
                 .querySelectorAll('.spinner .spinner-inner'),
               {
                 rotateZ: aProgress * 360,
@@ -168,6 +204,14 @@ export default function ClockSection() {
             gsap.to(soundRef.current, {
               opacity: 1,
               bottom: '30px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
+
+            gsap.to(dateRef.current, {
+              opacity: 1,
+              bottom: '80px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -263,7 +307,7 @@ export default function ClockSection() {
                 sx={{
                   fontWeight: 500,
                   '& span': { color: '#666' },
-                  fontSize: '24px',
+                  fontSize: '20px',
                 }}
               >
                 Nindy <span>&</span> Nasser
@@ -296,7 +340,7 @@ export default function ClockSection() {
               <Box
                 component='p'
                 sx={{
-                  fontSize: '24px',
+                  fontSize: '20px',
                   '& span': { color: '#888' },
                 }}
               >
@@ -374,7 +418,7 @@ export default function ClockSection() {
                 flexDirection: 'column',
                 // alignItems: 'center',
                 justifyContent: 'center',
-                width: '300px',
+                width: '320px',
                 height: '100%',
                 position: 'relative',
                 zIndex: 2,
@@ -387,7 +431,7 @@ export default function ClockSection() {
                 className='corinthia'
                 sx={{
                   position: 'relative',
-                  fontSize: { xs: '50px', lg: '100px' },
+                  fontSize: { xs: '80px', lg: '100px' },
                   letterSpacing: '-0.03em',
                 }}
               >
@@ -432,7 +476,6 @@ export default function ClockSection() {
                     }}
                   />
                 </Box>
-
                 <Box
                   component='span'
                   className='monsieur'
@@ -470,6 +513,56 @@ export default function ClockSection() {
                   Wedding
                 </Box>
               </Box>
+
+              <Box
+              sx={{
+                position: 'absolute',
+                width: '100%',
+                transform: 'scale(0)',
+                willChange: 'transform',
+                '& p': {
+                  textAlign: 'center',
+                },
+              }}
+              className='intro-copy'
+            >
+              <Box
+                component='p'
+                className='date'
+                sx={{
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  fontSize: '20px',
+                }}
+              >
+                Sabtu, 7 Desember, 2024
+              </Box>
+              <Box
+                component='p'
+                className='date'
+                sx={{
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  fontSize: '20px',
+                }}
+              >
+                07:00 - 11:00 WIB
+              </Box>
+              <Box
+                component='p'
+                className='date'
+                sx={{
+                  position: 'relative',
+                  marginTop: '0.75rem',
+                  lineHeight: '130%',
+                  color: '#888',
+                }}
+              >
+                {countDown}
+              </Box>
+            </Box>
             </Box>
           </Box>
         </Box>
@@ -492,6 +585,56 @@ export default function ClockSection() {
           {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
         </IconButton>
       </Box>
+
+      <Box
+        ref={dateRef}
+        sx={{
+          position: 'fixed',
+          bottom: '50%',
+          right: '50%',
+          opacity: 0,
+          zIndex: 2,
+          scale: 5,
+          display: !Boolean(bottomSheet) ? 'block' : 'none',
+        }}
+      >
+        <IconButton sx={{ color: '#fff' }} onClick={() => setBottomSheet(true)}>
+          <CalendarMonthIcon />
+        </IconButton>
+      </Box>
+
+      <BottomSheet
+        scrollLocking
+        open={bottomSheet}
+        onDismiss={() => setBottomSheet(false)}
+      >
+        <IconButton
+          onClick={() => setBottomSheet(false)}
+          sx={{ position: 'absolute', top: 0, right: 0, opacity: 0.5 }}
+        >
+          <CloseIcon />
+        </IconButton>
+        <Box
+          sx={{
+            backgroundColor: '#fff',
+            color: '#000 !important',
+            // minHeight: '300px',
+            p: 2,
+            pb: 4,
+          }}
+        >
+          <Box>
+            <Box component='p'>Sabtu,</Box>
+            <Box component='p'>7 Desember, 2024.</Box>
+            <Box component='p' sx={{ mb: 2 }}>
+              07:00 - 11:00 WIB
+            </Box>
+            <Box component='p' sx={{ fontSize: '12px' }}>
+              {countDown}
+            </Box>
+          </Box>
+        </Box>
+      </BottomSheet>
     </>
   );
 }

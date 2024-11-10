@@ -59,7 +59,6 @@ export default function LocationSection() {
           position: 'relative',
           perspective: '1px',
           overflow: 'hidden',
-         
         }}
       >
         <Box
@@ -95,7 +94,8 @@ export default function LocationSection() {
               bottom: 0,
               left: 0,
               right: 0,
-              top: 0,
+              // top: 0,
+              height: '50%',
               background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
             }}
           />
@@ -129,6 +129,17 @@ export default function LocationSection() {
                 }}
                 className='intro-copy'
               >
+                <Box
+                  component='p'
+                  className='corinthia location'
+                  sx={{
+                    position: 'relative',
+                    fontSize: '30px',
+                  }}
+                >
+                  Bertempat di:
+                </Box>
+
                 <Box
                   component='p'
                   className='location'

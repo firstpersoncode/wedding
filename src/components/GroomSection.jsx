@@ -216,6 +216,7 @@ export default function GroomSection() {
               opacity: 0,
               overflow: 'hidden',
               textAlign: 'center',
+              zIndex: 2
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
@@ -272,6 +273,7 @@ export default function GroomSection() {
               opacity: 0,
               overflow: 'hidden',
               textAlign: 'center',
+              zIndex: 2
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>
@@ -306,6 +308,7 @@ export default function GroomSection() {
               height: 0,
               overflow: 'hidden',
               textAlign: 'center',
+              zIndex: 2
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>
