@@ -1,7 +1,6 @@
 'use client';
 
 import { ReactLenis } from '@studio-freight/react-lenis';
-import ClockSection from '@/components/ClockSection';
 import { Suspense, useEffect, useState } from 'react';
 import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
@@ -13,7 +12,6 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import GallerySection from '@/components/GallerySection';
 import DotSection from '@/components/DotSection';
-import Section from '@/components/Section';
 import OpeningSection from '@/components/OpeningSection';
 import DateSection from '@/components/DateSection';
 

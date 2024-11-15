@@ -100,6 +100,7 @@ export default function DateSection() {
               {
                 scale: 1,
                 duration: 1,
+                delay: 0.1
               }
             );
 
@@ -111,6 +112,7 @@ export default function DateSection() {
                 rotateZ: 360,
                 stagger: 0.5,
                 duration: 1,
+                delay: 0.2
               }
             );
 
