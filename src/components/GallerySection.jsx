@@ -16,7 +16,7 @@ export default function GallerySection() {
 
       ScrollTrigger.create({
         trigger: triggerRef.current,
-        start: 'top top',
+        start: 'top 10%',
         // end: `+=${pinnedHeight}`,
         scrub: true,
 
@@ -61,26 +61,38 @@ export default function GallerySection() {
   );
 
   return (
-    <>
+
       <Box
         ref={containerRef}
         className='section-container'
         sx={{
-          //   height: '100vh',
+          
           position: 'relative',
-          perspective: '1px',
           overflow: 'hidden',
+          backgroundColor: "#000"
         }}
       >
         <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '200px',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
+          }}
+        />
+        
+        <Box
           ref={triggerRef}
           sx={{
-            py: '50vh',
+           
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             flexDirection: "column",
-            height: "200vh",
+           
             '& .landscape': {
               width: '120vw',
               height: '50vh',
@@ -147,7 +159,19 @@ export default function GallerySection() {
             />
           </Box>
         </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '200px',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+          }}
+        />
       </Box>
-    </>
+
   );
 }

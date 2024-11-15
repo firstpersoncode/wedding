@@ -1,0 +1,411 @@
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import VolumeOffIcon from '@mui/icons-material/VolumeOff';
+import VolumeUpIcon from '@mui/icons-material/VolumeUp';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import CloseIcon from '@mui/icons-material/Close';
+import { BottomSheet } from 'react-spring-bottom-sheet';
+
+export default function DateSection() {
+  const [bottomSheet, setBottomSheet] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [countDown, setCountDown] = useState('');
+  const audioRef = useRef(null);
+  const containerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const soundRef = useRef(null);
+  const dateRef = useRef(null);
+
+  const handlePlay = () => {
+    setIsMuted((v) => {
+      let currValue = !v;
+
+      if (audioRef.current) {
+        if (!currValue) {
+          audioRef.current.play();
+        } else {
+          audioRef.current.pause();
+        }
+      }
+
+      return currValue;
+    });
+  };
+
+  const calculateCountdown = () => {
+    const targetDate = new Date('2024-12-07T07:00:00'); // Set your target date here
+    const now = new Date();
+    const totalSeconds = Math.floor((targetDate - now) / 1000);
+
+    const months = Math.floor(totalSeconds / (3600 * 24 * 30));
+    const days = Math.floor((totalSeconds % (3600 * 24 * 30)) / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCountDown(calculateCountdown());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useGSAP(
+    () => {
+      let steps = 2;
+      const pinnedHeight = window.innerHeight * steps;
+
+      ScrollTrigger.create({
+        trigger: triggerRef.current,
+        start: 'top 50%',
+        end: `+=${pinnedHeight}`,
+        scrub: true,
+
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          if (progress >= 0 / steps) {
+            gsap.to(
+              triggerRef.current
+                .querySelector('.content')
+                .querySelectorAll('span'),
+              {
+                height: 150,
+                duration: 1,
+              }
+            );
+
+            gsap.to(
+              triggerRef.current
+                .querySelector('.content-spinner')
+                .querySelector('.spinner'),
+              {
+                scale: 1,
+                duration: 1,
+              }
+            );
+
+            gsap.to(
+              triggerRef.current
+                .querySelector('.content-spinner')
+                .querySelector('.intro-copy'),
+              {
+                scale: 1,
+                duration: 1,
+              }
+            );
+
+            gsap.to(
+              triggerRef.current
+                .querySelector('.content-spinner')
+                .querySelectorAll('.spinner .spinner-inner'),
+              {
+                rotateZ: 360,
+                stagger: 0.5,
+                duration: 1,
+              }
+            );
+
+            gsap.to(soundRef.current, {
+              opacity: 1,
+              bottom: '30px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
+
+            gsap.to(dateRef.current, {
+              opacity: 1,
+              bottom: '80px',
+              right: '30px',
+              duration: 1,
+              scale: 1,
+            });
+          }
+        },
+      });
+    },
+    {
+      scope: containerRef,
+    }
+  );
+
+  return (
+    <>
+      <Box
+        ref={containerRef}
+        className='section-container'
+        sx={{ position: "relative" }}
+      >
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,1))',
+          }}
+        />
+        
+        <Box
+          ref={triggerRef}
+          sx={{
+            position: 'relative',
+            overflow: 'hidden',
+            pt: '20vh',
+          }}
+        >
+          <Box
+            className='content'
+            sx={{
+              height: '100vh',
+              px: 2,
+              overflow: 'hidden',
+              zIndex: 2,
+              top: 0,
+              left: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Box
+              className='content-spinner'
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                // alignItems: 'center',
+                justifyContent: 'center',
+                width: '320px',
+                height: '100%',
+                position: 'relative',
+                zIndex: 2,
+                // transform: 'scale(0.5)',
+                willChange: 'transform',
+              }}
+            >
+              <Box
+                component='h1'
+                className='corinthia'
+                sx={{
+                  position: 'relative',
+                  fontSize: { xs: '80px', lg: '100px' },
+                  letterSpacing: '-0.03em',
+                }}
+              >
+                <Box
+                  className='spinner'
+                  sx={{
+                    position: 'absolute',
+                    width: '300px',
+                    height: '300px',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%) scale(0)',
+                    willChange: 'transform',
+                  }}
+                >
+                  <Box
+                    className='spinner-inner'
+                    sx={{
+                      position: 'absolute',
+                      border: '2px solid #ddd',
+                      opacity: 0.5,
+                      borderRadius: '100%',
+                      width: '100%',
+                      height: '100%',
+                      borderLeftWidth: 0,
+                      borderTopWidth: 0,
+                      transform: 'scale(0.8)',
+                    }}
+                  />
+
+                  <Box
+                    className='spinner-inner'
+                    sx={{
+                      position: 'absolute',
+                      border: '2px solid #ddd',
+                      opacity: 0.5,
+                      borderRadius: '100%',
+                      width: '100%',
+                      height: '100%',
+                      borderRightWidth: 0,
+                      borderBottomWidth: 0,
+                    }}
+                  />
+                </Box>
+                <Box
+                  component='span'
+                  className='monsieur'
+                  sx={{
+                    display: 'block',
+                    textAlign: 'left',
+                    height: 0,
+                    overflow: 'hidden',
+                  }}
+                >
+                  The
+                </Box>
+                <Box
+                  component='span'
+                  className='monsieur'
+                  sx={{
+                    display: 'block',
+                    height: 0,
+                    overflow: 'hidden',
+                    textAlign: 'center',
+                  }}
+                >
+                  {' '}
+                </Box>
+                <Box
+                  component='span'
+                  className='monsieur'
+                  sx={{
+                    display: 'block',
+                    textAlign: 'right',
+                    height: 0,
+                    overflow: 'hidden',
+                  }}
+                >
+                  Wedding
+                </Box>
+              </Box>
+
+              <Box
+                sx={{
+                  position: 'absolute',
+                  width: '100%',
+                  transform: 'scale(0)',
+                  willChange: 'transform',
+                  '& p': {
+                    textAlign: 'center',
+                  },
+                }}
+                className='intro-copy'
+              >
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    fontSize: '20px',
+                  }}
+                >
+                  Sabtu, 7 Desember, 2024
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    fontSize: '20px',
+                  }}
+                >
+                  07:00 - 11:00 WIB
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    // color: '#888',
+                  }}
+                >
+                  {countDown}
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+
+      <audio ref={audioRef} id='audio' src='/audios/bg.mp3' loop />
+
+      <Box
+        ref={soundRef}
+        sx={{
+          position: 'fixed',
+          bottom: '50%',
+          right: '50%',
+          opacity: 0,
+          zIndex: 3,
+          scale: 5,
+        }}
+      >
+        <IconButton sx={{ color: '#fcfcfc' }} onClick={handlePlay}>
+          {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
+        </IconButton>
+      </Box>
+
+      <Box
+        ref={dateRef}
+        sx={{
+          position: 'fixed',
+          bottom: '50%',
+          right: '50%',
+          opacity: 0,
+          zIndex: 3,
+          scale: 5,
+          display: !Boolean(bottomSheet) ? 'block' : 'none',
+        }}
+      >
+        <IconButton
+          sx={{ color: '#fcfcfc' }}
+          onClick={() => setBottomSheet(true)}
+        >
+          <CalendarMonthIcon />
+        </IconButton>
+      </Box>
+
+      <BottomSheet
+        scrollLocking
+        open={bottomSheet}
+        onDismiss={() => setBottomSheet(false)}
+      >
+        <IconButton
+          onClick={() => setBottomSheet(false)}
+          sx={{ position: 'absolute', top: 0, right: 0, opacity: 0.5 }}
+        >
+          <CloseIcon />
+        </IconButton>
+        <Box
+          sx={{
+            backgroundColor: '#fcfcfc',
+            color: '#000 !important',
+            // minHeight: '300px',
+            p: 2,
+            pb: 4,
+          }}
+        >
+          <Box>
+            <Box component='p'>Sabtu,</Box>
+            <Box component='p'>7 Desember, 2024.</Box>
+            <Box component='p' sx={{ mb: 2 }}>
+              07:00 - 11:00 WIB
+            </Box>
+            <Box component='p' sx={{ fontSize: '12px' }}>
+              {countDown}
+            </Box>
+          </Box>
+        </Box>
+      </BottomSheet>
+    </>
+  );
+}

@@ -20,19 +20,26 @@ export default function LocationSection() {
 
   useGSAP(
     () => {
-      let steps = 0.5;
+      let steps = 2;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
         trigger: triggerRef.current,
-        start: 'top top',
+        start: 'top 50%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0.25 / steps) {
+          if (progress >= 0 / steps) {
+            gsap.to(triggerRef.current.querySelectorAll('.intro-copy p'), {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.3,
+            });
+
             gsap.to(locationRef.current, {
               opacity: 1,
               bottom: '130px',
@@ -55,54 +62,10 @@ export default function LocationSection() {
         ref={containerRef}
         className='section-container'
         sx={{
-          height: '100vh',
           position: 'relative',
-          perspective: '1px',
           overflow: 'hidden',
-          
         }}
       >
-        <Box
-          sx={{
-            width: '100%',
-            height: '50%',
-            position: 'absolute',
-            overflow: 'hidden',
-            opacity: 0.3,
-            borderTopLeftRadius: '50%',
-            borderTopRightRadius: '50%',
-            // py: "300px"
-          }}
-        >
-          <Box
-            sx={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              filter: 'blur(1.8px)',
-              backgroundImage: 'url(/images/location.jpg)',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundAttachment: 'fixed',
-              // transform: 'scale(1.1)',
-            }}
-          />
-
-          <Box
-            sx={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              // top: 0,
-              height: '50%',
-              background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
-            }}
-          />
-        </Box>
-
         <Box ref={triggerRef}>
           <Box
             sx={{
@@ -127,6 +90,8 @@ export default function LocationSection() {
                   '& p': {
                     textAlign: 'center',
                     willChange: 'transform, opacity',
+                    transform: 'translateY(30px)',
+                    opacity: 0,
                   },
                 }}
                 className='intro-copy'
@@ -160,7 +125,7 @@ export default function LocationSection() {
                     position: 'relative',
                     marginTop: '0.75rem',
                     lineHeight: '130%',
-                    color: '#888',
+                    // color: '#888',
                   }}
                 >
                   Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah
@@ -170,6 +135,18 @@ export default function LocationSection() {
             </Box>
           </Box>
         </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+          }}
+        />
       </Box>
 
       <Box
@@ -180,11 +157,14 @@ export default function LocationSection() {
           right: '50%',
           opacity: 0,
           scale: 5,
-          zIndex: 2,
+          zIndex: 3,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton sx={{ color: '#fcfcfc' }} onClick={() => setBottomSheet(true)}>
+        <IconButton
+          sx={{ color: '#fcfcfc' }}
+          onClick={() => setBottomSheet(true)}
+        >
           <PlaceIcon />
         </IconButton>
       </Box>

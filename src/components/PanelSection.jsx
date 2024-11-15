@@ -15,7 +15,7 @@ export default function PanelSection() {
     () => {
       ScrollTrigger.create({
         trigger: columnsRef.current,
-        start: 'top center',
+        start: 'top 50%',
         scrub: true,
         onUpdate: (self) => {
           const progress = self.progress;

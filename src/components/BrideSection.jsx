@@ -19,7 +19,7 @@ export default function BrideSection() {
 
       ScrollTrigger.create({
         trigger: stickyRef.current,
-        start: 'top top',
+        start: 'top 10%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 

@@ -14,6 +14,8 @@ import gsap from 'gsap';
 import GallerySection from '@/components/GallerySection';
 import DotSection from '@/components/DotSection';
 import Section from '@/components/Section';
+import OpeningSection from '@/components/OpeningSection';
+import DateSection from '@/components/DateSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,10 +54,40 @@ export default function Home() {
             transition: 'opacity 0.5s ease-in',
           }}
         >
-          <ClockSection />
-          <Section />
+          <Box
+            sx={{
+              position: 'fixed',
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              zIndex: 0
+            }}
+          >
+            <Box
+              className='video-content'
+              component='video'
+              autoPlay
+              loop
+              muted
+              playsInline
+              sx={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                opacity: 0.65,
+                transform: 'scale(1.3)',
+              }}
+            >
+              <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
+            </Box>
+          </Box>
+          <OpeningSection />
+          <DateSection />
           <LocationSection />
-          <Section />
           <BrideSection />
           <GroomSection />
           <GallerySection />

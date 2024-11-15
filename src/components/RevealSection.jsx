@@ -94,218 +94,217 @@ export default function RevealSection() {
   );
 
   return (
-    <Box
-      ref={mainRef}
-      className='main'
-      sx={{
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexDirection: 'column',
-        maxWidth: '600px',
-        mx: 'auto',
-
-        backgroundImage: 'url(/images/bride-groom-2.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-
-        borderBottomLeftRadius: '100%',
-        borderBottomRightRadius: '100%',
-        overflow: 'hidden',
-      }}
-    >
+    <Box sx={{ position: 'relative', backgroundColor: '#000' }}>
       <Box
+        ref={mainRef}
+        className='main'
         sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '50%',
-          background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
-        }}
-      />
-
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0,0,0,0.35)',
-        }}
-      />
-
-      <Box
-        ref={stickyRef}
-        sx={{
-          position: 'sticky',
-          width: '100vw',
-          height: '100vh',
-          overflow: 'hidden',
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
+          flexDirection: 'column',
+          maxWidth: '600px',
+          mx: 'auto',
+          backgroundImage: 'url(/images/bride-groom-2.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
+
+          borderBottomLeftRadius: '100%',
+          borderBottomRightRadius: '100%',
+          overflow: 'hidden',
         }}
       >
-        <Box className='main-content'>
-          <Box
-            ref={contentRef}
-            sx={{
-              position: 'relative',
-            }}
-          >
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
+          }}
+        />
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0,0,0,0.35)',
+          }}
+        />
+
+        <Box
+          ref={stickyRef}
+          sx={{
+            position: 'sticky',
+            width: '100vw',
+            height: '100vh',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Box className='main-content'>
             <Box
-              className='copy'
+              ref={contentRef}
               sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
                 position: 'relative',
-                // top: '50%',
-                // transform: 'translateY(-50%)',
-                width: '300px',
-
-                '& .divider': {
+              }}
+            >
+              <Box
+                className='copy'
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                   position: 'relative',
-                  margin: '0.5em 0',
-                  borderColor: '#555',
-                  width: '100%',
-                },
+                  // top: '50%',
+                  // transform: 'translateY(-50%)',
+                  width: '300px',
 
-                '& .line': {
-                  position: 'relative',
-                  margin: '0.5em 0',
-                  textAlign: 'center',
-                  opacity: 0,
-
-                  '& p': {
+                  '& .divider': {
                     position: 'relative',
-                    color: '#fcfcfc',
-                    // fontWeight: 300,
-                    // fontSize: '12px',
+                    margin: '0.5em 0',
+                    borderColor: '#555',
+                    width: '100%',
+                  },
+
+                  '& .line': {
+                    position: 'relative',
+                    margin: '0.5em 0',
+                    textAlign: 'center',
+                    opacity: 0,
+
+                    '& p': {
+                      position: 'relative',
+                      color: '#fcfcfc',
+                      // fontWeight: 300,
+                      // fontSize: '12px',
+                    },
+                  },
+                }}
+              >
+                <Box className='line'>
+                  <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah</p>
+                </Box>
+                <Box className='line'>
+                  <p>
+                    Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                    sendiri,
+                  </p>
+                </Box>
+                <Box className='line'>
+                  <p>
+                    agar kamu cenderung dan merasa tenteram kepadanya, dan Dia
+                    menjadikan di antaramu rasa kasih dan sayang.
+                  </p>
+                </Box>
+                <Box className='line' sx={{ '& p': { fontWeight: 'bold' } }}>
+                  <p>QS Ar-rum 21</p>
+                </Box>
+              </Box>
+            </Box>
+
+            <Box
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                left: 0,
+                '& .row': {
+                  position: 'relative',
+                  width: '100vw',
+                  display: 'flex',
+                  justifyContent: 'center',
+
+                  '& .card': {
+                    position: 'relative',
+                    width: '200px',
+                    height: '380px',
+                    overflow: 'hidden',
+                    willChange: 'transform',
                   },
                 },
               }}
             >
-              <Box className='line'>
-                <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah</p>
+              <Box className='row'>
+                <Card
+                  className='card card-left'
+                  sx={{ borderRadius: 0, borderTopLeftRadius: '100%' }}
+                >
+                  <Box
+                    component='img'
+                    src={`/images/bride-groom-0.jpg`}
+                    alt=''
+                    sx={{
+                      objectFit: 'cover',
+                      width: '160%',
+                      height: '160%',
+                      objectPosition: '0px -60px',
+                    }}
+                  />
+                </Card>
+                <Card
+                  className='card card-right'
+                  sx={{ borderRadius: 0, borderTopRightRadius: '100%' }}
+                >
+                  <Box
+                    component='img'
+                    src={`/images/bride-groom-0.jpg`}
+                    alt=''
+                    sx={{
+                      objectFit: 'cover',
+                      width: '160%',
+                      height: '160%',
+                      objectPosition: '-200px -60px',
+                    }}
+                  />
+                </Card>
               </Box>
-              <Box className='line'>
-                <p>
-                  Dia menciptakan pasangan-pasangan untukmu dari jenismu
-                  sendiri,
-                </p>
+
+              <Box className='row'>
+                <Card
+                  className='card card-left'
+                  sx={{ borderRadius: 0, borderBottomLeftRadius: '100%' }}
+                >
+                  <Box
+                    component='img'
+                    src={`/images/bride-groom-1.jpg`}
+                    alt=''
+                    sx={{
+                      objectFit: 'cover',
+                      width: '160%',
+                      height: '160%',
+                      objectPosition: '-35px -200px',
+                    }}
+                  />
+                </Card>
+                <Card
+                  className='card card-right'
+                  sx={{ borderRadius: 0, borderBottomRightRadius: '100%' }}
+                >
+                  <Box
+                    component='img'
+                    src={`/images/bride-groom-1.jpg`}
+                    alt=''
+                    sx={{
+                      objectFit: 'cover',
+                      width: '160%',
+                      height: '160%',
+                      objectPosition: '-235px -200px',
+                    }}
+                  />
+                </Card>
               </Box>
-              <Box className='line'>
-                <p>
-                  agar kamu cenderung dan merasa tenteram kepadanya, dan Dia
-                  menjadikan di antaramu rasa kasih dan sayang.
-                </p>
-              </Box>
-              <Box className='line' sx={{ '& p': { fontWeight: 'bold' } }}>
-                <p>QS Ar-rum 21</p>
-              </Box>
-            </Box>
-          </Box>
 
-          <Box
-            sx={{
-              position: 'absolute',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              left: 0,
-              '& .row': {
-                position: 'relative',
-                width: '100vw',
-                display: 'flex',
-                justifyContent: 'center',
-
-                '& .card': {
-                  position: 'relative',
-                  width: '200px',
-                  height: '380px',
-                  overflow: 'hidden',
-                  willChange: 'transform',
-                },
-              },
-            }}
-          >
-            <Box className='row'>
-              <Card
-                className='card card-left'
-                sx={{ borderRadius: 0, borderTopLeftRadius: '100%' }}
-              >
-                <Box
-                  component='img'
-                  src={`/images/bride-groom-0.jpg`}
-                  alt=''
-                  sx={{
-                    objectFit: 'cover',
-                    width: '160%',
-                    height: '160%',
-                    objectPosition: '0px -60px',
-                  }}
-                />
-              </Card>
-              <Card
-                className='card card-right'
-                sx={{ borderRadius: 0, borderTopRightRadius: '100%' }}
-              >
-                <Box
-                  component='img'
-                  src={`/images/bride-groom-0.jpg`}
-                  alt=''
-                  sx={{
-                    objectFit: 'cover',
-                    width: '160%',
-                    height: '160%',
-                    objectPosition: '-200px -60px',
-                  }}
-                />
-              </Card>
-            </Box>
-
-            <Box className='row'>
-              <Card
-                className='card card-left'
-                sx={{ borderRadius: 0, borderBottomLeftRadius: '100%' }}
-              >
-                <Box
-                  component='img'
-                  src={`/images/bride-groom-1.jpg`}
-                  alt=''
-                  sx={{
-                    objectFit: 'cover',
-                    width: '160%',
-                    height: '160%',
-                    objectPosition: '-35px -200px',
-                  }}
-                />
-              </Card>
-              <Card
-                className='card card-right'
-                sx={{ borderRadius: 0, borderBottomRightRadius: '100%' }}
-              >
-                <Box
-                  component='img'
-                  src={`/images/bride-groom-1.jpg`}
-                  alt=''
-                  sx={{
-                    objectFit: 'cover',
-                    width: '160%',
-                    height: '160%',
-                    objectPosition: '-235px -200px',
-                  }}
-                />
-              </Card>
-            </Box>
-
-            {/* <Box className='row'>
+              {/* <Box className='row'>
               <Card
                 className='card card-left'
                 sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
@@ -340,20 +339,21 @@ export default function RevealSection() {
                 />
               </Card>
             </Box> */}
+            </Box>
           </Box>
         </Box>
-      </Box>
 
-      <Box
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: '50%',
-          background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
-        }}
-      />
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+          }}
+        />
+      </Box>
     </Box>
   );
 }

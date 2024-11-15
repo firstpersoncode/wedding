@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
-
 export default function DotSection() {
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
@@ -50,34 +49,36 @@ export default function DotSection() {
   );
 
   return (
-    <>
-      <Box ref={containerRef} className='section-container'>
+    <Box
+      ref={containerRef}
+      className='section-container'
+      sx={{ position: 'relative', backgroundColor: '#000' }}
+    >
+      <Box
+        ref={triggerRef}
+        sx={{
+          position: 'sticky',
+          height: '100vh',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexDirection: 'column',
+        }}
+      >
         <Box
-          ref={triggerRef}
+          className='dot'
           sx={{
-            position: 'sticky',
-            height: '100vh',
-            overflow: 'hidden',
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "column"
-          }}
-        >
-          <Box
-            className='dot'
-            sx={{
-              width: "0.1%",
-              height: "0",
-              willChange: "width, transform",
-              transform: "scale(1)",
-              backgroundColor: '#fcfcfc',
-              borderBottom: "1px solid #fcfcfc"
+            width: '0.1%',
+            height: '0',
+            willChange: 'width, transform',
+            transform: 'scale(1)',
+            backgroundColor: '#fcfcfc',
+            borderBottom: '1px solid #fcfcfc',
             //   position: "absolute",
-            }}
-          />
-        </Box>
+          }}
+        />
       </Box>
-    </>
+    </Box>
   );
 }
