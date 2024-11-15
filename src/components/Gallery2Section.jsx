@@ -6,7 +6,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 
-export default function PanelSection() {
+export default function Gallery2Section() {
   const sectionColRef = useRef(null);
   const columnsRef = useRef(null);
   const titleRef = useRef(null);

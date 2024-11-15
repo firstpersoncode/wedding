@@ -3,7 +3,7 @@
 import { ReactLenis } from '@studio-freight/react-lenis';
 import { Suspense, useEffect, useState } from 'react';
 import RevealSection from '@/components/RevealSection';
-import PanelSection from '@/components/PanelSection';
+import Gallery2Section from '@/components/Gallery2Section';
 import Box from '@mui/material/Box';
 import GroomSection from '@/components/GroomSection';
 import LocationSection from '@/components/LocationSection';
@@ -91,7 +91,7 @@ export default function Home() {
           <GallerySection />
           <RevealSection />
           <DotSection />
-          <PanelSection />
+          <Gallery2Section />
         </Box>
       </Suspense>
     </ReactLenis>
