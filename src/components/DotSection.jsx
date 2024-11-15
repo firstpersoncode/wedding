@@ -3,6 +3,8 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import Image from 'next/image';
+import Divider from '@mui/material/Divider';
 
 export default function DotSection() {
   const containerRef = useRef(null);
@@ -83,8 +85,30 @@ export default function DotSection() {
           }}
         />
 
-        <Box className="copy" sx={{ position: 'absolute', color: "#000 !important", opacity: 0, willChange: "opacity" }}>
-          Kehadiran Anda akan sangat berarti untuk kami
+        <Box
+          className='copy'
+          sx={{
+            position: 'absolute',
+            opacity: 0,
+            willChange: 'opacity',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: 'column',
+          }}
+        >
+          <Image src='/images/border-0.png' width={350} height={50} />
+          <Box
+            component='p'
+            sx={{
+              color: '#000 !important',
+              textAlign: 'center',
+              fontSize: '18px',
+            }}
+          >
+            Kehadiran Anda akan sangat berarti untuk kami
+          </Box>
+          <Divider sx={{borderColor: "#000", width: "50%", mt: 2}} />
         </Box>
       </Box>
     </Box>

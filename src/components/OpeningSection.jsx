@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 
 export default function OpeningSection() {
   const containerRef = useRef(null);
@@ -150,12 +151,17 @@ export default function OpeningSection() {
             </Box>
           </Box>
 
+          <Image style={{filter: "invert(1)"}} src='/images/border-1.png' width={200} height={30} />
+
           <Box className='greetings' sx={{ textAlign: 'center', px: 2 }}>
+
+
             <Box
               component='h1'
               className='corinthia'
               sx={{
-                fontSize: '50px',
+                fontSize: '56px',
+                mb: 3
               }}
             >
               Wedding Invitation
@@ -166,12 +172,13 @@ export default function OpeningSection() {
               sx={{
                 fontWeight: 500,
                 '& span': { color: '#666' },
-                fontSize: '20px',
+                fontSize: '24px',
               }}
             >
               Nindy <span>&</span> Nasser
             </Box>
           </Box>
+
 
           <Box
             className='bar'
