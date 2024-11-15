@@ -173,7 +173,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-0.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -185,7 +185,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-1.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -197,7 +197,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -209,7 +209,12 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
+              <Image
+                src='/images/bride-groom-4.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
             </Card>
 
             <Card
@@ -221,7 +226,6 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              {/* <Image src='/images/img-0.jpg' alt='' fill objectFit='cover' /> */}
               <Box
                 component='video'
                 autoPlay
@@ -237,8 +241,7 @@ export default function Gallery2Section() {
                   left: 0,
                 }}
               >
-                <source src='/videos/bg-video-2.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
               </Box>
             </Card>
 
@@ -251,7 +254,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-1.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -263,7 +266,12 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image
+                src='/images/bride-groom-6.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
             </Card>
 
             <Card
@@ -275,7 +283,23 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
+              <Box
+                component='video'
+                autoPlay
+                loop
+                muted
+                playsInline
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                }}
+              >
+                <source src='/videos/bride-groom-1.mp4' type='video/mp4' />
+              </Box>
             </Card>
           </Box>
         </Box>
@@ -306,7 +330,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -318,7 +342,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -330,7 +354,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-4.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -342,7 +366,35 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              {/* <Image src='/images/img-5.jpg' alt='' fill objectFit='cover' /> */}
+              <Image
+                src='/images/bride-groom-5.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
               <Box
                 component='video'
                 autoPlay
@@ -358,8 +410,7 @@ export default function Gallery2Section() {
                   left: 0,
                 }}
               >
-                <source src='/videos/bg-video-1.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                <source src='/videos/bride-0.mp4' type='video/mp4' />
               </Box>
             </Card>
 
@@ -372,7 +423,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/groom-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -384,19 +435,6 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              {/* <Image src='/images/img-4.jpg' alt='' fill objectFit='cover' /> */}
               <Box
                 component='video'
                 autoPlay
@@ -412,21 +450,8 @@ export default function Gallery2Section() {
                   left: 0,
                 }}
               >
-                <source src='/videos/bg-video-low.mp4' type='video/mp4' />
-                {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
+                <source src='/videos/groom-0.mp4' type='video/mp4' />
               </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image src='/images/img-5.jpg' alt='' fill objectFit='cover' />
             </Card>
           </Box>
         </Box>
@@ -457,7 +482,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-0.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -469,7 +494,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-1.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -481,7 +506,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -493,7 +518,12 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
+              <Image
+                src='/images/bride-groom-0.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
             </Card>
 
             <Card
@@ -505,7 +535,23 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-0.jpg' alt='' fill objectFit='cover' />
+              <Box
+                component='video'
+                autoPlay
+                loop
+                muted
+                playsInline
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                }}
+              >
+                <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
+              </Box>
             </Card>
 
             <Card
@@ -517,7 +563,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-1.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-groom-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -529,7 +575,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-2.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-groom-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -541,7 +587,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/img-3.jpg' alt='' fill objectFit='cover' />
+              <Image src='/images/bride-groom-3.jpg' alt='' fill objectFit='cover' />
             </Card>
           </Box>
         </Box>

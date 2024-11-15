@@ -39,6 +39,10 @@ export default function DotSection() {
             gsap.set(triggerRef.current.querySelector('.dot'), {
               scale: gsap.utils.interpolate(1, 20, animationProgress),
             });
+
+            gsap.set(triggerRef.current.querySelector('.copy'), {
+              opacity: gsap.utils.interpolate(0, 1, animationProgress),
+            });
           }
         },
       });
@@ -78,6 +82,10 @@ export default function DotSection() {
             //   position: "absolute",
           }}
         />
+
+        <Box className="copy" sx={{ position: 'absolute', color: "#000 !important", opacity: 0, willChange: "opacity" }}>
+          Kehadiran Anda akan sangat berarti untuk kami
+        </Box>
       </Box>
     </Box>
   );
