@@ -66,7 +66,7 @@ export default function PanelSection() {
       sx={{
         position: 'relative',
         height: '200vh',
-        backgroundColor: 'rgba(255,255,255,1) !important',
+        backgroundColor: '#fcfcfc !important',
         overflow: 'hidden',
 
         // overflow: 'hidden',
