@@ -4,7 +4,7 @@ export default function Section({ children }) {
   return (
     <Box
       sx={{
-        height: '100vh',
+        height: '30vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

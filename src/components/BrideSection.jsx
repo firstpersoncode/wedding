@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Card } from '@mui/material';
 
 export default function BrideSection() {
   const containerRef = useRef(null);
@@ -22,8 +21,6 @@ export default function BrideSection() {
         trigger: stickyRef.current,
         start: 'top top',
         end: `+=${pinnedHeight}`,
-        pin: true,
-        pinSpacing: true,
         scrub: true,
 
         onUpdate: (self) => {
@@ -37,66 +34,21 @@ export default function BrideSection() {
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
 
-            gsap.set(showCaseOneRef.current.querySelector('.showcase-image'), {
-              opacity: newScale,
-              scale: newScale,
-            });
-
             const newHeight = gsap.utils.interpolate(0, 200, revealProgress);
 
             gsap.set(showCaseOneRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight,
             });
-          }
-
-          if (progress >= 0.5 / steps && progress < 1 / steps) {
-            const revealProgress = Math.max(
-              0,
-              (progress - 0.5 / steps) / (0.5 / steps)
-            );
-
-            const newX = gsap.utils.interpolate(0, 50, revealProgress);
-            const newOpacity = gsap.utils.interpolate(1, 0.3, revealProgress);
-            gsap.set(showCaseOneRef.current.querySelector('.showcase-image'), {
-              x: `${newX}%`,
-              opacity: newOpacity,
-            });
-
-            const newScale = gsap.utils.interpolate(0, 1, revealProgress);
-
-            gsap.set(showCaseTwoRef.current.querySelector('.showcase-image'), {
-              opacity: newScale,
-              scale: newScale,
-            });
-
-            const newHeight = gsap.utils.interpolate(0, 150, revealProgress);
 
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
-              height: newHeight,
+              height: newHeight - 50,
             });
-          }
-
-          if (progress >= 1 / steps) {
-            const revealProgress = Math.max(
-              0,
-              (progress - 1 / steps) / (1 / steps)
-            );
-
-            const newX = gsap.utils.interpolate(0, -50, revealProgress);
-            const newOpacity = gsap.utils.interpolate(1, 0.3, revealProgress);
-            gsap.set(showCaseTwoRef.current.querySelector('.showcase-image'), {
-              x: `${newX}%`,
-              opacity: newOpacity,
-            });
-
-            const newScale = gsap.utils.interpolate(0, 1, revealProgress);
-            const newHeight = gsap.utils.interpolate(0, 100, revealProgress);
 
             gsap.set(showCaseThreeRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
-              height: newHeight,
+              height: newHeight - 100,
             });
           }
         },
@@ -112,7 +64,7 @@ export default function BrideSection() {
       <Box
         ref={stickyRef}
         sx={{
-          position: 'sticky',
+          position: 'relative',
           height: '100vh',
           overflow: 'hidden',
         }}
@@ -181,7 +133,7 @@ export default function BrideSection() {
             alignItems: 'center',
           }}
         >
-          <Card
+          {/* <Card
             className='showcase-image'
             sx={{
               position: 'relative',
@@ -201,7 +153,7 @@ export default function BrideSection() {
               alt=''
               sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
             />
-          </Card>
+          </Card> */}
 
           <Box
             className='showcase-copy'
@@ -216,7 +168,7 @@ export default function BrideSection() {
               opacity: 0,
               overflow: 'hidden',
               textAlign: 'center',
-              zIndex: 2
+              zIndex: 2,
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
@@ -238,7 +190,7 @@ export default function BrideSection() {
             alignItems: 'center',
           }}
         >
-          <Card
+          {/* <Card
             className='showcase-image'
             sx={{
               position: 'relative',
@@ -258,7 +210,7 @@ export default function BrideSection() {
               alt=''
               sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
             />
-          </Card>
+          </Card> */}
 
           <Box
             className='showcase-copy'
@@ -273,7 +225,7 @@ export default function BrideSection() {
               opacity: 0,
               overflow: 'hidden',
               textAlign: 'center',
-              zIndex: 2
+              zIndex: 2,
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>
@@ -308,7 +260,7 @@ export default function BrideSection() {
               height: 0,
               overflow: 'hidden',
               textAlign: 'center',
-              zIndex: 2
+              zIndex: 2,
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>

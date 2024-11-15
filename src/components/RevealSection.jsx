@@ -238,7 +238,7 @@ export default function RevealSection() {
             <Box className='row'>
               <Card
                 className='card card-left'
-                sx={{ borderRadius: 0, borderTopLeftRadius: '50%' }}
+                sx={{ borderRadius: 0, borderTopLeftRadius: '100%' }}
               >
                 <Box
                   component='img'
@@ -254,7 +254,7 @@ export default function RevealSection() {
               </Card>
               <Card
                 className='card card-right'
-                sx={{ borderRadius: 0, borderTopRightRadius: '50%' }}
+                sx={{ borderRadius: 0, borderTopRightRadius: '100%' }}
               >
                 <Box
                   component='img'
@@ -273,7 +273,7 @@ export default function RevealSection() {
             <Box className='row'>
               <Card
                 className='card card-left'
-                sx={{ borderRadius: 0, borderBottomLeftRadius: '50%' }}
+                sx={{ borderRadius: 0, borderBottomLeftRadius: '100%' }}
               >
                 <Box
                   component='img'
@@ -289,7 +289,7 @@ export default function RevealSection() {
               </Card>
               <Card
                 className='card card-right'
-                sx={{ borderRadius: 0, borderBottomRightRadius: '50%' }}
+                sx={{ borderRadius: 0, borderBottomRightRadius: '100%' }}
               >
                 <Box
                   component='img'

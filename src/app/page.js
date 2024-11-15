@@ -13,6 +13,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import GallerySection from '@/components/GallerySection';
 import DotSection from '@/components/DotSection';
+import Section from '@/components/Section';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +53,9 @@ export default function Home() {
           }}
         >
           <ClockSection />
+          <Section />
           <LocationSection />
+          <Section />
           <BrideSection />
           <GroomSection />
           <GallerySection />

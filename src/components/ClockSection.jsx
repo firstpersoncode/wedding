@@ -70,7 +70,7 @@ export default function ClockSection() {
 
   useGSAP(
     () => {
-      let steps = 4;
+      let steps = 3;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -260,18 +260,18 @@ export default function ClockSection() {
             });
           }
 
-          if (progress >= 3 / steps) {
-            const aProgress = Math.max(0, (progress - 3 / steps) / (1 / steps));
+          // if (progress >= 3 / steps) {
+          //   const aProgress = Math.max(0, (progress - 3 / steps) / (1 / steps));
 
-            const newHeight = gsap.utils.interpolate(100, 0, aProgress);
+          //   const newHeight = gsap.utils.interpolate(100, 0, aProgress);
 
-            gsap.set(
-              stickyRef.current
-                .querySelector('.content')
-                .querySelector('.video-content'),
-              { height: `${newHeight}vh` }
-            );
-          }
+          //   gsap.set(
+          //     stickyRef.current
+          //       .querySelector('.content')
+          //       .querySelector('.video-content'),
+          //     { height: `${newHeight}vh` }
+          //   );
+          // }
         },
       });
     },
@@ -285,7 +285,7 @@ export default function ClockSection() {
       <Box
         ref={containerRef}
         className='section-container'
-        sx={{ backgroundColor: '#0d0d0d' }}
+        sx={{ backgroundColor: '#000' }}
       >
         <Box
           ref={stickyRef}
@@ -662,7 +662,7 @@ export default function ClockSection() {
         <Box
           sx={{
             backgroundColor: '#fcfcfc',
-            color: '#0d0d0d !important',
+            color: '#000 !important',
             // minHeight: '300px',
             p: 2,
             pb: 4,

@@ -59,6 +59,7 @@ export default function LocationSection() {
           position: 'relative',
           perspective: '1px',
           overflow: 'hidden',
+          
         }}
       >
         <Box
@@ -70,6 +71,7 @@ export default function LocationSection() {
             opacity: 0.3,
             borderTopLeftRadius: '50%',
             borderTopRightRadius: '50%',
+            // py: "300px"
           }}
         >
           <Box
@@ -201,7 +203,7 @@ export default function LocationSection() {
         <Box
           sx={{
             backgroundColor: '#fcfcfc',
-            color: '#0d0d0d !important',
+            color: '#000 !important',
             minHeight: '300px',
             p: 2,
             pb: 4,
@@ -266,7 +268,7 @@ export default function LocationSection() {
             </IconButton>
             <Box
               component='p'
-              sx={{ fontSize: '12px', color: '#0d0d0d', textTransform: 'none' }}
+              sx={{ fontSize: '12px', color: '#000', textTransform: 'none' }}
             >
               Petunjuk
             </Box>
