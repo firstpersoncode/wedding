@@ -70,7 +70,7 @@ export default function ClockSection() {
 
   useGSAP(
     () => {
-      let steps = 5;
+      let steps = 4;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -148,6 +148,47 @@ export default function ClockSection() {
             gsap.set(stickyRef.current.querySelector('.bar'), {
               opacity: newOpacity,
             });
+
+            gsap.to(
+              stickyRef.current
+                .querySelector('.content')
+                .querySelectorAll('span'),
+              {
+                height: 0,
+                duration: 0.75,
+              }
+            );
+
+            gsap.to(
+              stickyRef.current
+                .querySelector('.content-spinner')
+                .querySelector('.spinner'),
+              {
+                scale: 0,
+                duration: 0.75,
+              }
+            );
+
+            gsap.to(
+              stickyRef.current
+                .querySelector('.content-spinner')
+                .querySelector('.intro-copy'),
+              {
+                scale: 0,
+                duration: 0.75,
+              }
+            );
+
+            gsap.to(
+              stickyRef.current
+                .querySelector('.content-spinner')
+                .querySelectorAll('.spinner .spinner-inner'),
+              {
+                rotateZ: 0,
+                stagger: 0.5,
+                duration: 0.75,
+              }
+            );
           }
 
           if (progress >= 2.5 / steps && progress < 3 / steps) {
@@ -156,49 +197,49 @@ export default function ClockSection() {
             gsap.set(stickyRef.current.querySelector('.content'), {
               opacity: newOpacity,
             });
-          }
 
-          if (progress >= 3 / steps && progress < 4 / steps) {
-            const aProgress = (progress - 3 / steps) / (1 / steps);
+            // const newHeight = gsap.utils.interpolate(0, 150, aProgress);
 
-            const newHeight = gsap.utils.interpolate(0, 150, aProgress);
+            // const newScale = gsap.utils.interpolate(0, 1, aProgress);
 
-            gsap.set(
+            gsap.to(
               stickyRef.current
                 .querySelector('.content')
                 .querySelectorAll('span'),
               {
-                height: newHeight,
+                height: 150,
+                duration: 1,
               }
             );
 
-            const newScale = gsap.utils.interpolate(0, 1, aProgress);
-
-            gsap.set(
+            gsap.to(
               stickyRef.current
                 .querySelector('.content-spinner')
                 .querySelector('.spinner'),
               {
-                scale: newScale,
+                scale: 1,
+                duration: 1,
               }
             );
 
-            gsap.set(
+            gsap.to(
               stickyRef.current
                 .querySelector('.content-spinner')
                 .querySelector('.intro-copy'),
               {
-                scale: newScale,
+                scale: 1,
+                duration: 1,
               }
             );
 
-            gsap.set(
+            gsap.to(
               stickyRef.current
                 .querySelector('.content-spinner')
                 .querySelectorAll('.spinner .spinner-inner'),
               {
-                rotateZ: aProgress * 360,
+                rotateZ: 360,
                 stagger: 0.5,
+                duration: 1,
               }
             );
 
@@ -219,8 +260,8 @@ export default function ClockSection() {
             });
           }
 
-          if (progress >= 4 / steps) {
-            const aProgress = Math.max(0, (progress - 4 / steps) / (1 / steps));
+          if (progress >= 3 / steps) {
+            const aProgress = Math.max(0, (progress - 3 / steps) / (1 / steps));
 
             const newHeight = gsap.utils.interpolate(100, 0, aProgress);
 
@@ -599,7 +640,10 @@ export default function ClockSection() {
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton sx={{ color: '#fcfcfc' }} onClick={() => setBottomSheet(true)}>
+        <IconButton
+          sx={{ color: '#fcfcfc' }}
+          onClick={() => setBottomSheet(true)}
+        >
           <CalendarMonthIcon />
         </IconButton>
       </Box>
