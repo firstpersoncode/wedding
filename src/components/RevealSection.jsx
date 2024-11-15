@@ -108,7 +108,7 @@ export default function RevealSection() {
 
         backgroundImage: 'url(/images/bride-groom-2.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: '-700px center',
+        backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
 
         borderBottomLeftRadius: '100%',

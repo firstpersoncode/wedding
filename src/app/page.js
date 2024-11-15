@@ -11,6 +11,8 @@ import LocationSection from '@/components/LocationSection';
 import BrideSection from '@/components/BrideSection';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
+import GallerySection from '@/components/GallerySection';
+import DotSection from '@/components/DotSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,8 +35,8 @@ export default function Home() {
       options={{
         lerp: 0, // Controls how smooth the scrolling is
         duration: 8, // Slows down or speeds up the scrolling
-        // smoothTouch: true, // Disable smooth scroll on touch devices
-        // smooth: true, // Smooth scroll for desktop (obviously)
+        smoothTouch: true, // Disable smooth scroll on touch devices
+        smooth: true, // Smooth scroll for desktop (obviously)
         syncTouch: true,
         syncTouchLerp: 0,
       }}
@@ -50,17 +52,12 @@ export default function Home() {
           }}
         >
           <ClockSection />
-          {/* <DateSection /> */}
           <LocationSection />
-          {/* <Section>
-            <Box sx={{ fontSize: '18px' }}>We are getting married!</Box>
-          </Section> */}
-          {/* <Section>
-            <Box sx={{ fontSize: '18px' }}>The Couples</Box>
-          </Section> */}
           <BrideSection />
           <GroomSection />
+          <GallerySection />
           <RevealSection />
+          <DotSection />
           <PanelSection />
         </Box>
       </Suspense>

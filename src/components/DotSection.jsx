@@ -1,0 +1,83 @@
+import Box from '@mui/material/Box';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+
+export default function DotSection() {
+  const containerRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  useGSAP(
+    () => {
+      let steps = 2;
+      const pinnedHeight = window.innerHeight * steps;
+
+      ScrollTrigger.create({
+        trigger: triggerRef.current,
+        start: 'top top',
+        end: `+=${pinnedHeight}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          if (progress >= 0 / steps && progress < 1 / steps) {
+            const animationProgress = (progress - 0 / steps) / (1 / steps);
+
+            gsap.set(triggerRef.current.querySelector('.dot'), {
+              width: `${gsap.utils.interpolate(0.1, 100, animationProgress)}%`,
+              height: `${gsap.utils.interpolate(0, 10, animationProgress)}%`,
+            });
+          }
+
+          if (progress >= 1 / steps) {
+            const animationProgress = (progress - 1 / steps) / (1 / steps);
+
+            gsap.set(triggerRef.current.querySelector('.dot'), {
+              scale: gsap.utils.interpolate(1, 20, animationProgress),
+            });
+          }
+        },
+      });
+    },
+    {
+      scope: containerRef,
+    }
+  );
+
+  return (
+    <>
+      <Box ref={containerRef} className='section-container'>
+        <Box
+          ref={triggerRef}
+          sx={{
+            position: 'sticky',
+            height: '100vh',
+            overflow: 'hidden',
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "column"
+          }}
+        >
+          <Box
+            className='dot'
+            sx={{
+              width: "0.1%",
+              height: "0",
+              willChange: "width, transform",
+              transform: "scale(1)",
+              backgroundColor: '#fff',
+              borderBottom: "1px solid #fff"
+            //   position: "absolute",
+            }}
+          />
+        </Box>
+      </Box>
+    </>
+  );
+}

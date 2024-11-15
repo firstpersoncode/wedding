@@ -56,7 +56,7 @@ export default function BrideSection() {
               (progress - 0.5 / steps) / (0.5 / steps)
             );
 
-            const newX = gsap.utils.interpolate(0, 100, revealProgress);
+            const newX = gsap.utils.interpolate(0, 50, revealProgress);
             const newOpacity = gsap.utils.interpolate(1, 0.3, revealProgress);
             gsap.set(showCaseOneRef.current.querySelector('.showcase-image'), {
               x: `${newX}%`,
@@ -84,7 +84,7 @@ export default function BrideSection() {
               (progress - 1 / steps) / (1 / steps)
             );
 
-            const newX = gsap.utils.interpolate(0, -100, revealProgress);
+            const newX = gsap.utils.interpolate(0, -50, revealProgress);
             const newOpacity = gsap.utils.interpolate(1, 0.3, revealProgress);
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-image'), {
               x: `${newX}%`,

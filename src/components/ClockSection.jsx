@@ -88,13 +88,11 @@ export default function ClockSection() {
             const aProgress = (progress - 0 / steps) / (1 / steps);
             const newHeight = gsap.utils.interpolate(0, 10, aProgress);
             const newWidth = gsap.utils.interpolate(50, 100, aProgress);
-            const newRadius = gsap.utils.interpolate(50, 0, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
 
             gsap.set(stickyRef.current.querySelector('.bar'), {
               height: `${newHeight}%`,
               width: `${newWidth}%`,
-              borderRadius: `${newRadius}%`,
               opacity: gsap.utils.interpolate(0.3, 1, aProgress),
             });
 
