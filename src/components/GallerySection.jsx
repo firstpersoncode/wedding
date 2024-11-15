@@ -51,6 +51,13 @@ export default function GallerySection() {
                 scale: gsap.utils.interpolate(1, 1.1, animationProgress),
               }
             );
+
+            gsap.set(
+              triggerRef.current.querySelector('.landscape .item.bottom'),
+              {
+                scale: gsap.utils.interpolate(1, 1.3, animationProgress),
+              }
+            );
           }
         },
       });
@@ -61,117 +68,114 @@ export default function GallerySection() {
   );
 
   return (
+    <Box
+      ref={containerRef}
+      className='section-container'
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        backgroundColor: '#000',
+      }}
+    >
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '200px',
+          zIndex: 2,
+          background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
+        }}
+      />
 
       <Box
-        ref={containerRef}
-        className='section-container'
+        ref={triggerRef}
         sx={{
-          
-          position: 'relative',
-          overflow: 'hidden',
-          backgroundColor: "#000"
-        }}
-      >
-        <Box
-          sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '200px',
-            zIndex: 2,
-            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,1))',
-          }}
-        />
-        
-        <Box
-          ref={triggerRef}
-          sx={{
-           
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "column",
-           
-            '& .landscape': {
-              width: '120vw',
-              height: '50vh',
-              position: 'relative',
-              '& .item': {
-                willChange: 'object-position, scale',
-                scale: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexDirection: 'column',
 
-                '&.right': {
-                  objectPosition: '-10vw center',
-                },
-                '&.left': {
-                  objectPosition: '10vw center',
-                },
+          '& .landscape': {
+            width: '120vw',
+            height: '50vh',
+            position: 'relative',
+            '& .item': {
+              willChange: 'object-position, scale',
+              scale: 1,
+
+              '&.right': {
+                objectPosition: '-10vw center',
+              },
+              '&.left': {
+                objectPosition: '10vw center',
               },
             },
-          }}
-        >
-          <Box className='landscape'>
-            <Box
-              className='item'
-              component='video' preload='auto'
-              autoPlay
-              loop
-              muted
-              playsInline
-              sx={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-              }}
-            >
-              <source src='/videos/bride-groom-1.mp4' type='video/mp4' />
-            </Box>
-          </Box>
-
-          <Box className='landscape'>
-            <Image
-              className='item right one'
-              src='/images/bride-groom-3.jpg'
-              objectFit='cover'
-              fill
-            />
-          </Box>
-
-          <Box className='landscape'>
-            <Image
-              className='item left one'
-              src='/images/bride-groom-4.jpg'
-              objectFit='cover'
-              fill
-            />
-          </Box>
-
-          <Box className='landscape'>
-            <Image
-              className='item'
-              src='/images/bride-groom-5.jpg'
-              objectFit='cover'
-              fill
-            />
+          },
+        }}
+      >
+        <Box className='landscape'>
+          <Box
+            className='item'
+            component='video'
+            preload='auto'
+            autoPlay
+            loop
+            muted
+            playsInline
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+            }}
+          >
+            <source src='/videos/bride-groom-1.mp4' type='video/mp4' />
           </Box>
         </Box>
 
-        <Box
-          sx={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '200px',
-            zIndex: 2,
-            background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
-          }}
-        />
+        <Box className='landscape'>
+          <Image
+            className='item right'
+            src='/images/bride-groom-3.jpg'
+            objectFit='cover'
+            fill
+          />
+        </Box>
+
+        <Box className='landscape'>
+          <Image
+            className='item left'
+            src='/images/bride-groom-4.jpg'
+            objectFit='cover'
+            fill
+          />
+        </Box>
+
+        <Box className='landscape'>
+          <Image
+            className='item bottom'
+            src='/images/bride-groom-5.jpg'
+            objectFit='cover'
+            fill
+          />
+        </Box>
       </Box>
 
+      <Box
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '200px',
+          zIndex: 2,
+          background: 'linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0))',
+        }}
+      />
+    </Box>
   );
 }

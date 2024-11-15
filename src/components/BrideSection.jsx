@@ -44,13 +44,13 @@ export default function BrideSection() {
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 50,
-              delay: 0.2
+              delay: 0.05
             });
 
             gsap.set(showCaseThreeRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 100,
-              delay: 0.3
+              delay: 0.1
             });
           }
         },
