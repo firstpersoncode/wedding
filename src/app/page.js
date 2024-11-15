@@ -7,15 +7,12 @@ import RevealSection from '@/components/RevealSection';
 import PanelSection from '@/components/PanelSection';
 import Box from '@mui/material/Box';
 import GroomSection from '@/components/GroomSection';
-// import Section from '@/components/Section';
 import LocationSection from '@/components/LocationSection';
-// import DateSection from '@/components/DateSection';
 import BrideSection from '@/components/BrideSection';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import ScrollToPlugin from 'gsap/ScrollToPlugin';
 import gsap from 'gsap';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -34,12 +31,12 @@ export default function Home() {
     <ReactLenis
       root
       options={{
-        lerp: 0.1, // Controls how smooth the scrolling is
-        duration: 3, // Slows down or speeds up the scrolling
-        smoothTouch: true, // Disable smooth scroll on touch devices
-        smooth: true, // Smooth scroll for desktop (obviously)
+        lerp: 0, // Controls how smooth the scrolling is
+        duration: 8, // Slows down or speeds up the scrolling
+        // smoothTouch: true, // Disable smooth scroll on touch devices
+        // smooth: true, // Smooth scroll for desktop (obviously)
         syncTouch: true,
-        // syncTouchLerp: 1,
+        syncTouchLerp: 0,
       }}
     >
       <Suspense>
