@@ -162,7 +162,7 @@ export default function LocationSection() {
         }}
       >
         <IconButton
-          sx={{ color: '#fcfcfc' }}
+          sx={{ color: '#888' }}
           onClick={() => setBottomSheet(true)}
         >
           <PlaceIcon />

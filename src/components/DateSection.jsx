@@ -351,7 +351,7 @@ export default function DateSection() {
           scale: 5,
         }}
       >
-        <IconButton sx={{ color: '#fcfcfc' }} onClick={handlePlay}>
+        <IconButton sx={{ color: '#888' }} onClick={handlePlay}>
           {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
         </IconButton>
       </Box>
@@ -369,7 +369,7 @@ export default function DateSection() {
         }}
       >
         <IconButton
-          sx={{ color: '#fcfcfc' }}
+          sx={{ color: '#888' }}
           onClick={() => setBottomSheet(true)}
         >
           <CalendarMonthIcon />
