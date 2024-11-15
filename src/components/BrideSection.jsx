@@ -143,11 +143,11 @@ export default function BrideSection() {
             position: 'absolute',
             top: 0,
             left: 0,
-            opacity: 0.25,
+            // opacity: 0.25,
             transform: 'scale(1.3)',
           }}
         >
-          <source src='/videos/bg-video-2.mp4' type='video/mp4' />
+          <source src='/videos/bride-0.mp4' type='video/mp4' />
           {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
         </Box>
 
@@ -197,7 +197,7 @@ export default function BrideSection() {
           >
             <Box
               component='img'
-              src='/images/img-5.jpg'
+              src='/images/bride-0.jpg'
               alt=''
               sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
             />
@@ -254,7 +254,7 @@ export default function BrideSection() {
           >
             <Box
               component='img'
-              src='/images/img-2.jpg'
+              src='/images/bride-1.jpg'
               alt=''
               sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
             />

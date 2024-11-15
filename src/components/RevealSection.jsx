@@ -106,9 +106,9 @@ export default function RevealSection() {
         maxWidth: '600px',
         mx: 'auto',
 
-        backgroundImage: 'url(/images/img-4.jpg)',
+        backgroundImage: 'url(/images/bride-groom-2.jpg)',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: '-700px center',
         backgroundAttachment: 'fixed',
 
         borderBottomLeftRadius: '100%',
@@ -134,7 +134,7 @@ export default function RevealSection() {
           left: 0,
           width: '100%',
           height: '100%',
-          backgroundColor: 'rgba(0,0,0,0.75)',
+          backgroundColor: 'rgba(0,0,0,0.35)',
         }}
       />
 
@@ -227,8 +227,8 @@ export default function RevealSection() {
 
                 '& .card': {
                   position: 'relative',
-                  width: { xs: '150px', lg: '200px' },
-                  height: { xs: '240px', lg: '360px' },
+                  width: '200px',
+                  height: '380px',
                   overflow: 'hidden',
                   willChange: 'transform',
                 },
@@ -236,68 +236,76 @@ export default function RevealSection() {
             }}
           >
             <Box className='row'>
-              <Card className='card card-left' sx={{ overflow: 'hidden' }}>
-                <Box
-                  component='video'
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  sx={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                  }}
-                >
-                  <source src='/videos/bg-video-3.mp4' type='video/mp4' />
-                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
-                </Box>
-              </Card>
-              <Card className='card card-right' sx={{ overflow: 'hidden' }}>
+              <Card
+                className='card card-left'
+                sx={{ borderRadius: 0, borderTopLeftRadius: '50%' }}
+              >
                 <Box
                   component='img'
-                  src={`/images/img-2.jpg`}
+                  src={`/images/bride-groom-0.jpg`}
                   alt=''
-                  sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                  sx={{
+                    objectFit: 'cover',
+                    width: '160%',
+                    height: '160%',
+                    objectPosition: '0px -60px',
+                  }}
+                />
+              </Card>
+              <Card
+                className='card card-right'
+                sx={{ borderRadius: 0, borderTopRightRadius: '50%' }}
+              >
+                <Box
+                  component='img'
+                  src={`/images/bride-groom-0.jpg`}
+                  alt=''
+                  sx={{
+                    objectFit: 'cover',
+                    width: '160%',
+                    height: '160%',
+                    objectPosition: '-200px -60px',
+                  }}
                 />
               </Card>
             </Box>
 
             <Box className='row'>
-              <Card className='card card-left'>
+              <Card
+                className='card card-left'
+                sx={{ borderRadius: 0, borderBottomLeftRadius: '50%' }}
+              >
                 <Box
                   component='img'
-                  src={`/images/img-3.jpg`}
+                  src={`/images/bride-groom-1.jpg`}
                   alt=''
-                  sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                  sx={{
+                    objectFit: 'cover',
+                    width: '160%',
+                    height: '160%',
+                    objectPosition: '-35px -200px',
+                  }}
                 />
               </Card>
-              <Card className='card card-right'>
+              <Card
+                className='card card-right'
+                sx={{ borderRadius: 0, borderBottomRightRadius: '50%' }}
+              >
                 <Box
-                  component='video'
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                  component='img'
+                  src={`/images/bride-groom-1.jpg`}
+                  alt=''
                   sx={{
-                    width: '100%',
-                    height: '100%',
                     objectFit: 'cover',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
+                    width: '160%',
+                    height: '160%',
+                    objectPosition: '-235px -200px',
                   }}
-                >
-                  <source src='/videos/bg-video-1.mp4' type='video/mp4' />
-                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
-                </Box>
+                />
               </Card>
             </Box>
 
-            <Box className='row'>
+            {/* <Box className='row'>
               <Card
                 className='card card-left'
                 sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
@@ -318,7 +326,6 @@ export default function RevealSection() {
                   }}
                 >
                   <source src='/videos/bg-video-2.mp4' type='video/mp4' />
-                  {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
                 </Box>
               </Card>
               <Card
@@ -332,7 +339,7 @@ export default function RevealSection() {
                   sx={{ objectFit: 'cover', width: '100%', height: '100%' }}
                 />
               </Card>
-            </Box>
+            </Box> */}
           </Box>
         </Box>
       </Box>

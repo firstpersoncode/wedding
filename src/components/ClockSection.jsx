@@ -132,7 +132,6 @@ export default function ClockSection() {
             stickyRef.current.querySelector('.info-scroll').innerHTML =
               'Keep scrolling';
 
-
             const aProgress = (progress - 1 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
@@ -145,20 +144,24 @@ export default function ClockSection() {
             });
           }
 
-          if (progress >= 2 / steps && progress < 3 / steps) {
-            const aProgress = (progress - 2 / steps) / (1 / steps);
+          if (progress >= 2 / steps && progress < 2.5 / steps) {
+            const aProgress = (progress - 2 / steps) / (0.5 / steps);
             const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.bar'), {
               opacity: newOpacity,
             });
           }
 
-          if (progress >= 3 / steps && progress < 4 / steps) {
-            const aProgress = (progress - 3 / steps) / (1 / steps);
+          if (progress >= 2.5 / steps && progress < 3 / steps) {
+            const aProgress = (progress - 2.5 / steps) / (0.5 / steps);
             const newOpacity = gsap.utils.interpolate(0, 1, aProgress);
             gsap.set(stickyRef.current.querySelector('.content'), {
               opacity: newOpacity,
             });
+          }
+
+          if (progress >= 3 / steps && progress < 4 / steps) {
+            const aProgress = (progress - 3 / steps) / (1 / steps);
 
             const newHeight = gsap.utils.interpolate(0, 150, aProgress);
 
@@ -273,7 +276,7 @@ export default function ClockSection() {
                 sx={{
                   fontSize: '24px',
                   mb: 2,
-                  color: "#555"
+                  color: '#555',
                 }}
               >
                 بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
@@ -284,7 +287,7 @@ export default function ClockSection() {
                 className='reemkufi'
                 sx={{
                   fontSize: '20px',
-                  color: "#555"
+                  color: '#555',
                 }}
               >
                 ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
@@ -319,8 +322,8 @@ export default function ClockSection() {
               sx={{
                 my: 3,
                 backgroundColor: '#fff',
-                width: "50%",
-                height: "1px",
+                width: '50%',
+                height: '1px',
                 willChange: 'transform',
                 transform: 'scale(1)',
                 opacity: 0.3,
@@ -403,11 +406,11 @@ export default function ClockSection() {
                 opacity: 0.65,
                 transform: 'scale(1.3)',
               }}
-              onPlay={() => {
-                console.log('loadedd');
-              }}
+              // onPlay={() => {
+              //   console.log('loadedd');
+              // }}
             >
-              <source src='/videos/bg-video-low.mp4' type='video/mp4' />
+              <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
               {/* <source src='/videos/bg-video-hi.mp4' type='video/mp4' /> */}
             </Box>
 
@@ -515,54 +518,54 @@ export default function ClockSection() {
               </Box>
 
               <Box
-              sx={{
-                position: 'absolute',
-                width: '100%',
-                transform: 'scale(0)',
-                willChange: 'transform',
-                '& p': {
-                  textAlign: 'center',
-                },
-              }}
-              className='intro-copy'
-            >
-              <Box
-                component='p'
-                className='date'
                 sx={{
-                  position: 'relative',
-                  marginTop: '0.75rem',
-                  lineHeight: '130%',
-                  fontSize: '20px',
+                  position: 'absolute',
+                  width: '100%',
+                  transform: 'scale(0)',
+                  willChange: 'transform',
+                  '& p': {
+                    textAlign: 'center',
+                  },
                 }}
+                className='intro-copy'
               >
-                Sabtu, 7 Desember, 2024
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    fontSize: '20px',
+                  }}
+                >
+                  Sabtu, 7 Desember, 2024
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    fontSize: '20px',
+                  }}
+                >
+                  07:00 - 11:00 WIB
+                </Box>
+                <Box
+                  component='p'
+                  className='date'
+                  sx={{
+                    position: 'relative',
+                    marginTop: '0.75rem',
+                    lineHeight: '130%',
+                    // color: '#888',
+                  }}
+                >
+                  {countDown}
+                </Box>
               </Box>
-              <Box
-                component='p'
-                className='date'
-                sx={{
-                  position: 'relative',
-                  marginTop: '0.75rem',
-                  lineHeight: '130%',
-                  fontSize: '20px',
-                }}
-              >
-                07:00 - 11:00 WIB
-              </Box>
-              <Box
-                component='p'
-                className='date'
-                sx={{
-                  position: 'relative',
-                  marginTop: '0.75rem',
-                  lineHeight: '130%',
-                  color: '#888',
-                }}
-              >
-                {countDown}
-              </Box>
-            </Box>
             </Box>
           </Box>
         </Box>
