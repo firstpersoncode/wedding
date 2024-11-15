@@ -244,7 +244,7 @@ export default function ClockSection() {
       <Box
         ref={containerRef}
         className='section-container'
-        sx={{ backgroundColor: '#000' }}
+        sx={{ backgroundColor: '#0d0d0d' }}
       >
         <Box
           ref={stickyRef}
@@ -319,13 +319,13 @@ export default function ClockSection() {
               className='bar'
               sx={{
                 my: 3,
-                backgroundColor: '#fff',
+                backgroundColor: '#fcfcfc',
                 width: '50%',
                 height: '1px',
                 willChange: 'transform',
                 transform: 'scale(1)',
                 opacity: 0.3,
-                borderBottom: '1px solid #fff',
+                borderBottom: '1px solid #fcfcfc',
               }}
             />
 
@@ -582,7 +582,7 @@ export default function ClockSection() {
           scale: 5,
         }}
       >
-        <IconButton sx={{ color: '#fff' }} onClick={handlePlay}>
+        <IconButton sx={{ color: '#fcfcfc' }} onClick={handlePlay}>
           {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
         </IconButton>
       </Box>
@@ -599,7 +599,7 @@ export default function ClockSection() {
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton sx={{ color: '#fff' }} onClick={() => setBottomSheet(true)}>
+        <IconButton sx={{ color: '#fcfcfc' }} onClick={() => setBottomSheet(true)}>
           <CalendarMonthIcon />
         </IconButton>
       </Box>
@@ -617,8 +617,8 @@ export default function ClockSection() {
         </IconButton>
         <Box
           sx={{
-            backgroundColor: '#fff',
-            color: '#000 !important',
+            backgroundColor: '#fcfcfc',
+            color: '#0d0d0d !important',
             // minHeight: '300px',
             p: 2,
             pb: 4,

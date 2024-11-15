@@ -163,7 +163,7 @@ export default function DateSection() {
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton sx={{ color: '#fff' }} onClick={() => setBottomSheet(true)}>
+        <IconButton sx={{ color: '#fcfcfc' }} onClick={() => setBottomSheet(true)}>
           <CalendarMonthIcon />
         </IconButton>
       </Box>
@@ -181,8 +181,8 @@ export default function DateSection() {
         </IconButton>
         <Box
           sx={{
-            backgroundColor: '#fff',
-            color: '#000 !important',
+            backgroundColor: '#fcfcfc',
+            color: '#0d0d0d !important',
             // minHeight: '300px',
             p: 2,
             pb: 4,

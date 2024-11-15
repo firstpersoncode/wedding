@@ -78,7 +78,7 @@ export default function PanelSection() {
         // backgroundSize: 'cover',
         // backgroundPosition: 'center',
         // backgroundAttachment: 'fixed',
-        // backgroundColor: "#000"
+        // backgroundColor: "#0d0d0d"
       }}
     >
       <Box
@@ -103,7 +103,7 @@ export default function PanelSection() {
           className='monsieur'
           sx={{
             fontSize: { xs: '30px', lg: '50px' },
-            color: '#000',
+            color: '#0d0d0d',
             textAlign: 'center',
           }}
         >

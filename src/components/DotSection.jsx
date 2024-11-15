@@ -11,7 +11,7 @@ export default function DotSection() {
 
   useGSAP(
     () => {
-      let steps = 2;
+      let steps = 1;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -25,8 +25,8 @@ export default function DotSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 1 / steps) {
-            const animationProgress = (progress - 0 / steps) / (1 / steps);
+          if (progress >= 0 / steps && progress < 0.5 / steps) {
+            const animationProgress = (progress - 0 / steps) / (0.5 / steps);
 
             gsap.set(triggerRef.current.querySelector('.dot'), {
               width: `${gsap.utils.interpolate(0.1, 100, animationProgress)}%`,
@@ -34,8 +34,8 @@ export default function DotSection() {
             });
           }
 
-          if (progress >= 1 / steps) {
-            const animationProgress = (progress - 1 / steps) / (1 / steps);
+          if (progress >= 0.5 / steps) {
+            const animationProgress = (progress - 0.5 / steps) / (0.5 / steps);
 
             gsap.set(triggerRef.current.querySelector('.dot'), {
               scale: gsap.utils.interpolate(1, 20, animationProgress),
@@ -71,8 +71,8 @@ export default function DotSection() {
               height: "0",
               willChange: "width, transform",
               transform: "scale(1)",
-              backgroundColor: '#fff',
-              borderBottom: "1px solid #fff"
+              backgroundColor: '#fcfcfc',
+              borderBottom: "1px solid #fcfcfc"
             //   position: "absolute",
             }}
           />

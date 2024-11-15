@@ -185,7 +185,7 @@ export default function RevealSection() {
 
                   '& p': {
                     position: 'relative',
-                    color: '#fff',
+                    color: '#fcfcfc',
                     // fontWeight: 300,
                     // fontSize: '12px',
                   },

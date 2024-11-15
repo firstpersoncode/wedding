@@ -182,7 +182,7 @@ export default function LocationSection() {
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton sx={{ color: '#fff' }} onClick={() => setBottomSheet(true)}>
+        <IconButton sx={{ color: '#fcfcfc' }} onClick={() => setBottomSheet(true)}>
           <PlaceIcon />
         </IconButton>
       </Box>
@@ -200,8 +200,8 @@ export default function LocationSection() {
         </IconButton>
         <Box
           sx={{
-            backgroundColor: '#fff',
-            color: '#000 !important',
+            backgroundColor: '#fcfcfc',
+            color: '#0d0d0d !important',
             minHeight: '300px',
             p: 2,
             pb: 4,
@@ -250,7 +250,7 @@ export default function LocationSection() {
               right: '50px',
               zIndex: 15,
               p: 0,
-              backgroundColor: '#fff',
+              backgroundColor: '#fcfcfc',
             }}
             role='button'
             onClick={() => {
@@ -266,7 +266,7 @@ export default function LocationSection() {
             </IconButton>
             <Box
               component='p'
-              sx={{ fontSize: '12px', color: '#000', textTransform: 'none' }}
+              sx={{ fontSize: '12px', color: '#0d0d0d', textTransform: 'none' }}
             >
               Petunjuk
             </Box>
