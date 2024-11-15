@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    output: 'export',
-    reactStrictMode: false,
+  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
+  reactStrictMode: false,
 };
 
 export default nextConfig;
