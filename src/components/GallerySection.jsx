@@ -114,7 +114,7 @@ export default function GallerySection() {
           <Box className='landscape'>
             <Box
               className='item'
-              component='video'
+              component='video' preload='auto'
               autoPlay
               loop
               muted

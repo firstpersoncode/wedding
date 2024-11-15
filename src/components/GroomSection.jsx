@@ -85,7 +85,7 @@ export default function GroomSection() {
 
         <Box
           className='video-content'
-          component='video'
+          component='video' preload='auto'
           autoPlay
           loop
           muted

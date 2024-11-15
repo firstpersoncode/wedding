@@ -227,7 +227,7 @@ export default function Gallery2Section() {
               }}
             >
               <Box
-                component='video'
+                component='video' preload='auto'
                 autoPlay
                 loop
                 muted
@@ -284,7 +284,7 @@ export default function Gallery2Section() {
               }}
             >
               <Box
-                component='video'
+                component='video' preload='auto'
                 autoPlay
                 loop
                 muted
@@ -396,7 +396,7 @@ export default function Gallery2Section() {
               }}
             >
               <Box
-                component='video'
+                component='video' preload='auto'
                 autoPlay
                 loop
                 muted
@@ -436,7 +436,7 @@ export default function Gallery2Section() {
               }}
             >
               <Box
-                component='video'
+                component='video' preload='auto'
                 autoPlay
                 loop
                 muted
@@ -536,7 +536,7 @@ export default function Gallery2Section() {
               }}
             >
               <Box
-                component='video'
+                component='video' preload='auto'
                 autoPlay
                 loop
                 muted

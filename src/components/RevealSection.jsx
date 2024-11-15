@@ -310,7 +310,7 @@ export default function RevealSection() {
                 sx={{ borderBottomLeftRadius: '100%', overflow: 'hidden' }}
               >
                 <Box
-                  component='video'
+                  component='video' preload='auto'
                   autoPlay
                   loop
                   muted

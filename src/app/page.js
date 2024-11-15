@@ -64,7 +64,7 @@ export default function Home() {
           >
             <Box
               className='video-content'
-              component='video'
+              component='video' preload='auto'
               autoPlay
               loop
               muted
