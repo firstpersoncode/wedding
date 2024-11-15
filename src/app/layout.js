@@ -46,6 +46,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang='en'>
+      <head>
+        <meta property='og:image' content='/images/banner.jpg' />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${monsieur.variable} ${corinthia.variable} ${poiretOne.variable} ${reemKufi.variable} antialiased`}
       >
