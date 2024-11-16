@@ -10,7 +10,6 @@ import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
 import { Button } from '@mui/material';
-import Image from 'next/image';
 
 export default function LocationSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
@@ -161,10 +160,7 @@ export default function LocationSection() {
           display: !Boolean(bottomSheet) ? 'block' : 'none',
         }}
       >
-        <IconButton
-          sx={{ color: '#888' }}
-          onClick={() => setBottomSheet(true)}
-        >
+        <IconButton sx={{ color: '#888' }} onClick={() => setBottomSheet(true)}>
           <PlaceIcon />
         </IconButton>
       </Box>

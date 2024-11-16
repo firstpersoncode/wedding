@@ -47,6 +47,10 @@ export default function OpeningSection() {
               opacity: gsap.utils.interpolate(0.3, 1, aProgress),
             });
 
+            gsap.set(stickyRef.current.querySelector('.border'), {
+              opacity: _newOpacity,
+            });
+
             gsap.set(
               stickyRef.current
                 .querySelector('.greetings')
@@ -66,15 +70,10 @@ export default function OpeningSection() {
               }
             );
 
-            gsap.set(
-              stickyRef.current
-                .querySelector('.intro-copy')
-                .querySelectorAll('p'),
-              {
-                opacity: _newOpacity,
-                stagger: 0.3,
-              }
-            );
+            gsap.set(stickyRef.current.querySelector('.intro-copy'), {
+              opacity: gsap.utils.interpolate(0, 1, aProgress),
+              scale: gsap.utils.interpolate(1, 1.2, aProgress),
+            });
           }
 
           if (progress >= 1 / steps) {
@@ -101,17 +100,14 @@ export default function OpeningSection() {
   );
 
   return (
-    <Box
-      ref={containerRef}
-      className='section-container'
-    >
+    <Box ref={containerRef} className='section-container'>
       <Box
         ref={stickyRef}
         sx={{
           position: 'sticky',
           height: '100vh',
           overflow: 'hidden',
-          backgroundColor: '#000'
+          backgroundColor: '#000',
         }}
       >
         <Box
@@ -125,7 +121,12 @@ export default function OpeningSection() {
         >
           <Box
             className='heading'
-            sx={{ position: 'absolute', top: '50px', textAlign: 'center', zIndex: 2 }}
+            sx={{
+              position: 'absolute',
+              top: '50px',
+              textAlign: 'center',
+              zIndex: 2,
+            }}
           >
             <Box
               component='p'
@@ -151,17 +152,21 @@ export default function OpeningSection() {
             </Box>
           </Box>
 
-          <Image style={{filter: "invert(1)"}} src='/images/border-1.png' width={200} height={30} />
+          <Image
+            className='border'
+            style={{ filter: 'invert(1)', marginBottom: '15px' }}
+            src='/images/border-1.png'
+            width={200}
+            height={30}
+          />
 
           <Box className='greetings' sx={{ textAlign: 'center', px: 2 }}>
-
-
             <Box
               component='h1'
               className='corinthia'
               sx={{
                 fontSize: '56px',
-                mb: 3
+                mb: 3,
               }}
             >
               Wedding Invitation
@@ -179,7 +184,6 @@ export default function OpeningSection() {
             </Box>
           </Box>
 
-
           <Box
             className='bar'
             sx={{
@@ -191,11 +195,19 @@ export default function OpeningSection() {
               transform: 'scale(1)',
               opacity: 0.3,
               borderBottom: '1px solid #fcfcfc',
+              overflow: 'hidden',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
             }}
           />
 
           <Box
             sx={{
+              position: 'absolute',
+              opacity: 0,
+              transform: 'scale(1) translateY(80px)',
+              willChange: 'opacity, transform',
               px: 2,
               '& p': {
                 textAlign: 'center',
@@ -206,14 +218,26 @@ export default function OpeningSection() {
             <Box
               component='p'
               sx={{
-                fontSize: '20px',
-                '& span': { color: '#888' },
+                
+                fontSize: '15px',
+                color: '#000',
               }}
             >
-              <span>Yth.</span> {_recipient}
+              Yth.
             </Box>
 
-            <Box component='p' sx={{ color: '#888' }}>
+            <Box
+              component='p'
+              sx={{
+                
+                fontSize: '20px',
+                color: '#000',
+              }}
+            >
+              {_recipient}
+            </Box>
+
+            <Box component='p' sx={{ color: '#000' }}>
               di tempat
             </Box>
           </Box>
