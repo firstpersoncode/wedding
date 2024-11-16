@@ -1,7 +1,7 @@
 import Slider from 'react-slick';
 import Box from '@mui/material/Box';
 import Image from 'next/image';
-import { Button, IconButton } from '@mui/material';
+import { Button, Card, IconButton } from '@mui/material';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import Stories from 'react-insta-stories';
 import { CameraAlt, VolumeOff, VolumeUp } from '@mui/icons-material';
@@ -25,8 +25,6 @@ export default function TestySection() {
       }),
     [muted, recipients]
   );
-
-  console.log(users);
 
   const router = useRouter();
 
@@ -95,25 +93,27 @@ export default function TestySection() {
             width={200}
             height={30}
           />
-          <Box component='p' sx={{ color: '#000' }}>
-            Ucapan
-          </Box>
         </Box>
 
-        <Box
+        <Card
           sx={{
             position: 'relative',
             width: '300px',
             height: '500px',
             mx: 'auto',
             backgroundColor: '#000',
-            p: 1,
             overflow: 'hidden',
             '& .item': {
               height: '500px',
 
               '& .content': {
                 height: '100%',
+
+                '& video': {
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                },
 
                 '& > div > div:nth-child(3)': {
                   display: 'flex',
@@ -170,7 +170,7 @@ export default function TestySection() {
               ))}
             </Slider>
           )}
-        </Box>
+        </Card>
 
         <Box sx={{ textAlign: 'center', py: 2 }}>
           <Button

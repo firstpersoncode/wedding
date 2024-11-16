@@ -1,4 +1,4 @@
-import { Box, Divider, IconButton } from '@mui/material';
+import { Box, Divider } from '@mui/material';
 
 export const normalizeUserStories = ({ data, muted }) => {
   return data.map((d) => {
@@ -8,10 +8,8 @@ export const normalizeUserStories = ({ data, muted }) => {
       normalizeData.stories = d.stories.map((story, index) => {
         let normalize = { index };
 
-        // normalize.type = 'component';
         normalize.duration = story.duration * 1000;
-        normalize.content = () => {
-          //   const [muted, setMuted] = useState(true);
+        normalize.content = ({ action }) => {
           return (
             <Box
               sx={{
@@ -32,6 +30,8 @@ export const normalizeUserStories = ({ data, muted }) => {
                 loop
                 playsInline
                 muted={muted}
+                onLoadStart={() => action('pause')}
+                onLoadedData={() => action('play')}
                 sx={{
                   width: '100%',
                   height: '100%',
@@ -59,13 +59,19 @@ export const normalizeUserStories = ({ data, muted }) => {
                   right: 0,
                 }}
               >
-                <Box component='p' sx={{ textAlign: 'center' }}>
+                <Box
+                  component='p'
+                  sx={{ textAlign: 'center', color: '#fcfcfc' }}
+                >
                   {story.text}
                 </Box>
                 <Divider
                   sx={{ width: '50px', borderColor: '#fcfcfc', my: 2 }}
                 />
-                <Box component='p' sx={{ textAlign: 'center' }}>
+                <Box
+                  component='p'
+                  sx={{ textAlign: 'center', color: '#fcfcfc' }}
+                >
                   {d.recipient}
                 </Box>
               </Box>
