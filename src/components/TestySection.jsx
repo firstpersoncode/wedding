@@ -145,6 +145,7 @@ export default function TestySection() {
           sx={{
             height: '100vh',
             backgroundColor: '#000',
+            overflow: "hidden",
             '& .item': {
               height: '100vh',
 

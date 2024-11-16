@@ -2,7 +2,7 @@ import supabaseClient from '@/libs/supabaseClient';
 import { Box, Divider } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 const fetchRecipient = async (recipient) => {
   if (!recipient) return null;
@@ -126,18 +126,25 @@ const fetchRecipients = async () => {
 };
 
 export const useGetRecipient = () => {
+  const [isClient, setIsClient] = useState(false);
   const search = useSearchParams();
   const recipient = search.get('recipient');
+
   const _recipient = useMemo(() => {
     if (recipient) {
       return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
     }
-    return 'Penerima';
+    return null;
   }, [recipient]);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return useQuery({
     queryKey: ['recipient'],
     queryFn: async () => fetchRecipient(_recipient),
+    enabled: isClient && !!_recipient,
   });
 };
 

@@ -27,7 +27,10 @@ import { useGSAP } from '@gsap/react';
 import { useRecordWebcam } from 'react-record-webcam';
 import CloseIcon from '@mui/icons-material/Close';
 import { BottomSheet } from 'react-spring-bottom-sheet';
-import { useGetRecipients } from '@/services/recipient.service';
+import {
+  useGetRecipient,
+  useGetRecipients,
+} from '@/services/recipient.service';
 import { useRouter } from 'next/router';
 import { useCreateStory } from '@/services/stories.service';
 
@@ -55,7 +58,8 @@ export default function Recorder() {
     closeCamera,
   } = useRecordWebcam();
 
-  const createStory = useCreateStory();
+  const { data: recipient } = useGetRecipient();
+  const createStory = useCreateStory(recipient);
 
   const startCountDown = () => {
     setTotalSeconds(0);
@@ -188,6 +192,8 @@ export default function Recorder() {
                 }}
                 ref={recording.webcamRef}
                 autoPlay
+                muted
+                playsInline
               />
               <Box
                 sx={{
@@ -204,6 +210,7 @@ export default function Recorder() {
                 ref={recording.previewRef}
                 autoPlay
                 loop
+                playsInline
               />
             </Box>
           ))}
