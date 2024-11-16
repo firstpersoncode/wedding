@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import { useRef } from 'react';
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 export default function RevealSection() {
@@ -37,10 +37,10 @@ export default function RevealSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          const aProgress = (progress / steps) / (1 / steps);
-          gsap.set(mainRef.current, {
-            backgroundSize: `${gsap.utils.interpolate(200, 250, aProgress)}`,
-          });
+          // const aProgress = (progress / steps) / (1 / steps);
+          // gsap.set(mainRef.current, {
+          //   backgroundSize: `${gsap.utils.interpolate(200, 250, aProgress)}`,
+          // });
 
           gsap.utils.toArray('.row').forEach((row, index) => {
             const cardLeft = row.querySelector('.card-left');

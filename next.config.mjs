@@ -5,6 +5,13 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+
+  experimental: {
+    scrollRestoration: true,
+    serverSourceMaps: false,
+    webpackMemoryOptimizations: true,
+    workerThreads: false,
+  },
 };
 
 export default nextConfig;

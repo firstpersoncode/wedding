@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import { useRef } from 'react';
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import Divider from '@mui/material/Divider';
@@ -97,7 +97,7 @@ export default function DotSection() {
             flexDirection: 'column',
           }}
         >
-          <Image src='/images/border-0.png' width={350} height={50} />
+          <Image src='/images/border-0.png' width={200} height={30} />
           <Box
             component='p'
             sx={{

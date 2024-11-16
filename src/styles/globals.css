@@ -6,6 +6,7 @@
 * {
   margin: 0;
   padding: 0;
+  font-family: var(--font-poiret-one);
 }
 
 html,
@@ -14,7 +15,6 @@ body {
   overflow-x: hidden;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-poiret-one);
 }
 
 /* .corinthia {

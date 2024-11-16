@@ -1,23 +1,17 @@
 import Box from '@mui/material/Box';
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
+import { useGetRecipient } from '@/services/recipient.service';
 
 export default function OpeningSection() {
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
 
-  const search = useSearchParams();
-  const recipient = search.get('recipient');
-  const _recipient = useMemo(() => {
-    if (recipient) {
-      return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
-    }
-    return 'Penerima';
-  }, [recipient]);
+  const { data } = useGetRecipient();
+  const _recipient = data?.recipient
 
   useGSAP(
     () => {
@@ -71,8 +65,8 @@ export default function OpeningSection() {
             );
 
             gsap.set(stickyRef.current.querySelector('.intro-copy'), {
-              opacity: gsap.utils.interpolate(0, 1, aProgress),
               scale: gsap.utils.interpolate(1, 1.2, aProgress),
+              filter: `invert(${gsap.utils.interpolate(0, 1, aProgress)})`,
             });
           }
 
@@ -199,18 +193,19 @@ export default function OpeningSection() {
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
+              mb: '120px',
             }}
           />
 
           <Box
             sx={{
               position: 'absolute',
-              opacity: 0,
               transform: 'scale(1) translateY(80px)',
-              willChange: 'opacity, transform',
+              willChange: 'transform',
               px: 2,
               '& p': {
                 textAlign: 'center',
+                color: '#fcfcfc',
               },
             }}
             className='intro-copy'
@@ -218,9 +213,7 @@ export default function OpeningSection() {
             <Box
               component='p'
               sx={{
-                
                 fontSize: '15px',
-                color: '#000',
               }}
             >
               Yth.
@@ -229,17 +222,13 @@ export default function OpeningSection() {
             <Box
               component='p'
               sx={{
-                
                 fontSize: '20px',
-                color: '#000',
               }}
             >
               {_recipient}
             </Box>
 
-            <Box component='p' sx={{ color: '#000' }}>
-              di tempat
-            </Box>
+            <Box component='p'>di tempat</Box>
           </Box>
         </Box>
 

@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import { useRef } from 'react';
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 
@@ -52,12 +52,12 @@ export default function GallerySection() {
               }
             );
 
-            gsap.set(
-              triggerRef.current.querySelector('.landscape .item.bottom'),
-              {
-                scale: gsap.utils.interpolate(1, 1.3, animationProgress),
-              }
-            );
+            // gsap.set(
+            //   triggerRef.current.querySelector('.landscape .item.bottom'),
+            //   {
+            //     scale: gsap.utils.interpolate(1, 1.3, animationProgress),
+            //   }
+            // );
           }
         },
       });
