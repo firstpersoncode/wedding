@@ -14,6 +14,7 @@ import GallerySection from '@/components/GallerySection';
 import DotSection from '@/components/DotSection';
 import OpeningSection from '@/components/OpeningSection';
 import DateSection from '@/components/DateSection';
+import TestySection from '@/components/TestySection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +55,7 @@ export default function Home() {
         root
         options={{
           lerp: 0, // Controls how smooth the scrolling is
-          duration: 8, // Slows down or speeds up the scrolling
+          duration: 5, // Slows down or speeds up the scrolling
           smoothTouch: true, // Disable smooth scroll on touch devices
           smooth: true, // Smooth scroll for desktop (obviously)
           syncTouch: true,
@@ -112,6 +113,7 @@ export default function Home() {
             <RevealSection />
             <DotSection />
             <Gallery2Section />
+            <TestySection />
           </Box>
         </Suspense>
       </ReactLenis>

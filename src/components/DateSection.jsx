@@ -65,7 +65,7 @@ export default function DateSection() {
 
       ScrollTrigger.create({
         trigger: triggerRef.current,
-        start: 'top 50%',
+        start: 'top 15%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 
