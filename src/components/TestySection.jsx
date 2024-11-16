@@ -11,6 +11,7 @@ import { useGSAP } from '@gsap/react';
 import { useGetStories } from '@/services/stories.service';
 import { useRouter } from 'next/router';
 import { normalizeUserStories } from '@/libs/normalizeUserStories';
+import { useSearchParams } from 'next/navigation';
 
 export default function TestySection() {
   const { data: recipients = [], isLoading } = useGetStories();
@@ -67,6 +68,9 @@ export default function TestySection() {
       scope: containerRef,
     }
   );
+
+  const search = useSearchParams();
+  const recipient = search.get('recipient');
 
   return (
     <>
@@ -170,8 +174,13 @@ export default function TestySection() {
 
         <Box sx={{ textAlign: 'center', py: 2 }}>
           <Button
-            variant="contained"
-            onClick={() => router.push('/recorder')}
+            variant='contained'
+            onClick={() =>
+              router.push({
+                pathname: '/recorder',
+                query: { recipient },
+              })
+            }
             sx={{ textTransform: 'unset' }}
             startIcon={<CameraAlt />}
           >

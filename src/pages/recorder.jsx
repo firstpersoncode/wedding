@@ -34,9 +34,8 @@ import {
 import { useRouter } from 'next/router';
 import { useCreateStory } from '@/services/stories.service';
 
-let recording;
-
 export default function Recorder() {
+  const [recordingCam, setRecordingCam] = useState(null);
   const [recordingId, setRecordingId] = useState(null);
   const [isRecording, setIsRecording] = useState(false);
   const [recorded, setRecorded] = useState(null);
@@ -55,8 +54,12 @@ export default function Recorder() {
     stopRecording,
     clearAllRecordings,
     clearPreview,
-    closeCamera,
-  } = useRecordWebcam();
+    // closeCamera,
+  } = useRecordWebcam({
+    options: { fileType: 'webm' },
+    mediaRecorderOptions: { mimeType: 'video/webm; codecs=vp8' },
+    mediaTrackConstraints: { video: true, audio: true, aspectRatio: 1 / 2 },
+  });
 
   const { data: recipient } = useGetRecipient();
   const createStory = useCreateStory(recipient);
@@ -87,7 +90,8 @@ export default function Recorder() {
 
   useEffect(() => {
     (async () => {
-      recording = await createRecording();
+      const recording = await createRecording();
+      setRecordingCam(recording);
       await openCamera(recording.id);
       setRecordingId(recording.id);
     })();
@@ -228,59 +232,65 @@ export default function Recorder() {
             backgroundColor: '#fcfcfc',
           }}
         >
-          <Box sx={{ textAlign: 'center' }}>
-            {!recorded ? (
-              <>
-                <Box component='p' sx={{ fontSize: '14px', mb: 1 }}>
-                  Rekam ucapan Anda dalam bentuk video pendek dengan menekan
-                  tombol di bawah ini
-                </Box>
-                <Box component='p' sx={{ fontSize: '14px', mb: 2 }}>
-                  Maksimal durasi video 15 detik
-                </Box>
+          {recordingCam?.status && recordingCam.status !== 'INITIAL' ? (
+            <Box sx={{ textAlign: 'center' }}>
+              {!recorded ? (
+                <>
+                  <Box component='p' sx={{ fontSize: '14px', mb: 1 }}>
+                    Rekam ucapan Anda dalam bentuk video pendek dengan menekan
+                    tombol di bawah ini
+                  </Box>
+                  <Box component='p' sx={{ fontSize: '14px', mb: 2 }}>
+                    Maksimal durasi video 15 detik
+                  </Box>
 
-                <IconButton
-                  onClick={!isRecording ? recordVideo : stopRecordVideo}
-                >
-                  {!isRecording ? (
-                    <RadioButtonChecked
-                      sx={{
-                        width: '50px',
-                        height: '50px',
-                        color: (theme) => theme.palette.error.main,
-                      }}
-                    />
-                  ) : (
-                    <StopCircle
-                      sx={{
-                        width: '50px',
-                        height: '50px',
-                      }}
-                    />
-                  )}
-                </IconButton>
-              </>
-            ) : (
-              <ButtonGroup>
-                <Button
-                  color='error'
-                  onClick={async () => {
-                    setRecorded(null);
-                    await clearPreview(recordingId);
-                  }}
-                >
-                  Hapus
-                </Button>
-                <Button
-                  onClick={() => {
-                    setOpenDialog(true);
-                  }}
-                >
-                  Kirim
-                </Button>
-              </ButtonGroup>
-            )}
-          </Box>
+                  <IconButton
+                    onClick={!isRecording ? recordVideo : stopRecordVideo}
+                  >
+                    {!isRecording ? (
+                      <RadioButtonChecked
+                        sx={{
+                          width: '50px',
+                          height: '50px',
+                          color: (theme) => theme.palette.error.main,
+                        }}
+                      />
+                    ) : (
+                      <StopCircle
+                        sx={{
+                          width: '50px',
+                          height: '50px',
+                        }}
+                      />
+                    )}
+                  </IconButton>
+                </>
+              ) : (
+                <ButtonGroup>
+                  <Button
+                    color='error'
+                    onClick={async () => {
+                      setRecorded(null);
+                      await clearPreview(recordingId);
+                    }}
+                  >
+                    Hapus
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setOpenDialog(true);
+                    }}
+                  >
+                    Kirim
+                  </Button>
+                </ButtonGroup>
+              )}
+            </Box>
+          ) : (
+            <Box sx={{ textAlign: 'center', color: '#000' }}>
+              Izinkan aplikasi untuk mengakses camera
+            </Box>
+          )}
         </Box>
       </Box>
 
