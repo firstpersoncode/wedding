@@ -1,71 +1,31 @@
 import Slider from 'react-slick';
 import Box from '@mui/material/Box';
 import Image from 'next/image';
-import { Button, Dialog, Divider, IconButton } from '@mui/material';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Button, IconButton } from '@mui/material';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import Stories from 'react-insta-stories';
-import { CameraAlt, RadioButtonChecked, StopCircle } from '@mui/icons-material';
+import { CameraAlt, VolumeOff, VolumeUp } from '@mui/icons-material';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { useRecordWebcam } from 'react-record-webcam';
-import CloseIcon from '@mui/icons-material/Close';
-import { BottomSheet } from 'react-spring-bottom-sheet';
-import { useGetRecipients } from '@/services/recipient.service';
+import { useGetStories } from '@/services/stories.service';
 import { useRouter } from 'next/router';
-
-// const users = [
-//   {
-//     name: 'tester',
-//     stories: [
-//       {
-//         index: 0,
-//         url: 'https://via.placeholder.com/300',
-//         // duration: 1500,
-//       },
-//       {
-//         index: 1,
-//         content: () => <div>Hello 2</div>,
-//         // duration: 1500,
-//       },
-//       {
-//         index: 2,
-//         url: 'https://via.placeholder.com/300',
-//         // duration: 1500,
-//       },
-//     ],
-//   },
-//   {
-//     name: 'tester',
-//     stories: [
-//       {
-//         index: 0,
-//         url: 'https://via.placeholder.com/300',
-//         // duration: 1500,
-//       },
-//       {
-//         index: 1,
-//         content: () => <div>Hello 2</div>,
-//         // duration: 1500,
-//       },
-//     ],
-//   },
-//   {
-//     name: 'tester',
-//     stories: [
-//       {
-//         index: 0,
-//         url: 'https://via.placeholder.com/300',
-//         // duration: 1500,
-//       },
-//     ],
-//   },
-// ];
+import { normalizeUserStories } from '@/libs/normalizeUserStories';
 
 export default function TestySection() {
-  const { data: recipients = [], isLoading } = useGetRecipients();
+  const { data: recipients = [], isLoading } = useGetStories();
+  const [muted, setMuted] = useState(true);
 
-  const users = recipients.filter((d) => d.stories.length > 0);
+  const users = useMemo(
+    () =>
+      normalizeUserStories({
+        data: recipients.filter((d) => d.stories.length > 0),
+        muted,
+      }),
+    [muted, recipients]
+  );
+
+  console.log(users);
 
   const router = useRouter();
 
@@ -143,9 +103,10 @@ export default function TestySection() {
 
         <Box
           sx={{
+            position: 'relative',
             height: '100vh',
             backgroundColor: '#000',
-            overflow: "hidden",
+            overflow: 'hidden',
             '& .item': {
               height: '100vh',
 
@@ -157,10 +118,36 @@ export default function TestySection() {
                   height: '100vh',
                   objectFit: 'cover',
                 },
+
+                '& > div > div:nth-child(3)': {
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  '& > div': {
+                    width: '30% !important',
+                  },
+                },
               },
             },
           }}
         >
+          <IconButton
+            sx={{
+              position: 'absolute',
+              zIndex: 999,
+              top: '30px',
+              right: '15px',
+            }}
+            onClick={() => {
+              setMuted((v) => !v);
+            }}
+          >
+            {muted ? (
+              <VolumeOff sx={{ width: '30px', height: '30px' }} />
+            ) : (
+              <VolumeUp sx={{ width: '30px', height: '30px' }} />
+            )}
+          </IconButton>
+
           {users.length > 0 && (
             <Slider
               ref={(slider) => {
@@ -202,7 +189,7 @@ export default function TestySection() {
       >
         <Button
           onClick={() => router.push('/recorder')}
-          sx={{ textTransform: 'unset', color: '#888' }}
+          sx={{ textTransform: 'unset', color: '#fcfcfc' }}
           startIcon={<CameraAlt />}
         >
           Upload Ucapan
@@ -221,7 +208,6 @@ const Story = ({ active, stories, onAllStoriesEnd }) => {
     () =>
       active ? (
         <Stories
-          isPaused={!active}
           onAllStoriesEnd={handleAllStoriesEnd}
           loop
           stories={stories}

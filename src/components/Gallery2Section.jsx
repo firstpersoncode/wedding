@@ -9,7 +9,7 @@ import Image from 'next/image';
 export default function Gallery2Section() {
   const sectionColRef = useRef(null);
   const columnsRef = useRef(null);
-  const titleRef = useRef(null);
+  // const titleRef = useRef(null);
 
   useGSAP(
     () => {
@@ -21,17 +21,17 @@ export default function Gallery2Section() {
           const progress = self.progress;
           const animationProgress = Math.min(progress, 1);
 
-          if (progress > 0.1 && progress < 1) {
-            gsap.set(titleRef.current, {
-              opacity: gsap.utils.interpolate(0, 1, animationProgress),
-              y: gsap.utils.interpolate(500, 0, animationProgress),
-            });
-          } else {
-            gsap.to(titleRef.current, {
-              opacity: 0,
-              y: 500,
-            });
-          }
+          // if (progress > 0.1 && progress < 1) {
+          //   gsap.set(titleRef.current, {
+          //     opacity: gsap.utils.interpolate(0, 1, animationProgress),
+          //     y: gsap.utils.interpolate(500, 0, animationProgress),
+          //   });
+          // } else {
+          //   gsap.to(titleRef.current, {
+          //     opacity: 0,
+          //     y: 500,
+          //   });
+          // }
 
           const newScale = gsap.utils.interpolate(1.5, 1, animationProgress);
           const newOpacity = gsap.utils.interpolate(0, 1, animationProgress);
@@ -81,7 +81,7 @@ export default function Gallery2Section() {
         // backgroundColor: "#000"
       }}
     >
-      <Box
+      {/* <Box
         ref={titleRef}
         sx={{
           position: 'fixed',
@@ -109,7 +109,7 @@ export default function Gallery2Section() {
         >
           Nindy & Nasser
         </Box>
-      </Box>
+      </Box> */}
 
       {/* <Box
         sx={{

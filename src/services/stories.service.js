@@ -1,5 +1,6 @@
 import supabaseClient from '@/libs/supabaseClient';
 import { useMutation } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 const uploadVideo = async ({
   recipient,
@@ -21,9 +22,25 @@ const uploadVideo = async ({
   });
 };
 
+const fetchStories = async () => {
+  let { data } = await supabaseClient.from('recipients').select(`
+    *,
+    stories (*)
+  `);
+
+  return data;
+};
+
 export const useCreateStory = (recipient) => {
   return useMutation({
     mutationFn: async ({ duration, text, path, file, configs }) =>
       uploadVideo({ recipient, duration, text, path, file, configs }),
+  });
+};
+
+export const useGetStories = () => {
+  return useQuery({
+    queryKey: ['stories'],
+    queryFn: async () => fetchStories(),
   });
 };

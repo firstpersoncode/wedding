@@ -12,29 +12,29 @@ import { BottomSheet } from 'react-spring-bottom-sheet';
 
 export default function DateSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  // const [isMuted, setIsMuted] = useState(true);
   const [countDown, setCountDown] = useState('');
-  const audioRef = useRef(null);
+  // const audioRef = useRef(null);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
-  const soundRef = useRef(null);
+  // const soundRef = useRef(null);
   const dateRef = useRef(null);
 
-  const handlePlay = () => {
-    setIsMuted((v) => {
-      let currValue = !v;
+  // const handlePlay = () => {
+  //   setIsMuted((v) => {
+  //     let currValue = !v;
 
-      if (audioRef.current) {
-        if (!currValue) {
-          audioRef.current.play();
-        } else {
-          audioRef.current.pause();
-        }
-      }
+  //     if (audioRef.current) {
+  //       if (!currValue) {
+  //         audioRef.current.play();
+  //       } else {
+  //         audioRef.current.pause();
+  //       }
+  //     }
 
-      return currValue;
-    });
-  };
+  //     return currValue;
+  //   });
+  // };
 
   const calculateCountdown = () => {
     const targetDate = new Date('2024-12-07T07:00:00'); // Set your target date here
@@ -116,17 +116,17 @@ export default function DateSection() {
               }
             );
 
-            gsap.to(soundRef.current, {
-              opacity: 1,
-              bottom: '30px',
-              right: '30px',
-              duration: 1,
-              scale: 1,
-            });
+            // gsap.to(soundRef.current, {
+            //   opacity: 1,
+            //   bottom: '30px',
+            //   right: '30px',
+            //   duration: 1,
+            //   scale: 1,
+            // });
 
             gsap.to(dateRef.current, {
               opacity: 1,
-              bottom: '80px',
+              bottom: '30px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -338,9 +338,9 @@ export default function DateSection() {
         </Box>
       </Box>
 
-      <audio ref={audioRef} id='audio' src='/audios/bg.mp3' loop />
+      {/* <audio ref={audioRef} id='audio' src='/audios/bg.mp3' loop /> */}
 
-      <Box
+      {/* <Box
         ref={soundRef}
         sx={{
           position: 'fixed',
@@ -354,7 +354,7 @@ export default function DateSection() {
         <IconButton sx={{ color: '#888' }} onClick={handlePlay}>
           {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
         </IconButton>
-      </Box>
+      </Box> */}
 
       <Box
         ref={dateRef}

@@ -41,7 +41,7 @@ export default function LocationSection() {
 
             gsap.to(locationRef.current, {
               opacity: 1,
-              bottom: '130px',
+              bottom: '80px',
               right: '30px',
               duration: 1,
               scale: 1,
