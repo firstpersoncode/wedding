@@ -339,6 +339,8 @@ export default function Recorder() {
                   contentType: recorded.mimeType,
                 },
               });
+
+              router.back();
             }}
           >
             Kirim

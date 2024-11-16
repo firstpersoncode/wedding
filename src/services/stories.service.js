@@ -1,5 +1,5 @@
 import supabaseClient from '@/libs/supabaseClient';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
 const uploadVideo = async ({
@@ -20,19 +20,36 @@ const uploadVideo = async ({
     text,
     duration,
   });
+
+  await supabaseClient
+    .from('recipients')
+    .update({
+      updated_at: new Date(),
+    })
+    .eq('id', recipient.id);
 };
 
 const fetchStories = async () => {
-  let { data } = await supabaseClient.from('recipients').select(`
+  let { data } = await supabaseClient
+    .from('recipients')
+    .select(
+      `
     *,
     stories (*)
-  `);
+  `
+    )
+    .order('updated_at', { ascending: false });
 
   return data;
 };
 
 export const useCreateStory = (recipient) => {
+  const queryClient = useQueryClient();
+
   return useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['stories'] });
+    },
     mutationFn: async ({ duration, text, path, file, configs }) =>
       uploadVideo({ recipient, duration, text, path, file, configs }),
   });
