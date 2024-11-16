@@ -15,8 +15,8 @@ export const normalizeUserStories = ({ data, muted }) => {
           return (
             <Box
               sx={{
-                width: '100vw',
-                height: '100vh',
+                width: '100%',
+                height: '100%',
                 position: 'relative',
                 display: 'flex',
                 justifyContent: 'center',

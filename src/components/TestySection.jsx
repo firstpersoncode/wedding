@@ -30,13 +30,13 @@ export default function TestySection() {
   const router = useRouter();
 
   let sliderRef = useRef(null);
-  const uploadRef = useRef(null);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const settings = {
     dots: false,
+    arrows: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -59,13 +59,6 @@ export default function TestySection() {
           const progress = self.progress;
 
           if (progress >= 0 / steps) {
-            gsap.to(uploadRef.current, {
-              opacity: 1,
-              bottom: '30px',
-              left: '30px',
-              duration: 1,
-              scale: 1,
-            });
           }
         },
       });
@@ -77,7 +70,10 @@ export default function TestySection() {
 
   return (
     <>
-      <Box ref={containerRef} sx={{ position: 'relative' }}>
+      <Box
+        ref={containerRef}
+        sx={{ position: 'relative', backgroundColor: '#fcfcfc', py: '100px' }}
+      >
         <Box
           ref={triggerRef}
           sx={{
@@ -85,7 +81,6 @@ export default function TestySection() {
             justifyContent: 'center',
             alignItems: 'center',
             flexDirection: 'column',
-            backgroundColor: '#fcfcfc',
             gap: '15px',
             py: 2,
           }}
@@ -104,20 +99,17 @@ export default function TestySection() {
         <Box
           sx={{
             position: 'relative',
-            height: '100vh',
+            width: '300px',
+            height: '500px',
+            mx: 'auto',
             backgroundColor: '#000',
+            p: 1,
             overflow: 'hidden',
             '& .item': {
-              height: '100vh',
+              height: '500px',
 
               '& .content': {
                 height: '100%',
-
-                '& video': {
-                  width: '100vw',
-                  height: '100vh',
-                  objectFit: 'cover',
-                },
 
                 '& > div > div:nth-child(3)': {
                   display: 'flex',
@@ -175,25 +167,17 @@ export default function TestySection() {
             </Slider>
           )}
         </Box>
-      </Box>
 
-      <Box
-        ref={uploadRef}
-        sx={{
-          position: 'fixed',
-          opacity: 0,
-          bottom: '-100px',
-          left: '-100px',
-          zIndex: 3,
-        }}
-      >
-        <Button
-          onClick={() => router.push('/recorder')}
-          sx={{ textTransform: 'unset', color: '#fcfcfc' }}
-          startIcon={<CameraAlt />}
-        >
-          Upload Ucapan
-        </Button>
+        <Box sx={{ textAlign: 'center', py: 2 }}>
+          <Button
+            variant="contained"
+            onClick={() => router.push('/recorder')}
+            sx={{ textTransform: 'unset' }}
+            startIcon={<CameraAlt />}
+          >
+            Kirim Ucapan
+          </Button>
+        </Box>
       </Box>
     </>
   );
@@ -212,8 +196,8 @@ const Story = ({ active, stories, onAllStoriesEnd }) => {
           loop
           stories={stories}
           defaultInterval={1500}
-          width='100vw'
-          height='100vh'
+          width='100%'
+          height='100%'
         />
       ) : (
         <Box>Please ewait..</Box>
