@@ -278,7 +278,7 @@ export default memo(function TestySection() {
                 query: { recipient },
               })
             }
-            sx={{ textTransform: 'unset' }}
+            sx={{ textTransform: 'unset', backgroundColor: "#664b40" }}
             startIcon={<CameraAlt />}
           >
             Kirim Ucapan
