@@ -79,7 +79,7 @@ export default function DateSection() {
                 .querySelectorAll('span'),
               {
                 height: 150,
-                duration: 1,
+                duration: 3,
               }
             );
 
@@ -89,7 +89,7 @@ export default function DateSection() {
                 .querySelector('.spinner'),
               {
                 scale: 1,
-                duration: 1,
+                duration: 3,
               }
             );
 
@@ -99,7 +99,7 @@ export default function DateSection() {
                 .querySelector('.intro-copy'),
               {
                 scale: 1,
-                duration: 1,
+                duration: 2,
                 delay: 0.1
               }
             );
@@ -111,7 +111,7 @@ export default function DateSection() {
               {
                 rotateZ: 360,
                 stagger: 0.5,
-                duration: 1,
+                duration: 5,
                 delay: 0.2
               }
             );
