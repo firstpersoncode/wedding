@@ -14,17 +14,30 @@ export default function BrideSection() {
 
   useGSAP(
     () => {
-      let steps = 2;
+      let steps = 1;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
         trigger: stickyRef.current,
-        start: 'top 10%',
+        start: 'top 35%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 
         onUpdate: (self) => {
           const progress = self.progress;
+
+          gsap.set(stickyRef.current.querySelector('.title-section'), {
+            opacity: gsap.utils.interpolate(
+              0,
+              1,
+              (progress - 0 / steps) / (0.5 / steps)
+            ),
+            y: gsap.utils.interpolate(
+              -100,
+              100,
+              (progress - 0 / steps) / (0.5 / steps)
+            ),
+          });
 
           if (progress >= 0 / steps && progress < 0.5 / steps) {
             const revealProgress = Math.max(
@@ -44,13 +57,13 @@ export default function BrideSection() {
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 50,
-              delay: 0.05
+              delay: 0.05,
             });
 
             gsap.set(showCaseThreeRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 100,
-              delay: 0.1
+              delay: 0.1,
             });
           }
         },
@@ -85,7 +98,8 @@ export default function BrideSection() {
 
         <Box
           className='video-content'
-          component='video' preload='auto'
+          component='video'
+          preload='auto'
           autoPlay
           loop
           muted
@@ -106,6 +120,7 @@ export default function BrideSection() {
         </Box>
 
         <Box
+          className='title-section'
           sx={{
             p: 2,
             mt: 4,
@@ -115,6 +130,9 @@ export default function BrideSection() {
             left: 0,
             right: 0,
             zIndex: 2,
+            willChange: 'opacity, transform',
+            opacity: 0,
+            transform: 'translateY(-100px)',
           }}
         >
           <Box component='h2' className='corinthia' sx={{ fontSize: '50px' }}>
