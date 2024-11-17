@@ -2,105 +2,42 @@ import Slider from 'react-slick';
 import Box from '@mui/material/Box';
 import Image from 'next/image';
 import { Button, Card, Divider, IconButton } from '@mui/material';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Stories from 'react-insta-stories';
-import { CameraAlt, VolumeOff, VolumeUp } from '@mui/icons-material';
-import gsap from 'gsap';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Pause,
+  PlayArrowRounded,
+  Videocam,
+  VolumeOff,
+  VolumeUp,
+} from '@mui/icons-material';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { useGetStories } from '@/services/stories.service';
 import { useRouter } from 'next/router';
 import { useSearchParams } from 'next/navigation';
 
-export default memo(function TestySection() {
+export default function TestySection() {
   const { data: recipients = [] } = useGetStories();
-  const [muted, setMuted] = useState(true);
   const [renderSlider, setRenderSlider] = useState(false);
 
-  const users = useMemo(() => {
+  const stories = useMemo(() => {
     return [...recipients]
       .map((d) => {
         let normalizeData = { stories: [] };
 
         normalizeData.stories = d.stories.map((story) => {
           let normalize = {};
+          normalize.id = story.id;
+          normalize.owner = d.recipient;
           normalize.duration = story.duration * 1000;
-          // normalize.preloadResource = true;
-          // normalize.url = story.url;
-          // normalize.type = 'video';
-          // normalize.header = {
-          //   heading: d.recipient,
-          //   subheading: story.text,
-          //   profileImage: 'https://picsum.photos/100/100',
-          // };
-
-          normalize.content = ({ action }) => {
-            return (
-              <Box
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  position: 'relative',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  flexDirection: 'column',
-                  zIndex: 3,
-                }}
-              >
-                <Box
-                  component='video'
-                  // preload='auto'
-                  autoPlay
-                  playsInline
-                  muted={muted}
-                  onLoadStart={() => action('pause')}
-                  onLoadedData={() => action('play')}
-                  sx={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                  }}
-                >
-                  <source
-                    src={story.url}
-                    type={`video/${story.url.split('.').pop()}`}
-                  />
-                </Box>
-
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    flexDirection: 'column',
-                    bottom: '100px',
-                    left: 0,
-                    right: 0,
-                  }}
-                >
-                  <Box
-                    component='p'
-                    sx={{ textAlign: 'center', color: '#fcfcfc' }}
-                  >
-                    {story.text}
-                  </Box>
-                  <Divider
-                    sx={{ width: '50px', borderColor: '#fcfcfc', my: 2 }}
-                  />
-                  <Box
-                    component='p'
-                    sx={{ textAlign: 'center', color: '#fcfcfc' }}
-                  >
-                    {d.recipient}
-                  </Box>
-                </Box>
-              </Box>
-            );
+          normalize.preloadResource = true;
+          normalize.url = story.url;
+          normalize.type = 'video';
+          normalize.text = story.text;
+          normalize.header = {
+            heading: d.recipient,
+            subheading: story.text,
+            profileImage: 'https://picsum.photos/100/100',
           };
 
           return normalize;
@@ -108,8 +45,10 @@ export default memo(function TestySection() {
 
         return normalizeData;
       })
-      .filter((s) => s.stories.length > 0);
-  }, [recipients, muted]);
+      .filter((s) => s.stories.length > 0)
+      .map((s) => s.stories)
+      .flat();
+  }, [recipients]);
 
   const router = useRouter();
 
@@ -122,6 +61,8 @@ export default memo(function TestySection() {
     dots: false,
     arrows: false,
     infinite: true,
+    centerMode: true,
+    centerPadding: '35px',
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -156,17 +97,6 @@ export default memo(function TestySection() {
   const search = useSearchParams();
   const recipient = search.get('recipient');
 
-  // useEffect(() => {
-  //   setRenderSlider(false);
-  //   let timeout = setTimeout(() => {
-  //     setRenderSlider(true);
-  //   }, 1000);
-
-  //   return () => {
-  //     clearTimeout(timeout);
-  //   };
-  // }, [users]);
-
   return (
     <>
       <Box
@@ -198,86 +128,44 @@ export default memo(function TestySection() {
               textAlign: 'center',
             }}
           >
-            Kehadiran Anda akan sangat berarti untuk kami
+            Kartu Ucapan
           </Box>
         </Box>
 
-        <Card
+        <Box
           sx={{
             position: 'relative',
-            width: '300px',
-            height: '500px',
-            mx: 'auto',
-            backgroundColor: '#000',
+            width: '100vw',
             overflow: 'hidden',
-            '& .item': {
-              height: '500px',
-
-              '& .content': {
-                height: '100%',
-
-                '& video': {
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                },
-
-                // '& > div > div:nth-child(3)': {
-                //   display: 'flex',
-                //   justifyContent: 'space-between',
-                //   '& > div': {
-                //     width: '30% !important',
-                //   },
-                // },
-              },
-            },
           }}
         >
-          <IconButton
-            sx={{
-              position: 'absolute',
-              zIndex: 999,
-              top: '30px',
-              right: '15px',
-            }}
-            onClick={() => {
-              setMuted((v) => !v);
-            }}
-          >
-            {muted ? (
-              <VolumeOff sx={{ width: '30px', height: '30px' }} />
-            ) : (
-              <VolumeUp sx={{ width: '30px', height: '30px' }} />
-            )}
-          </IconButton>
-
-          {users.length > 0 && (
+          {stories.length > 0 && (
             <Slider
               ref={(ref) => {
                 sliderRef = ref;
               }}
               {...settings}
             >
-              {users.map((user, i) => (
-                <Box className='item' key={i}>
-                  <Box className='content'>
-                    <RecipientStories
-                      active={renderSlider && currentIndex === i}
-                      onAllStoriesEnd={() => {
-                        if (currentIndex === users.length - 1)
-                          setCurrentIndex(0);
-                        else setCurrentIndex(currentIndex + 1);
-
-                        sliderRef?.slickNext();
-                      }}
-                      stories={user.stories}
-                    />
-                  </Box>
-                </Box>
+              {stories.map((story, i) => (
+                <Story
+                  key={i}
+                  active={renderSlider && currentIndex === i}
+                  onNextStory={() => {
+                    setCurrentIndex((v) =>
+                      v < stories.length - 1 ? v + 1 : 0
+                    );
+                    sliderRef?.slickNext();
+                  }}
+                  onPrevStory={() => {
+                    setCurrentIndex((v) => (v > 0 ? v - 1 : 0));
+                    sliderRef?.slickPrev();
+                  }}
+                  story={story}
+                />
               ))}
             </Slider>
           )}
-        </Card>
+        </Box>
 
         <Box
           sx={{
@@ -299,7 +187,7 @@ export default memo(function TestySection() {
               })
             }
             sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
-            startIcon={<CameraAlt />}
+            startIcon={<Videocam />}
           >
             Kirim Ucapan
           </Button>
@@ -307,26 +195,167 @@ export default memo(function TestySection() {
       </Box>
     </>
   );
-});
+}
 
-const RecipientStories = ({ active, stories, onAllStoriesEnd }) => {
-  const handleAllStoriesEnd = useCallback(() => {
-    onAllStoriesEnd();
-  }, [onAllStoriesEnd]);
+const Story = ({ active, story, onPrevStory, onNextStory }) => {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(false);
+  const [play, setPlay] = useState(false);
 
-  return useMemo(
-    () =>
-      active ? (
-        <Stories
-          onAllStoriesEnd={handleAllStoriesEnd}
-          loop
-          stories={stories}
-          width='300px'
-          height='500px'
+  useEffect(() => {
+    if (play) {
+      videoRef.current?.play?.();
+    } else {
+      videoRef.current?.pause?.();
+    }
+  }, [play]);
+
+  useEffect(() => {
+    if (!active && play) {
+      videoRef.current?.pause?.();
+      setPlay(false);
+    }
+  }, [active, play]);
+
+  return (
+    <Box
+      sx={{
+        // p: 2,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <Card
+        sx={{
+          position: 'relative',
+          width: '300px',
+          height: '500px',
+          // p: 2,
+        }}
+      >
+        <Box
+          onClick={(e) => {
+            e.stopPropagation();
+            setPlay((v) => !v);
+          }}
+          ref={videoRef}
+          component='video'
+          preload='auto'
+          playsInline
+          muted={muted}
+          onEnded={() => {
+            setPlay(false);
+          }}
+          sx={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+          }}
+          src={story.url}
+          type={`video/${story.url.split('.').pop()}`}
         />
-      ) : (
-        <Box>Please ewait..</Box>
-      ),
-    [active, handleAllStoriesEnd, stories]
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            p: 1,
+            pb: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
+          }}
+        >
+          <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
+            {story.owner}
+          </Box>
+          <Divider sx={{ width: '50px', borderColor: '#fcfcfc', my: 1 }} />
+          <Box component='p' sx={{ color: '#fcfcfc' }}>
+            {story.text}
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            p: 1,
+            pb: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              mb: -1,
+            }}
+          >
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                setPlay((v) => !v);
+              }}
+            >
+              {play ? (
+                <Pause
+                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                />
+              ) : (
+                <PlayArrowRounded
+                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                />
+              )}
+            </IconButton>
+
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                setMuted((v) => !v);
+              }}
+            >
+              {muted ? (
+                <VolumeOff
+                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                />
+              ) : (
+                <VolumeUp
+                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                />
+              )}
+            </IconButton>
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            left: 0,
+            width: '15%',
+          }}
+          onClick={active ? onPrevStory : onNextStory}
+        />
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            right: 0,
+            width: '15%',
+          }}
+          onClick={active ? onNextStory : onPrevStory}
+        />
+      </Card>
+    </Box>
   );
 };
