@@ -90,7 +90,7 @@ export default function LocationSection() {
                     textAlign: 'center',
                     willChange: 'transform, opacity',
                     transform: 'translateY(30px)',
-                    opacity: 0,
+                    opacity: 0.35,
                   },
                 }}
                 className='intro-copy'
