@@ -15,6 +15,7 @@ export default function OpeningSection() {
   const _recipient = data?.recipient;
 
   const toNextSection = () => {
+    window.scrollTo({ top: 0 });
     const dateSection = document.getElementById('date-section');
     const elRect = dateSection.getBoundingClientRect();
     window.scrollTo({ top: elRect.top, behavior: 'smooth' });
