@@ -143,6 +143,7 @@ export default function DateSection() {
   return (
     <>
       <Box
+        id="date-section"
         ref={containerRef}
         className='section-container'
         sx={{ position: "relative" }}

@@ -1,17 +1,24 @@
 import Box from '@mui/material/Box';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import { useGetRecipient } from '@/services/recipient.service';
+import { Button } from '@mui/material';
 
 export default function OpeningSection() {
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
 
   const { data } = useGetRecipient();
-  const _recipient = data?.recipient
+  const _recipient = data?.recipient;
+
+  const toNextSection = () => {
+    const dateSection = document.getElementById('date-section');
+    const elRect = dateSection.getBoundingClientRect();
+    window.scrollTo({ top: elRect.top, behavior: 'smooth' });
+  };
 
   useGSAP(
     () => {
@@ -72,7 +79,7 @@ export default function OpeningSection() {
 
           if (progress >= 1 / steps) {
             stickyRef.current.querySelector('.info-scroll').innerHTML =
-              'Keep scrolling';
+              'Geser terus';
 
             const aProgress = (progress - 1 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
@@ -233,18 +240,47 @@ export default function OpeningSection() {
         </Box>
 
         <Box
-          className='info-scroll'
-          component='span'
           sx={{
             position: 'absolute',
             bottom: '80px',
             width: '100%',
             textAlign: 'center',
             animation: 'bounce 1s infinite alternate',
-            color: '#666',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: "15px"
           }}
         >
-          Scroll
+          <Button
+            size="large"
+            onClick={toNextSection}
+            variant='contained'
+            sx={{ backgroundColor: '#664b40', textTransform: 'unset' }}
+          >
+            Buka Undangan
+          </Button>
+
+          <Box
+            component='span'
+            sx={{
+              color: '#888',
+              fontSize: "14px"
+            }}
+          >
+            Atau
+          </Box>
+
+          <Box
+            className='info-scroll'
+            component='span'
+            sx={{
+              color: '#888',
+            }}
+          >
+            Geser ke bawah
+          </Box>
         </Box>
       </Box>
     </Box>
