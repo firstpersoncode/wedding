@@ -2,7 +2,7 @@ import Slider from 'react-slick';
 import Box from '@mui/material/Box';
 import Image from 'next/image';
 import { Button, Card, Divider, IconButton } from '@mui/material';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Stories from 'react-insta-stories';
 import { CameraAlt, VolumeOff, VolumeUp } from '@mui/icons-material';
 import gsap from 'gsap';
@@ -12,105 +12,103 @@ import { useGetStories } from '@/services/stories.service';
 import { useRouter } from 'next/router';
 import { useSearchParams } from 'next/navigation';
 
-export default function TestySection() {
-  const { data: recipients = [], isLoading } = useGetStories();
+export default memo(function TestySection() {
+  const { data: recipients = [] } = useGetStories();
   const [muted, setMuted] = useState(true);
   const [renderSlider, setRenderSlider] = useState(false);
 
   const users = useMemo(() => {
-    const res = recipients.filter((d) => d.stories.length > 0);
+    return [...recipients]
+      .map((d) => {
+        let normalizeData = { stories: [] };
 
-    if (!res.length) return [];
-
-    return res.map((d) => {
-      let normalizeData = { stories: [] };
-
-      if (d.stories.length)
-        normalizeData.stories = d.stories.map((story, index) => {
+        normalizeData.stories = d.stories.map((story) => {
           let normalize = {};
           normalize.duration = story.duration * 1000;
-          normalize.url = story.url;
-          normalize.type = 'video';
-          normalize.header = {
-            heading: d.recipient,
-            subheading: story.text,
-            profileImage: 'https://picsum.photos/100/100',
-          };
-          // normalize.content = ({ action, isPaused }) => {
-          //   // console.log(story.text, isPaused)
-          //   return (
-          //     <Box
-          //       sx={{
-          //         width: '100%',
-          //         height: '100%',
-          //         position: 'relative',
-          //         display: 'flex',
-          //         justifyContent: 'center',
-          //         alignItems: 'center',
-          //         flexDirection: 'column',
-          //         zIndex: 3,
-          //       }}
-          //     >
-          //       <Box
-          //         component='video'
-          //         // preload='auto'
-          //         autoPlay
-          //         playsInline
-          //         muted={muted}
-          //         onLoadStart={() => action('pause')}
-          //         onLoadedData={() => action('play')}
-          //         sx={{
-          //           width: '100%',
-          //           height: '100%',
-          //           objectFit: 'cover',
-          //           position: 'absolute',
-          //           top: 0,
-          //           left: 0,
-          //         }}
-          //       >
-          //         <source
-          //           src={story.url}
-          //           type={`video/${story.url.split('.').pop()}`}
-          //         />
-          //       </Box>
-
-          //       <Box
-          //         sx={{
-          //           position: 'absolute',
-          //           display: 'flex',
-          //           justifyContent: 'center',
-          //           alignItems: 'center',
-          //           flexDirection: 'column',
-          //           bottom: '100px',
-          //           left: 0,
-          //           right: 0,
-          //         }}
-          //       >
-          //         <Box
-          //           component='p'
-          //           sx={{ textAlign: 'center', color: '#fcfcfc' }}
-          //         >
-          //           {story.text}
-          //         </Box>
-          //         <Divider
-          //           sx={{ width: '50px', borderColor: '#fcfcfc', my: 2 }}
-          //         />
-          //         <Box
-          //           component='p'
-          //           sx={{ textAlign: 'center', color: '#fcfcfc' }}
-          //         >
-          //           {d.recipient}
-          //         </Box>
-          //       </Box>
-          //     </Box>
-          //   );
+          // normalize.preloadResource = true;
+          // normalize.url = story.url;
+          // normalize.type = 'video';
+          // normalize.header = {
+          //   heading: d.recipient,
+          //   subheading: story.text,
+          //   profileImage: 'https://picsum.photos/100/100',
           // };
+
+          normalize.content = ({ action }) => {
+            return (
+              <Box
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  position: 'relative',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  flexDirection: 'column',
+                  zIndex: 3,
+                }}
+              >
+                <Box
+                  component='video'
+                  // preload='auto'
+                  autoPlay
+                  playsInline
+                  muted={muted}
+                  onLoadStart={() => action('pause')}
+                  onLoadedData={() => action('play')}
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                >
+                  <source
+                    src={story.url}
+                    type={`video/${story.url.split('.').pop()}`}
+                  />
+                </Box>
+
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    flexDirection: 'column',
+                    bottom: '100px',
+                    left: 0,
+                    right: 0,
+                  }}
+                >
+                  <Box
+                    component='p'
+                    sx={{ textAlign: 'center', color: '#fcfcfc' }}
+                  >
+                    {story.text}
+                  </Box>
+                  <Divider
+                    sx={{ width: '50px', borderColor: '#fcfcfc', my: 2 }}
+                  />
+                  <Box
+                    component='p'
+                    sx={{ textAlign: 'center', color: '#fcfcfc' }}
+                  >
+                    {d.recipient}
+                  </Box>
+                </Box>
+              </Box>
+            );
+          };
 
           return normalize;
         });
 
-      return normalizeData;
-    });
+        return normalizeData;
+      })
+      .filter((s) => s.stories.length > 0);
   }, [recipients, muted]);
 
   const router = useRouter();
@@ -214,13 +212,13 @@ export default function TestySection() {
                   objectFit: 'cover',
                 },
 
-                '& > div > div:nth-child(3)': {
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  '& > div': {
-                    width: '30% !important',
-                  },
-                },
+                // '& > div > div:nth-child(3)': {
+                //   display: 'flex',
+                //   justifyContent: 'space-between',
+                //   '& > div': {
+                //     width: '30% !important',
+                //   },
+                // },
               },
             },
           }}
@@ -243,20 +241,18 @@ export default function TestySection() {
             )}
           </IconButton>
 
-          {users.length > 0 && renderSlider && (
+          {users.length > 0 && (
             <Slider
-              ref={(slider) => {
-                sliderRef = slider;
+              ref={(ref) => {
+                sliderRef = ref;
               }}
               {...settings}
             >
               {users.map((user, i) => (
                 <Box className='item' key={i}>
                   <Box className='content'>
-                    <Stories
-                      isPaused={currentIndex !== i}
-                      loop
-                      keyboardNavigation
+                    <RecipientStories
+                      active={renderSlider && currentIndex === i}
                       onAllStoriesEnd={() => {
                         if (currentIndex === users.length - 1)
                           setCurrentIndex(0);
@@ -265,8 +261,6 @@ export default function TestySection() {
                         sliderRef?.slickNext();
                       }}
                       stories={user.stories}
-                      width='300px'
-                      height='500px'
                     />
                   </Box>
                 </Box>
@@ -293,4 +287,26 @@ export default function TestySection() {
       </Box>
     </>
   );
-}
+});
+
+const RecipientStories = ({ active, stories, onAllStoriesEnd }) => {
+  const handleAllStoriesEnd = useCallback(() => {
+    onAllStoriesEnd();
+  }, [onAllStoriesEnd]);
+
+  return useMemo(
+    () =>
+      active ? (
+        <Stories
+          onAllStoriesEnd={handleAllStoriesEnd}
+          loop
+          stories={stories}
+          width='300px'
+          height='500px'
+        />
+      ) : (
+        <Box>Please ewait..</Box>
+      ),
+    [active, handleAllStoriesEnd, stories]
+  );
+};
