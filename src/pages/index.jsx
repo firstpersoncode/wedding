@@ -12,7 +12,6 @@ import GallerySection from '@/components/GallerySection';
 import DotSection from '@/components/DotSection';
 import OpeningSection from '@/components/OpeningSection';
 import DateSection from '@/components/DateSection';
-import TestySection from '@/components/TestySection';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 
 export default function Home() {
@@ -77,7 +76,6 @@ export default function Home() {
           <GallerySection />
           <RevealSection />
           <DotSection />
-          <TestySection />
           <Gallery2Section />
         </Suspense>
       </ReactLenis>

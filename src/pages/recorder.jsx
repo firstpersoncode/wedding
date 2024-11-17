@@ -19,6 +19,7 @@ import {
   ArrowBack,
   CameraAlt,
   RadioButtonChecked,
+  Refresh,
   StopCircle,
 } from '@mui/icons-material';
 import gsap from 'gsap';
@@ -63,6 +64,10 @@ export default function Recorder() {
 
   const { data: recipient } = useGetRecipient();
   const createStory = useCreateStory(recipient);
+
+  const requestPermission = async () => {
+    window.location.reload();
+  };
 
   const startCountDown = () => {
     setTotalSeconds(0);
@@ -119,8 +124,8 @@ export default function Recorder() {
       <Box
         sx={{
           backgroundColor: '#fcfcfc',
-          height: '100vh',
-          position: 'relative',
+          minHeight: '100vh',
+          // position: 'relative',
           // display: 'flex',
           // flexDirection: 'column',
           // justifyContent: 'center',
@@ -139,6 +144,8 @@ export default function Recorder() {
             left: 0,
             right: 0,
             zIndex: 2,
+            backgroundColor: 'rgba(255,255,255,0.5)',
+            backdropFilter: 'blur(2px)',
           }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -154,6 +161,7 @@ export default function Recorder() {
             </Box>
           </Box>
         </Box>
+
         <Box
           sx={{
             position: 'absolute',
@@ -220,19 +228,119 @@ export default function Recorder() {
           ))}
         </Box>
 
-        <Box
-          sx={{
-            color: '#000 !important',
-            p: 2,
-            position: 'fixed',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            zIndex: 2,
-            backgroundColor: '#fcfcfc',
-          }}
-        >
-          {recordingCam?.status && recordingCam.status !== 'INITIAL' ? (
+        {!recordingCam?.status || recordingCam.status === 'INITIAL' ? (
+          <Box
+            sx={{
+              color: '#000',
+              px: 2,
+              pt: '80px',
+              position: 'relative',
+
+              '& ul': {
+                ml: 2,
+                mb: 2,
+              },
+              '& li, & p': {
+                mb: 1,
+              },
+              '& h3, & h4': {
+                fontWeight: 700,
+                mb: 2,
+              },
+            }}
+          >
+            <h3>Panduan Mengatasi Masalah Izin Kamera</h3>
+            <Divider sx={{ mb: 2 }} />
+            <p>
+              Jika dialog izin kamera tidak muncul atau Anda sebelumnya telah
+              menolak izin, ikuti langkah-langkah berikut:
+            </p>
+            <h4>1. Muat Ulang Halaman Web</h4>
+            <ul>
+              <li>
+                Klik tombol <strong>"Muat Ulang"</strong> di browser Anda,
+                biasanya berupa ikon panah melingkar di dekat bilah alamat, atau
+                gunakan tombol{' '}
+                <Button
+                  variant='outlined'
+                  sx={{ textTransform: 'unset' }}
+                  onClick={requestPermission}
+                  startIcon={<Refresh />}
+                  size='small'
+                >
+                  Muat ulang
+                </Button>{' '}
+                ini.
+              </li>
+              <li>
+                Atau tekan <strong>Ctrl + R</strong> (untuk Windows) atau{' '}
+                <strong>Cmd + R</strong> (untuk macOS) pada keyboard Anda.
+              </li>
+              <li>Coba akses kamera lagi.</li>
+            </ul>
+            <h4>2. Periksa dan Reset Izin Kamera</h4>
+            <ul>
+              <li>
+                Buka <strong>Pengaturan Browser</strong>:
+                <ul>
+                  <li>
+                    <strong>Google Chrome:</strong> Klik ikon tiga titik &gt;{' '}
+                    <strong>Pengaturan</strong> &gt;{' '}
+                    <strong>Privasi dan Keamanan</strong> &gt;{' '}
+                    <strong>Setelan Situs</strong> &gt; <strong>Kamera</strong>.
+                  </li>
+                  <li>
+                    <strong>Mozilla Firefox:</strong> Klik ikon menu (tiga
+                    garis) &gt; <strong>Pengaturan</strong> &gt;{' '}
+                    <strong>Privasi & Keamanan</strong> &gt; bagian{' '}
+                    <strong>Izin</strong> &gt; <strong>Kamera</strong>.
+                  </li>
+                  <li>
+                    <strong>Microsoft Edge:</strong> Klik ikon tiga titik &gt;{' '}
+                    <strong>Pengaturan</strong> &gt; <strong>Izin Situs</strong>{' '}
+                    &gt; <strong>Kamera</strong>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Cari nama situs web yang Anda gunakan, lalu hapus atau reset
+                izinnya.
+              </li>
+              <li>
+                Atur agar browser meminta izin lagi untuk kamera saat Anda
+                membuka situs.
+              </li>
+            </ul>
+            <h4>3. Muat Ulang Halaman Setelah Reset Izin</h4>
+            <ul>
+              <li>
+                Setelah mengatur ulang izin kamera, kembali ke halaman web.
+              </li>
+              <li>
+                Klik tombol <strong>"Muat Ulang"</strong> atau tekan{' '}
+                <strong>Ctrl + R</strong> (untuk Windows) atau{' '}
+                <strong>Cmd + R</strong> (untuk macOS).
+              </li>
+              <li>Izinkan akses kamera saat dialog muncul.</li>
+            </ul>
+            <p>
+              Jika masalah tetap terjadi, pastikan kamera Anda berfungsi dan
+              tidak sedang digunakan oleh aplikasi lain.
+            </p>
+          </Box>
+        ) : (
+          <Box
+            sx={{
+              color: '#000 !important',
+              p: 2,
+              position: 'fixed',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              zIndex: 2,
+              backgroundColor: '#fcfcfc',
+            }}
+          >
             <Box sx={{ textAlign: 'center' }}>
               {!recorded ? (
                 <>
@@ -286,12 +394,8 @@ export default function Recorder() {
                 </ButtonGroup>
               )}
             </Box>
-          ) : (
-            <Box sx={{ textAlign: 'center', color: '#000' }}>
-              Izinkan aplikasi untuk mengakses camera
-            </Box>
-          )}
-        </Box>
+          </Box>
+        )}
       </Box>
 
       <Dialog

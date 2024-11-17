@@ -5,6 +5,7 @@ import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import Divider from '@mui/material/Divider';
+import TestySection from './TestySection';
 
 export default function DotSection() {
   const containerRef = useRef(null);
@@ -97,18 +98,7 @@ export default function DotSection() {
             flexDirection: 'column',
           }}
         >
-          <Image src='/images/border-0.png' width={200} height={30} />
-          <Box
-            component='p'
-            sx={{
-              color: '#000 !important',
-              textAlign: 'center',
-              fontSize: '18px',
-            }}
-          >
-            Kehadiran Anda akan sangat berarti untuk kami
-          </Box>
-          <Divider sx={{borderColor: "#000", width: "50%", mt: 2}} />
+          <TestySection />
         </Box>
       </Box>
     </Box>

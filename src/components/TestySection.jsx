@@ -135,7 +135,7 @@ export default memo(function TestySection() {
 
       ScrollTrigger.create({
         trigger: triggerRef.current,
-        start: 'top 50%',
+        start: 'top 30%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 
@@ -190,6 +190,16 @@ export default memo(function TestySection() {
             width={200}
             height={30}
           />
+
+          <Box
+            component='p'
+            sx={{
+              color: '#000 !important',
+              textAlign: 'center',
+            }}
+          >
+            Kehadiran Anda akan sangat berarti untuk kami
+          </Box>
         </Box>
 
         <Card
@@ -269,7 +279,17 @@ export default memo(function TestySection() {
           )}
         </Card>
 
-        <Box sx={{ textAlign: 'center', py: 2 }}>
+        <Box
+          sx={{
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            py: 2,
+            gap: '12px',
+          }}
+        >
+          <Image src='/images/border-0.png' width={200} height={30} />
           <Button
             variant='contained'
             onClick={() =>
@@ -278,7 +298,7 @@ export default memo(function TestySection() {
                 query: { recipient },
               })
             }
-            sx={{ textTransform: 'unset', backgroundColor: "#664b40" }}
+            sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
             startIcon={<CameraAlt />}
           >
             Kirim Ucapan
