@@ -258,7 +258,7 @@ export default function Recorder() {
             <h4>1. Muat Ulang Halaman Web</h4>
             <ul>
               <li>
-                Klik tombol <strong>"Muat Ulang"</strong> di browser Anda,
+                Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> di browser Anda,
                 biasanya berupa ikon panah melingkar di dekat bilah alamat, atau
                 gunakan tombol{' '}
                 <Button
@@ -317,7 +317,7 @@ export default function Recorder() {
                 Setelah mengatur ulang izin kamera, kembali ke halaman web.
               </li>
               <li>
-                Klik tombol <strong>"Muat Ulang"</strong> atau tekan{' '}
+                Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> atau tekan{' '}
                 <strong>Ctrl + R</strong> (untuk Windows) atau{' '}
                 <strong>Cmd + R</strong> (untuk macOS).
               </li>
