@@ -272,10 +272,6 @@ export default function Recorder() {
                 </Button>{' '}
                 ini.
               </li>
-              <li>
-                Atau tekan <strong>Ctrl + R</strong> (untuk Windows) atau{' '}
-                <strong>Cmd + R</strong> (untuk macOS) pada keyboard Anda.
-              </li>
               <li>Coba akses kamera lagi.</li>
             </ul>
             <h4>2. Periksa dan Reset Izin Kamera</h4>
@@ -286,7 +282,6 @@ export default function Recorder() {
                   <li>
                     <strong>Google Chrome:</strong> Klik ikon tiga titik &gt;{' '}
                     <strong>Pengaturan</strong> &gt;{' '}
-                    <strong>Privasi dan Keamanan</strong> &gt;{' '}
                     <strong>Setelan Situs</strong> &gt; <strong>Kamera</strong>.
                   </li>
                   <li>
@@ -307,22 +302,10 @@ export default function Recorder() {
                 izinnya.
               </li>
               <li>
-                Atur agar browser meminta izin lagi untuk kamera saat Anda
-                membuka situs.
+                Muat ulang halaman.
               </li>
             </ul>
-            <h4>3. Muat Ulang Halaman Setelah Reset Izin</h4>
-            <ul>
-              <li>
-                Setelah mengatur ulang izin kamera, kembali ke halaman web.
-              </li>
-              <li>
-                Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> atau tekan{' '}
-                <strong>Ctrl + R</strong> (untuk Windows) atau{' '}
-                <strong>Cmd + R</strong> (untuk macOS).
-              </li>
-              <li>Izinkan akses kamera saat dialog muncul.</li>
-            </ul>
+            
             <p>
               Jika masalah tetap terjadi, pastikan kamera Anda berfungsi dan
               tidak sedang digunakan oleh aplikasi lain.
