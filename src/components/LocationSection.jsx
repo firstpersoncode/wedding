@@ -90,7 +90,7 @@ export default function LocationSection() {
                     textAlign: 'center',
                     willChange: 'transform, opacity',
                     transform: 'translateY(30px)',
-                    opacity: 0.35,
+                    
                   },
                 }}
                 className='intro-copy'
@@ -113,6 +113,7 @@ export default function LocationSection() {
                     position: 'relative',
                     lineHeight: '130%',
                     fontSize: '20px',
+                    opacity: 0.35,
                   }}
                 >
                   Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
@@ -124,6 +125,7 @@ export default function LocationSection() {
                     position: 'relative',
                     marginTop: '0.75rem',
                     lineHeight: '130%',
+                    opacity: 0,
                     // color: '#888',
                   }}
                 >
