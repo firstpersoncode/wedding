@@ -6,11 +6,13 @@ import Image from 'next/image';
 import {
   Button,
   ButtonGroup,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   Divider,
   IconButton,
+  Portal,
   TextField,
 } from '@mui/material';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -33,7 +35,8 @@ import {
   useGetRecipients,
 } from '@/services/recipient.service';
 import { useRouter } from 'next/router';
-import { useCreateStory } from '@/services/stories.service';
+import { useCreateStory, useGetStory } from '@/services/stories.service';
+import { useSearchParams } from 'next/navigation';
 
 export default function Recorder() {
   const [recordingCam, setRecordingCam] = useState(null);
@@ -64,6 +67,7 @@ export default function Recorder() {
 
   const { data: recipient } = useGetRecipient();
   const createStory = useCreateStory(recipient);
+  const { data: currStory } = useGetStory(recipient);
 
   const requestPermission = async () => {
     window.location.reload();
@@ -94,6 +98,11 @@ export default function Recorder() {
   };
 
   useEffect(() => {
+    if (!!currStory) {
+      router.back();
+      return;
+    }
+
     (async () => {
       const recording = await createRecording();
       setRecordingCam(recording);
@@ -106,7 +115,7 @@ export default function Recorder() {
         await clearAllRecordings();
       })();
     };
-  }, []);
+  }, [currStory]);
 
   useEffect(() => {
     if (totalSeconds >= 15) {
@@ -118,6 +127,13 @@ export default function Recorder() {
       })();
     }
   }, [totalSeconds, recordingId]);
+
+  useEffect(() => {
+    if (createStory.isSuccess) {
+      setOpenDialog(false);
+      router.back();
+    }
+  }, [createStory.isSuccess]);
 
   return (
     <>
@@ -258,9 +274,9 @@ export default function Recorder() {
             <h4>1. Muat Ulang Halaman Web</h4>
             <ul>
               <li>
-                Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> di browser Anda,
-                biasanya berupa ikon panah melingkar di dekat bilah alamat, atau
-                gunakan tombol{' '}
+                Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> di browser
+                Anda, biasanya berupa ikon panah melingkar di dekat bilah
+                alamat, atau gunakan tombol{' '}
                 <Button
                   variant='outlined'
                   sx={{ textTransform: 'unset' }}
@@ -301,11 +317,9 @@ export default function Recorder() {
                 Cari nama situs web yang Anda gunakan, lalu hapus atau reset
                 izinnya.
               </li>
-              <li>
-                Muat ulang halaman.
-              </li>
+              <li>Muat ulang halaman.</li>
             </ul>
-            
+
             <p>
               Jika masalah tetap terjadi, pastikan kamera Anda berfungsi dan
               tidak sedang digunakan oleh aplikasi lain.
@@ -417,6 +431,7 @@ export default function Recorder() {
                 recorded.blob,
                 `${recorded.fileName}.${recorded.fileType}`
               );
+
               createStory.mutate({
                 duration: totalSeconds,
                 text,
@@ -426,14 +441,37 @@ export default function Recorder() {
                   contentType: recorded.mimeType,
                 },
               });
-
-              router.back();
             }}
           >
             Kirim
           </Button>
         </DialogActions>
       </Dialog>
+
+      {createStory.isPending && (
+        <Box
+          sx={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 10000,
+            backgroundColor: 'rgba(255,255,255,0.5)',
+            backdropFilter: 'blur(5px)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: 'column',
+            gap: '12px',
+          }}
+        >
+          <CircularProgress />
+          <Box sx={{ color: '#000', textAlign: 'center' }}>
+            Mengirimkan Ucapan ...
+          </Box>
+        </Box>
+      )}
     </>
   );
 }

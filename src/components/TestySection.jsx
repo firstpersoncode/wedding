@@ -12,43 +12,30 @@ import {
 } from '@mui/icons-material';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { useGetStories } from '@/services/stories.service';
+import { useGetStories, useGetStory } from '@/services/stories.service';
 import { useRouter } from 'next/router';
 import { useSearchParams } from 'next/navigation';
+import { useGetRecipient } from '@/services/recipient.service';
 
 export default function TestySection() {
-  const { data: recipients = [] } = useGetStories();
+  const { data: _stories = [] } = useGetStories();
   const [renderSlider, setRenderSlider] = useState(false);
 
+  const { data: _recipient } = useGetRecipient();
+  const { data: currStory } = useGetStory(_recipient);
+
   const stories = useMemo(() => {
-    return [...recipients]
-      .map((d) => {
-        let normalizeData = { stories: [] };
+    return [..._stories].map((story) => {
+      let normalize = {};
+      normalize.id = story.id;
+      normalize.owner = story.owner?.recipient ?? '';
+      normalize.duration = story.duration * 1000;
+      normalize.url = story.url;
+      normalize.text = story.text;
 
-        normalizeData.stories = d.stories.map((story) => {
-          let normalize = {};
-          normalize.id = story.id;
-          normalize.owner = d.recipient;
-          normalize.duration = story.duration * 1000;
-          normalize.preloadResource = true;
-          normalize.url = story.url;
-          normalize.type = 'video';
-          normalize.text = story.text;
-          normalize.header = {
-            heading: d.recipient,
-            subheading: story.text,
-            profileImage: 'https://picsum.photos/100/100',
-          };
-
-          return normalize;
-        });
-
-        return normalizeData;
-      })
-      .filter((s) => s.stories.length > 0)
-      .map((s) => s.stories)
-      .flat();
-  }, [recipients]);
+      return normalize;
+    });
+  }, [_stories]);
 
   const router = useRouter();
 
@@ -100,6 +87,7 @@ export default function TestySection() {
   return (
     <>
       <Box
+        id='testy-section'
         ref={containerRef}
         sx={{ position: 'relative', backgroundColor: '#fcfcfc', py: '100px' }}
       >
@@ -117,6 +105,7 @@ export default function TestySection() {
           <Image
             className='border'
             src='/images/border-1.png'
+            alt=''
             width={200}
             height={30}
           />
@@ -140,30 +129,41 @@ export default function TestySection() {
           }}
         >
           {stories.length > 0 && (
-            <Slider
-              ref={(ref) => {
-                sliderRef = ref;
-              }}
-              {...settings}
-            >
-              {stories.map((story, i) => (
+            <>
+              {stories.length > 1 ? (
+                <Slider
+                  ref={(ref) => {
+                    sliderRef = ref;
+                  }}
+                  {...settings}
+                >
+                  {stories.map((story, i) => (
+                    <Story
+                      key={i}
+                      active={renderSlider && currentIndex === i}
+                      onNextStory={() => {
+                        setCurrentIndex((v) =>
+                          v < stories.length - 1 ? v + 1 : 0
+                        );
+                        sliderRef?.slickNext();
+                      }}
+                      onPrevStory={() => {
+                        setCurrentIndex((v) => (v > 0 ? v - 1 : 0));
+                        sliderRef?.slickPrev();
+                      }}
+                      story={story}
+                    />
+                  ))}
+                </Slider>
+              ) : (
                 <Story
-                  key={i}
-                  active={renderSlider && currentIndex === i}
-                  onNextStory={() => {
-                    setCurrentIndex((v) =>
-                      v < stories.length - 1 ? v + 1 : 0
-                    );
-                    sliderRef?.slickNext();
-                  }}
-                  onPrevStory={() => {
-                    setCurrentIndex((v) => (v > 0 ? v - 1 : 0));
-                    sliderRef?.slickPrev();
-                  }}
-                  story={story}
+                  active={renderSlider}
+                  onNextStory={() => {}}
+                  onPrevStory={() => {}}
+                  story={stories[0]}
                 />
-              ))}
-            </Slider>
+              )}
+            </>
           )}
         </Box>
 
@@ -177,20 +177,33 @@ export default function TestySection() {
             gap: '12px',
           }}
         >
-          <Image src='/images/border-0.png' width={200} height={30} />
-          <Button
-            variant='contained'
-            onClick={() =>
-              router.push({
-                pathname: '/recorder',
-                query: { recipient },
-              })
-            }
-            sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
-            startIcon={<Videocam />}
-          >
-            Kirim Ucapan
-          </Button>
+          <Image src='/images/border-0.png' alt='' width={200} height={30} />
+          {currStory ? (
+            <Button
+              variant='contained'
+              onClick={() => {
+                const index = stories.findIndex((s) => s.id === currStory.id);
+                sliderRef?.slickGoTo(index);
+              }}
+              sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+            >
+              Ucapan Saya
+            </Button>
+          ) : (
+            <Button
+              variant='contained'
+              onClick={() => {
+                router.push({
+                  pathname: '/recorder',
+                  query: { recipient },
+                });
+              }}
+              sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+              startIcon={<Videocam />}
+            >
+              Kirim Ucapan
+            </Button>
+          )}
         </Box>
       </Box>
     </>
@@ -268,6 +281,13 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
             p: 1,
             pb: 2,
             background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
+
+            minHeight: '20%',
+
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+            flexDirection: 'column',
           }}
         >
           <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
@@ -288,6 +308,11 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
             p: 1,
             pb: 2,
             background: 'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+            minHeight: '20%',
+
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'flex-end',
           }}
         >
           <Box

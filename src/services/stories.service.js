@@ -20,27 +20,35 @@ const uploadVideo = async ({
     text,
     duration,
   });
-
-  await supabaseClient
-    .from('recipients')
-    .update({
-      updated_at: new Date(),
-    })
-    .eq('id', recipient.id);
 };
 
 const fetchStories = async () => {
   let { data } = await supabaseClient
-    .from('recipients')
+    .from('stories')
     .select(
       `
     *,
-    stories (*)
+    owner (*)
   `
     )
-    .order('updated_at', { ascending: false });
+    .order('created_at', { ascending: false });
 
   return data;
+};
+
+const fetchStory = async (recipient) => {
+  let { data } = await supabaseClient
+    .from('stories')
+    .select(
+      `
+    *,
+    owner (*)
+  `
+    )
+    .eq('owner', recipient.id)
+    .order('created_at', { ascending: false });
+
+  return data[0];
 };
 
 export const useCreateStory = (recipient) => {
@@ -49,6 +57,7 @@ export const useCreateStory = (recipient) => {
   return useMutation({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['stories'] });
+      queryClient.invalidateQueries({ queryKey: ['story', recipient.id] });
     },
     mutationFn: async ({ duration, text, path, file, configs }) =>
       uploadVideo({ recipient, duration, text, path, file, configs }),
@@ -59,5 +68,13 @@ export const useGetStories = () => {
   return useQuery({
     queryKey: ['stories'],
     queryFn: async () => fetchStories(),
+  });
+};
+
+export const useGetStory = (recipient) => {
+  return useQuery({
+    queryKey: ['story', recipient?.id],
+    queryFn: async () => fetchStory(recipient),
+    enabled: !!recipient?.id,
   });
 };
