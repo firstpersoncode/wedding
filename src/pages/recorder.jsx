@@ -118,7 +118,7 @@ export default function Recorder() {
   }, [currStory]);
 
   useEffect(() => {
-    if (totalSeconds >= 15) {
+    if (totalSeconds >= 30) {
       (async () => {
         stopCountDown();
         setIsRecording(false);
@@ -346,7 +346,7 @@ export default function Recorder() {
                     tombol di bawah ini
                   </Box>
                   <Box component='p' sx={{ fontSize: '14px', mb: 2 }}>
-                    Maksimal durasi video 15 detik
+                    Maksimal durasi video 30 detik
                   </Box>
 
                   <IconButton
