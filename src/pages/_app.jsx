@@ -81,6 +81,7 @@ const ComponentWrapper = ({ children }) => {
 
   useEffect(() => {
     setIsMounted(true);
+    window.scrollTo({ top: 0 });
   }, []);
 
   return (
@@ -111,8 +112,8 @@ const ComponentWrapper = ({ children }) => {
         className={`${geistSans.variable} ${geistMono.variable} ${monsieur.variable} ${corinthia.variable} ${poiretOne.variable} ${reemKufi.variable} antialiased`}
         sx={{
           position: 'relative',
-          // overflow: !isReady ? 'hidden' : undefined,
-          // height: !isReady ? '100vh' : undefined,
+          overflow: !isReady ? 'hidden' : undefined,
+          height: !isReady ? '100vh' : undefined,
           opacity: !isReady ? 0 : undefined,
           transition: 'opacity 0.5s ease-in',
         }}

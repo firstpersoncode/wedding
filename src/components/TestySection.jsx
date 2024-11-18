@@ -27,11 +27,12 @@ import { useSearchParams } from 'next/navigation';
 import { useGetRecipient } from '@/services/recipient.service';
 
 export default function TestySection() {
+  const [isMounted, setIsMounted] = useState(false);
   const { data: _stories = [] } = useGetStories();
   const [renderSlider, setRenderSlider] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
 
-  const { data: _recipient } = useGetRecipient();
+  const { data: _recipient, isLoading, isFetched } = useGetRecipient();
   const { data: currStory } = useGetStory(_recipient);
 
   const stories = useMemo(() => {
@@ -95,11 +96,20 @@ export default function TestySection() {
   const recipient = search.get('recipient');
   const status = search.get('recs');
 
+  const isReady = useMemo(
+    () => isMounted && !isLoading && isFetched && !!_recipient,
+    [isMounted, isLoading, isFetched, _recipient]
+  );
+
   useEffect(() => {
-    if (status === 'MSUploaded') {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (status === 'MSUploaded' && isReady) {
       setOpenDialog(true);
     }
-  }, [status]);
+  }, [status, isReady]);
 
   return (
     <>
@@ -230,8 +240,13 @@ export default function TestySection() {
         </Box>
       </Box>
 
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
-        <DialogTitle>Ucapan Anda berhasil dikirim!</DialogTitle>
+      <Dialog
+        maxWidth='xl'
+        fullWidth
+        open={openDialog}
+        onClose={() => setOpenDialog(false)}
+      >
+        <DialogTitle>Terima kasih atas ucapan Anda</DialogTitle>
         <DialogContent>
           Klik tombol di bawah untuk melihat ucapan Anda.
         </DialogContent>
@@ -240,13 +255,13 @@ export default function TestySection() {
             onClick={() => {
               const el = document.getElementById('testy-section');
               const elRect = el.getBoundingClientRect();
-              window.scrollTo({ top: elRect.top + 700, behavior: 'smooth' });
+              window.scrollTo({ top: elRect.top + 850, behavior: 'smooth' });
               setOpenDialog(false);
             }}
             variant='contained'
             sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
           >
-            Lihat Ucapan Saya
+            Lihat
           </Button>
 
           <Button
