@@ -49,7 +49,7 @@ export default function TestySection() {
     arrows: false,
     infinite: true,
     centerMode: true,
-    centerPadding: '35px',
+    centerPadding: '40px',
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -179,16 +179,22 @@ export default function TestySection() {
         >
           <Image src='/images/border-0.png' alt='' width={200} height={30} />
           {currStory ? (
-            <Button
-              variant='contained'
-              onClick={() => {
-                const index = stories.findIndex((s) => s.id === currStory.id);
-                sliderRef?.slickGoTo(index);
-              }}
-              sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
-            >
-              Ucapan Saya
-            </Button>
+            <>
+              {stories.length > 1 && (
+                <Button
+                  variant='contained'
+                  onClick={() => {
+                    const index = stories.findIndex(
+                      (s) => s.id === currStory.id
+                    );
+                    sliderRef?.slickGoTo(index);
+                  }}
+                  sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+                >
+                  Ucapan Saya
+                </Button>
+              )}
+            </>
           ) : (
             <Button
               variant='contained'
