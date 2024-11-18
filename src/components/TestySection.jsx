@@ -231,20 +231,32 @@ export default function TestySection() {
       </Box>
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
-      <DialogTitle>Ucapan Anda berhasil dikirim!</DialogTitle>
-        <DialogContent>Klik tombol di bawah untuk melihat ucapan Anda.</DialogContent>
+        <DialogTitle>Ucapan Anda berhasil dikirim!</DialogTitle>
+        <DialogContent>
+          Klik tombol di bawah untuk melihat ucapan Anda.
+        </DialogContent>
         <DialogActions>
           <Button
             onClick={() => {
               const el = document.getElementById('testy-section');
               const elRect = el.getBoundingClientRect();
               window.scrollTo({ top: elRect.top + 700, behavior: 'smooth' });
-              setOpenDialog(false)
+              setOpenDialog(false);
             }}
             variant='contained'
-            sx={{ textTransform: 'unset', backgroundColor: "#664b40" }}
+            sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
           >
             Lihat Ucapan Saya
+          </Button>
+
+          <Button
+            onClick={() => {
+              setOpenDialog(false);
+            }}
+            variant='text'
+            sx={{ textTransform: 'unset', color: '#664b40' }}
+          >
+            Tutup
           </Button>
         </DialogActions>
       </Dialog>
