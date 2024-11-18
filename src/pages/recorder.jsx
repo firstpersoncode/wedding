@@ -48,7 +48,7 @@ export default function Recorder() {
   const [totalSeconds, setTotalSeconds] = useState(0);
   const intervalRef = useRef(null);
 
-  const router = useRouter();
+  const { replace, back } = useRouter();
 
   const {
     activeRecordings,
@@ -128,12 +128,18 @@ export default function Recorder() {
     }
   }, [totalSeconds, recordingId]);
 
+  const search = useSearchParams();
+  const _recipient = search.get('recipient');
+
   useEffect(() => {
     if (createStory.isSuccess) {
       setOpenDialog(false);
-      router.back();
+      replace({
+        pathname: '/',
+        query: { recipient: _recipient, recs: 'MSUploaded' },
+      });
     }
-  }, [createStory.isSuccess]);
+  }, [createStory.isSuccess, _recipient, replace]);
 
   return (
     <>
@@ -167,7 +173,7 @@ export default function Recorder() {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <IconButton
               onClick={() => {
-                router.back();
+                back();
               }}
             >
               <ArrowBack />

@@ -1,7 +1,16 @@
 import Slider from 'react-slick';
 import Box from '@mui/material/Box';
 import Image from 'next/image';
-import { Button, Card, Divider, IconButton } from '@mui/material';
+import {
+  Button,
+  Card,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  IconButton,
+} from '@mui/material';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Pause,
@@ -20,6 +29,7 @@ import { useGetRecipient } from '@/services/recipient.service';
 export default function TestySection() {
   const { data: _stories = [] } = useGetStories();
   const [renderSlider, setRenderSlider] = useState(false);
+  const [openDialog, setOpenDialog] = useState(false);
 
   const { data: _recipient } = useGetRecipient();
   const { data: currStory } = useGetStory(_recipient);
@@ -83,6 +93,13 @@ export default function TestySection() {
 
   const search = useSearchParams();
   const recipient = search.get('recipient');
+  const status = search.get('recs');
+
+  useEffect(() => {
+    if (status === 'MSUploaded') {
+      setOpenDialog(true);
+    }
+  }, [status]);
 
   return (
     <>
@@ -212,6 +229,25 @@ export default function TestySection() {
           )}
         </Box>
       </Box>
+
+      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
+      <DialogTitle>Ucapan Anda berhasil dikirim!</DialogTitle>
+        <DialogContent>Klik tombol di bawah untuk melihat ucapan Anda.</DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              const el = document.getElementById('testy-section');
+              const elRect = el.getBoundingClientRect();
+              window.scrollTo({ top: elRect.top + 700, behavior: 'smooth' });
+              setOpenDialog(false)
+            }}
+            variant='contained'
+            sx={{ textTransform: 'unset', backgroundColor: "#664b40" }}
+          >
+            Lihat Ucapan Saya
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }
