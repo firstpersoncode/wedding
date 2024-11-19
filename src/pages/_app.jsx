@@ -13,6 +13,7 @@ import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import gsap from 'gsap';
 import { useGetRecipient } from '@/services/recipient.service';
 import Box from '@mui/material/Box';
+import ScreenRotationIcon from '@mui/icons-material/ScreenRotation';
 
 const queryClient = new QueryClient();
 
@@ -71,18 +72,30 @@ export default function App({ Component, pageProps }) {
 
 const ComponentWrapper = ({ children }) => {
   const [isMounted, setIsMounted] = useState(false);
-
+  const [isPortrait, setIsPortrait] = useState(true);
   const { data, isLoading, isFetched } = useGetRecipient();
 
   const isReady = useMemo(
-    () => isMounted && !isLoading && isFetched && !!data,
-    [isMounted, isLoading, isFetched, data]
+    () => isPortrait && isMounted && !isLoading && isFetched && !!data,
+    [isPortrait, isMounted, isLoading, isFetched, data]
   );
 
   useEffect(() => {
-    setIsMounted(true);
-    window.scrollTo({ top: 0 });
+    let isPortrait = window.matchMedia('(orientation: portrait)').matches;
+    setIsPortrait(isPortrait);
+
+    window
+      .matchMedia('(orientation: portrait)')
+      .addEventListener('change', (e) => {
+        isPortrait = e.matches;
+        setIsPortrait(isPortrait);
+      });
   }, []);
+
+  useEffect(() => {
+    setIsMounted(isPortrait);
+    window.scrollTo({ top: 0 });
+  }, [isPortrait]);
 
   return (
     <>
@@ -91,34 +104,63 @@ const ComponentWrapper = ({ children }) => {
           name='viewport'
           content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
         />
+        <meta
+          httpEquiv='ScreenOrientation'
+          content='autoRotate:disabled'
+        ></meta>
       </Head>
-      {!isReady && (
-        <Box
-          sx={{
-            position: 'fixed',
-            top: 0,
-            bottom: 0,
-            left: 0,
-            right: 0,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: '#000',
-          }}
-        ></Box>
-      )}
 
       <Box
         className={`${geistSans.variable} ${geistMono.variable} ${monsieur.variable} ${corinthia.variable} ${poiretOne.variable} ${reemKufi.variable} antialiased`}
-        sx={{
-          position: 'relative',
-          overflow: !isReady ? 'hidden' : undefined,
-          height: !isReady ? '100vh' : undefined,
-          opacity: !isReady ? 0 : undefined,
-          transition: 'opacity 0.5s ease-in',
-        }}
       >
-        {children}
+        {!isReady && (
+          <Box
+            sx={{
+              position: 'fixed',
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: '#000',
+            }}
+          ></Box>
+        )}
+
+        {!isPortrait && (
+          <Box
+            sx={{
+              position: 'fixed',
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: '#000',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <ScreenRotationIcon  sx={{ width: '30px', height: '30px',  animation: 'rotated-portrait 1s infinite alternate', }} />
+            <Box>Putar layar Anda ke mode portrait</Box>
+          </Box>
+        )}
+
+        <Box
+          sx={{
+            position: 'relative',
+            overflow: !isReady ? 'hidden' : undefined,
+            height: !isReady ? '100vh' : undefined,
+            opacity: !isReady ? 0 : undefined,
+            transition: 'opacity 0.5s ease-in',
+          }}
+        >
+          {isPortrait && children}
+        </Box>
       </Box>
     </>
   );

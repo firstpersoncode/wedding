@@ -45,3 +45,12 @@ body {
     transform: translateY(-10px);
   }
 }
+
+@keyframes rotated-portrait {
+  0% {
+    transform: rotate(-30deg);
+  }
+  100% {
+    transform: rotate(60deg);
+  }
+}
