@@ -35,7 +35,7 @@ export default function GallerySection() {
                   animationProgress
                 )}vw center`,
                 // stagger: 0.3,
-                scale: gsap.utils.interpolate(1, 1.1, animationProgress),
+                scale: gsap.utils.interpolate(1, 1.35, animationProgress),
               }
             );
 
@@ -48,16 +48,16 @@ export default function GallerySection() {
                   animationProgress
                 )}vw center`,
                 // stagger: 0.3,
-                scale: gsap.utils.interpolate(1, 1.1, animationProgress),
+                scale: gsap.utils.interpolate(1, 1.2, animationProgress),
               }
             );
 
-            // gsap.set(
-            //   triggerRef.current.querySelector('.landscape .item.bottom'),
-            //   {
-            //     scale: gsap.utils.interpolate(1, 1.3, animationProgress),
-            //   }
-            // );
+            gsap.set(
+              triggerRef.current.querySelector('.landscape .item.bottom'),
+              {
+                scale: gsap.utils.interpolate(1, 1.5, animationProgress),
+              }
+            );
           }
         },
       });
@@ -143,6 +143,7 @@ export default function GallerySection() {
             src='/images/bride-groom-3.jpg'
             objectFit='cover'
             fill
+            alt=""
           />
         </Box>
 
@@ -152,6 +153,7 @@ export default function GallerySection() {
             src='/images/bride-groom-4.jpg'
             objectFit='cover'
             fill
+            alt=""
           />
         </Box>
 
@@ -161,6 +163,7 @@ export default function GallerySection() {
             src='/images/bride-groom-5.jpg'
             objectFit='cover'
             fill
+            alt=""
           />
         </Box>
       </Box>

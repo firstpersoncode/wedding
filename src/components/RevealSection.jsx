@@ -37,10 +37,10 @@ export default function RevealSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          // const aProgress = (progress / steps) / (1 / steps);
-          // gsap.set(mainRef.current, {
-          //   backgroundSize: `${gsap.utils.interpolate(200, 250, aProgress)}`,
-          // });
+          const aProgress = (progress / steps) / (1 / steps);
+          gsap.set(mainRef.current.querySelector(".background"), {
+            backgroundSize: `${gsap.utils.interpolate(200, 230, aProgress)}`,
+          });
 
           gsap.utils.toArray('.row').forEach((row, index) => {
             const cardLeft = row.querySelector('.card-left');
@@ -108,20 +108,34 @@ export default function RevealSection() {
           alignItems: 'center',
           justifyContent: 'center',
           flexDirection: 'column',
-          willChange: "background-size",
+          willChange: 'background-size',
           maxWidth: '600px',
           mx: 'auto',
-          backgroundImage: 'url(/images/bride-groom-2.jpg)',
-          backgroundSize: '200%',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-          backgroundRepeat: "no-repeat",
 
           borderBottomLeftRadius: '100%',
           borderBottomRightRadius: '100%',
           overflow: 'hidden',
+          position: "relative"
         }}
       >
+        <Box
+          className="background"
+          sx={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundImage: 'url(/images/bride-groom-2.jpg)',
+            backgroundSize: '200%',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed',
+            backgroundRepeat: 'no-repeat',
+            filter: 'blur(1.2px)',
+            willChange: "background-size",
+          }}
+        />
+
         <Box
           sx={{
             position: 'absolute',

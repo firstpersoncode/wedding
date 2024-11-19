@@ -4,8 +4,6 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
-import Divider from '@mui/material/Divider';
-import TestySection from './TestySection';
 
 export default function DotSection() {
   const containerRef = useRef(null);
@@ -96,9 +94,79 @@ export default function DotSection() {
             justifyContent: 'center',
             alignItems: 'center',
             flexDirection: 'column',
+
+            '& .landscape': {
+              width: '100vw',
+              height: '30vh',
+              position: 'relative',
+              // '& .item': {
+              //   willChange: 'object-position, scale',
+              //   scale: 1,
+
+              //   '&.right': {
+              //     objectPosition: '-10vw center',
+              //   },
+              //   '&.left': {
+              //     objectPosition: '10vw center',
+              //   },
+              // },
+            },
           }}
         >
-          <TestySection />
+            <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,1))',
+          }}
+        />
+
+
+          <Box className='landscape'>
+            <Image
+              className='item left'
+              src='/images/bride-1.jpg'
+              objectFit='cover'
+              fill
+              alt=''
+            />
+          </Box>
+
+          <Box className='landscape'>
+            <Image
+              className='item left'
+              src='/images/bride-groom-8.jpg'
+              objectFit='cover'
+              fill
+              alt=''
+            />
+          </Box>
+
+          <Box className='landscape'>
+            <Image
+              className='item left'
+              src='/images/groom-2.jpg'
+              objectFit='cover'
+              fill
+              alt=''
+            />
+          </Box>
+
+          <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background: 'linear-gradient(0deg, rgba(255,255,255,1), rgba(255,255,255,0))',
+          }}
+        />
         </Box>
       </Box>
     </Box>
