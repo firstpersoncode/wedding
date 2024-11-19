@@ -168,7 +168,7 @@ export default function OpeningSection() {
               className='corinthia'
               sx={{
                 fontSize: '56px',
-                mb: 3,
+                mb: 1,
               }}
             >
               Wedding Invitation
@@ -179,7 +179,7 @@ export default function OpeningSection() {
               sx={{
                 fontWeight: 500,
                 '& span': { color: '#666' },
-                fontSize: '24px',
+                fontSize: '18px',
               }}
             >
               Nindy <span>&</span> Nasser

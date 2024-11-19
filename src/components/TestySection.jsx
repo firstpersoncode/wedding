@@ -204,7 +204,7 @@ export default function TestySection() {
             gap: '12px',
           }}
         >
-          <Image src='/images/border-0.png' alt='' width={200} height={30} />
+          {/* <Image src='/images/border-0.png' alt='' width={200} height={30} /> */}
           {currStory ? (
             <>
               {stories.length > 1 && (
