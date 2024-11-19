@@ -1,4 +1,4 @@
-import supabaseClient from '@/libs/supabaseClient';
+import supabaseClient from '@/libs/supabaseClient.browser';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 

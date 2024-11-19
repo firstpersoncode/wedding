@@ -1,4 +1,4 @@
-import supabaseClient from '@/libs/supabaseClient';
+import supabaseClient from '@/libs/supabaseClient.browser';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -37,22 +37,34 @@ const fetchRecipient = async (recipient) => {
   return data;
 };
 
-
 export const useGetRecipient = () => {
   const [isClient, setIsClient] = useState(false);
+
   const search = useSearchParams();
   const recipient = search.get('recipient');
 
+  const [currRecipient, setCurrRecipient] = useState(null)
+
   const _recipient = useMemo(() => {
-    if (recipient) {
-      return decodeURIComponent(recipient).toString().replace(/-_/g, ' ');
+    if (currRecipient) {
+      return decodeURIComponent(currRecipient).toString().replace(/-_/g, ' ');
     }
     return null;
-  }, [recipient]);
+  }, [currRecipient]);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (recipient) {
+      localStorage.setItem('recipient', recipient);
+      setCurrRecipient(recipient)
+    } else {
+      const savedRecipient = localStorage.getItem('recipient');
+      setCurrRecipient(savedRecipient)
+    }
+  }, [recipient]);
 
   return useQuery({
     queryKey: ['recipient'],

@@ -21,6 +21,11 @@ body {
   font-family: var(--font-corinthia) !important;
 } */
 
+
+.arial {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
 .monsieur {
   font-family: var(--font-monsieur) !important;
 }

@@ -34,7 +34,7 @@ export default function Gallery2Section() {
           // }
 
           const newScale = gsap.utils.interpolate(1.5, 1, animationProgress);
-          const newOpacity = gsap.utils.interpolate(0, 1, animationProgress);
+          const newOpacity = gsap.utils.interpolate(0.3, 1, animationProgress);
 
           gsap.set(columnsRef.current, {
             // ease: 'none',
@@ -67,7 +67,7 @@ export default function Gallery2Section() {
         position: 'relative',
         height: '200vh',
         backgroundColor: '#fcfcfc !important',
-        overflow: 'hidden',
+        // overflow: 'hidden',
 
         // overflow: 'hidden',
         // borderBottomLeftRadius: "60%",
@@ -134,8 +134,8 @@ export default function Gallery2Section() {
           height: '100%',
           transform: 'rotate(-45deg)',
           alignItems: 'center',
-          willChange: 'transform',
-          opacity: 0,
+          willChange: 'transform, opacity',
+          opacity: 0.3,
           // filter: 'blur(2.5px)',
 
           '& .col-item': {
@@ -173,7 +173,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -185,7 +185,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -197,7 +197,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -254,7 +254,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -330,7 +330,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -342,7 +342,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -354,7 +354,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -383,7 +383,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -423,7 +423,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/groom-0.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/groom-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -482,7 +482,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -494,7 +494,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -506,7 +506,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -563,7 +563,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-groom-1.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-groom-1.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -575,7 +575,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-groom-2.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-groom-2.jpg' alt='' fill objectFit='cover' />
             </Card>
 
             <Card
@@ -587,7 +587,7 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image src='/images/bride-groom-3.jpg' alt='' fill objectFit='cover' />
+              <Image priority src='/images/bride-groom-3.jpg' alt='' fill objectFit='cover' />
             </Card>
           </Box>
         </Box>

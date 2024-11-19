@@ -131,7 +131,7 @@ export default function TestySection() {
         >
           <Image
             className='border'
-            src='/images/border-1.png'
+            src='/images/border-0.png'
             alt=''
             width={200}
             height={30}
@@ -139,9 +139,11 @@ export default function TestySection() {
 
           <Box
             component='p'
+            className='corinthia'
             sx={{
               color: '#000 !important',
               textAlign: 'center',
+              fontSize: '30px',
             }}
           >
             Kartu Ucapan
@@ -216,7 +218,7 @@ export default function TestySection() {
                     );
                     sliderRef?.slickGoTo(index);
                   }}
-                  sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+                  sx={{ textTransform: 'unset' }}
                 >
                   Ucapan Saya
                 </Button>
@@ -231,7 +233,7 @@ export default function TestySection() {
                   query: { recipient },
                 });
               }}
-              sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+              sx={{ textTransform: 'unset' }}
               startIcon={<Videocam />}
             >
               Kirim Ucapan
@@ -259,7 +261,7 @@ export default function TestySection() {
               setOpenDialog(false);
             }}
             variant='contained'
-            sx={{ textTransform: 'unset', backgroundColor: '#664b40' }}
+            sx={{ textTransform: 'unset' }}
           >
             Lihat
           </Button>
@@ -269,7 +271,7 @@ export default function TestySection() {
               setOpenDialog(false);
             }}
             variant='text'
-            sx={{ textTransform: 'unset', color: '#664b40' }}
+            sx={{ textTransform: 'unset' }}
           >
             Tutup
           </Button>

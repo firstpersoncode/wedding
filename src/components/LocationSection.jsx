@@ -41,7 +41,8 @@ export default function LocationSection() {
 
             gsap.to(locationRef.current, {
               opacity: 1,
-              bottom: '80px',
+              pointerEvents: "auto",
+              bottom: '130px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -160,6 +161,7 @@ export default function LocationSection() {
           scale: 5,
           zIndex: 3,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
+          pointerEvents: "none",
         }}
       >
         <IconButton sx={{ color: '#888' }} onClick={() => setBottomSheet(true)}>
@@ -188,6 +190,18 @@ export default function LocationSection() {
             position: 'relative',
           }}
         >
+       
+
+          <Box>
+            <Box component='p' sx={{ mb: 2 }}>
+              Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
+            </Box>
+            <Box component='p' sx={{ fontSize: '12px' }}>
+              Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus
+              Ibukota Jakarta 12210.
+            </Box>
+          </Box>
+
           <Box
             sx={{
               position: 'absolute',
@@ -200,6 +214,7 @@ export default function LocationSection() {
             }}
           >
             <iframe
+            style={{border: "none"}}
               src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.3259074946063!2d106.7883250764472!3d-6.220684993767328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1d1f0487115%3A0x2e1ec0ba2188e9d!2sKampung%20Kecil%20Senayan!5e0!3m2!1sen!2sid!4v1731156780100!5m2!1sen!2sid'
               width='100%'
               height='100%'
@@ -207,16 +222,6 @@ export default function LocationSection() {
               loading='lazy'
               referrerpolicy='no-referrer-when-downgrade'
             ></iframe>
-          </Box>
-
-          <Box>
-            <Box component='p' sx={{ mb: 2 }}>
-              Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
-            </Box>
-            <Box component='p' sx={{ fontSize: '12px' }}>
-              Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus
-              Ibukota Jakarta 12210.
-            </Box>
           </Box>
 
           <Button

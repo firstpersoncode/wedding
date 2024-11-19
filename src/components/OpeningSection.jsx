@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import { useGetRecipient } from '@/services/recipient.service';
 import { Button } from '@mui/material';
+import { animateScroll as scroll } from 'react-scroll';
 
 export default function OpeningSection() {
   const containerRef = useRef(null);
@@ -18,12 +19,13 @@ export default function OpeningSection() {
     window.scrollTo({ top: 0 });
     const dateSection = document.getElementById('date-section');
     const elRect = dateSection.getBoundingClientRect();
-    window.scrollTo({ top: elRect.top, behavior: 'smooth' });
+    // window.scrollTo({ top: elRect.top, behavior: 'smooth' });
+    scroll.scrollTo(elRect.top, { duration: 3000, smooth: true }); // Scrolling to 100px from the top of the page.
   };
 
   useGSAP(
     () => {
-      let steps = 2;
+      let steps = 3;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -37,8 +39,8 @@ export default function OpeningSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 1 / steps) {
-            const aProgress = (progress - 0 / steps) / (1 / steps);
+          if (progress >= 0 / steps && progress < 1.5 / steps) {
+            const aProgress = (progress - 0 / steps) / (1.5 / steps);
             const newHeight = gsap.utils.interpolate(0, 10, aProgress);
             const newWidth = gsap.utils.interpolate(50, 100, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
@@ -78,11 +80,11 @@ export default function OpeningSection() {
             });
           }
 
-          if (progress >= 1 / steps) {
+          if (progress >= 1.5 / steps) {
             stickyRef.current.querySelector('.info-scroll').innerHTML =
               'Geser terus';
 
-            const aProgress = (progress - 1 / steps) / (1 / steps);
+            const aProgress = (progress - 1.5 / steps) / (1.5 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
             // const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.bar'), {
@@ -251,14 +253,14 @@ export default function OpeningSection() {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: "15px"
+            gap: '15px',
           }}
         >
           <Button
-            size="large"
+            size='large'
             onClick={toNextSection}
             variant='contained'
-            sx={{ backgroundColor: '#664b40', textTransform: 'unset' }}
+            sx={{ textTransform: 'unset' }}
           >
             Buka Undangan
           </Button>
@@ -267,7 +269,7 @@ export default function OpeningSection() {
             component='span'
             sx={{
               color: '#888',
-              fontSize: "14px"
+              fontSize: '14px',
             }}
           >
             Atau

@@ -192,7 +192,7 @@ export default function GroomSection() {
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
-              Nasser Maronie Bin Jimmy Maronie
+              Nasser Maronie, S.Si.
             </Box>
           </Box>
         </Box>
@@ -287,7 +287,7 @@ export default function GroomSection() {
               Adalah putra kedua
             </Box>
             <Box sx={{ fontSize: '14px' }} component='p'>
-              dari pasangan Bpk. Jimmy Maronie dan Ibu. Nurlenny Muin
+              dari pasangan Bpk. Jimmy Maronie, SH. MH.<br/>dan Ibu. Nurlenny Muin
             </Box>
           </Box>
         </Box>

@@ -192,7 +192,7 @@ export default function BrideSection() {
             }}
           >
             <Box component='h3' sx={{ mb: 2 }}>
-              Anindya Salsabila Binti Sugiyanto
+              Anindya Salsabila
             </Box>
           </Box>
         </Box>
@@ -287,7 +287,7 @@ export default function BrideSection() {
               Adalah putri kedua
             </Box>
             <Box sx={{ fontSize: '14px' }} component='p'>
-              dari pasangan Bpk. Sugiyanto dan Ibu. Elly Nurlaili
+              dari pasangan Bpk. Sugiyanto<br/>dan Ibu. Elly Nurlaili
             </Box>
           </Box>
         </Box>

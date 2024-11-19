@@ -14,6 +14,7 @@ import gsap from 'gsap';
 import { useGetRecipient } from '@/services/recipient.service';
 import Box from '@mui/material/Box';
 import ScreenRotationIcon from '@mui/icons-material/ScreenRotation';
+import { createTheme, ThemeProvider } from '@mui/material';
 
 const queryClient = new QueryClient();
 
@@ -63,9 +64,17 @@ export const metadata = {
 export default function App({ Component, pageProps }) {
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider theme={createTheme({
+        palette: {
+          primary: {
+            main: "#664b40"
+          }
+        }
+      })}>
       <ComponentWrapper>
         <Component {...pageProps} />
       </ComponentWrapper>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
@@ -73,11 +82,11 @@ export default function App({ Component, pageProps }) {
 const ComponentWrapper = ({ children }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [isPortrait, setIsPortrait] = useState(true);
-  const { data, isLoading, isFetched } = useGetRecipient();
+  const { data: recipient, isLoading, isFetched } = useGetRecipient();
 
   const isReady = useMemo(
-    () => isPortrait && isMounted && !isLoading && isFetched && !!data,
-    [isPortrait, isMounted, isLoading, isFetched, data]
+    () => isPortrait && isMounted && !isLoading && isFetched && !!recipient,
+    [isPortrait, isMounted, isLoading, isFetched, recipient]
   );
 
   useEffect(() => {

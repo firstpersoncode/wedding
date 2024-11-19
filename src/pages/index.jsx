@@ -13,8 +13,9 @@ import DotSection from '@/components/DotSection';
 import OpeningSection from '@/components/OpeningSection';
 import DateSection from '@/components/DateSection';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
-import PaymentSection from '@/components/PaymentSection';
+import GiftSectionV1 from '@/components/GiftSectionV1';
 import TestySection from '@/components/TestySection';
+import ClosingSection from '@/components/ClosingSection';
 
 export default function Home() {
   useEffect(() => {
@@ -78,9 +79,10 @@ export default function Home() {
           <GallerySection />
           <RevealSection />
           <DotSection />
+          <GiftSectionV1 />
           <Gallery2Section />
+          <ClosingSection />
           <TestySection />
-          <PaymentSection />
         </Suspense>
       </ReactLenis>
     </>

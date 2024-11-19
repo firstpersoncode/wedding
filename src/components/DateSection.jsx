@@ -126,7 +126,8 @@ export default function DateSection() {
 
             gsap.to(dateRef.current, {
               opacity: 1,
-              bottom: '30px',
+              pointerEvents: "auto",
+              bottom: '80px',
               right: '30px',
               duration: 1,
               scale: 1,
@@ -367,6 +368,7 @@ export default function DateSection() {
           zIndex: 3,
           scale: 5,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
+          pointerEvents: "none"
         }}
       >
         <IconButton
