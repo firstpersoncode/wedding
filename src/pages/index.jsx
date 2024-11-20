@@ -16,11 +16,12 @@ import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import GiftSectionV1 from '@/components/GiftSectionV1';
 import TestySection from '@/components/TestySection';
 import ClosingSection from '@/components/ClosingSection';
+import Head from 'next/head';
 
 export default function Home() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
-    
+
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
@@ -28,6 +29,22 @@ export default function Home() {
 
   return (
     <>
+      <Head>
+        <title>Nindy & Nasser&apos;s Wedding Invitation</title>
+        <meta
+          name='description'
+          content=' Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.'
+        />
+        <link rel='icon' href='/favicon.ico' />
+        <meta property='og:image' content='/images/banner.jpg' />
+        <meta
+          property='og:image:alt'
+          content='A beautiful wedding invitation for Nindy & Nasser'
+        />
+        <meta property='og:image:width' content='1200' />
+        <meta property='og:image:height' content='630' />
+      </Head>
+
       <Box
         sx={{
           position: 'fixed',

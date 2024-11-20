@@ -103,7 +103,7 @@ const ComponentWrapper = ({ children }) => {
 
   useEffect(() => {
     setIsMounted(true);
-  }, [true]);
+  }, []);
 
   return (
     <>

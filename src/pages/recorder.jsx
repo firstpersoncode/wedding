@@ -37,6 +37,7 @@ import {
 import { useRouter } from 'next/router';
 import { useCreateStory, useGetStory } from '@/services/stories.service';
 import { useSearchParams } from 'next/navigation';
+import Head from 'next/head';
 
 export default function Recorder() {
   const [recordingCam, setRecordingCam] = useState(null);
@@ -106,7 +107,7 @@ export default function Recorder() {
       //   pathname: '/',
       //   query: { recipient: _recipient, recs: 'MSUploaded' },
       // });
-      window.location.href= `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`
+      window.location.href = `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`;
       return;
     }
 
@@ -142,12 +143,28 @@ export default function Recorder() {
       //   pathname: '/',
       //   query: { recipient: _recipient, recs: 'MSUploaded' },
       // });
-      window.location.href= `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`
+      window.location.href = `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`;
     }
   }, [createStory.isSuccess, _recipient]);
 
   return (
     <>
+      <Head>
+        <title>Nindy & Nasser&apos;s Wedding Invitation</title>
+        <meta
+          name='description'
+          content=' Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.'
+        />
+        <link rel='icon' href='/favicon.ico' />
+        <meta property='og:image' content='/images/banner.jpg' />
+        <meta
+          property='og:image:alt'
+          content='A beautiful wedding invitation for Nindy & Nasser'
+        />
+        <meta property='og:image:width' content='1200' />
+        <meta property='og:image:height' content='630' />
+      </Head>
+
       <Box
         sx={{
           backgroundColor: '#fcfcfc',
