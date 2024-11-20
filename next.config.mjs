@@ -7,7 +7,7 @@ const nextConfig = {
   },
 
   experimental: {
-    // scrollRestoration: true,
+    scrollRestoration: false,
     serverSourceMaps: false,
     webpackMemoryOptimizations: true,
     workerThreads: false,
