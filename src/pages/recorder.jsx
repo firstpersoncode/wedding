@@ -189,6 +189,14 @@ export default function Recorder() {
             justifyContent: 'center',
             alignItems: 'center',
             flexDirection: 'center',
+            opacity:
+              !recordingCam?.status || recordingCam.status === 'INITIAL'
+                ? 0
+                : 1,
+            pointerEvents:
+              !recordingCam?.status || recordingCam.status === 'INITIAL'
+                ? 'none'
+                : 'auto',
           }}
         >
           {activeRecordings.map((recording) => (
