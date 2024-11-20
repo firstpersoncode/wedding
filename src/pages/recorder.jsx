@@ -99,7 +99,7 @@ export default function Recorder() {
 
   useEffect(() => {
     if (!!currStory) {
-      router.back();
+      back();
       return;
     }
 
@@ -115,7 +115,7 @@ export default function Recorder() {
         await clearAllRecordings();
       })();
     };
-  }, [currStory]);
+  }, [currStory, back]);
 
   useEffect(() => {
     if (totalSeconds >= 30) {

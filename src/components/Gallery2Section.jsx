@@ -254,7 +254,23 @@ export default function Gallery2Section() {
                 mb: '2.5vw',
               }}
             >
-              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
+              <Box
+                component='video' preload='auto'
+                autoPlay
+                loop
+                muted
+                playsInline
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                }}
+              >
+                <source src='/videos/bride-0.mp4' type='video/mp4' />
+              </Box>
             </Card>
 
             <Card
@@ -453,6 +469,60 @@ export default function Gallery2Section() {
                 <source src='/videos/groom-0.mp4' type='video/mp4' />
               </Box>
             </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image
+                src='/images/bride-groom-4.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
+            </Card>
+
           </Box>
         </Box>
 
@@ -473,6 +543,60 @@ export default function Gallery2Section() {
               position: 'relative',
             }}
           >
+              <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
+            </Card>
+
+            <Card
+              className='col-item'
+              sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                mx: 0,
+                mb: '2.5vw',
+              }}
+            >
+              <Image
+                src='/images/bride-groom-4.jpg'
+                alt=''
+                fill
+                objectFit='cover'
+              />
+            </Card>
+
+
             <Card
               className='col-item'
               sx={{

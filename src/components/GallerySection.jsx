@@ -52,12 +52,12 @@ export default function GallerySection() {
               }
             );
 
-            gsap.set(
-              triggerRef.current.querySelector('.landscape .item.bottom'),
-              {
-                scale: gsap.utils.interpolate(1, 1.5, animationProgress),
-              }
-            );
+            // gsap.set(
+            //   triggerRef.current.querySelector('.landscape .item.bottom'),
+            //   {
+            //     scale: gsap.utils.interpolate(1, 1.5, animationProgress),
+            //   }
+            // );
           }
         },
       });

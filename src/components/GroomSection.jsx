@@ -39,10 +39,10 @@ export default function GroomSection() {
             ),
           });
 
-          if (progress >= 0 / steps && progress < 0.5 / steps) {
+          if (progress >= 0 / steps) {
             const revealProgress = Math.max(
               0,
-              (progress - 0 / steps) / (0.5 / steps)
+              (progress - 0 / steps) / (1 / steps)
             );
 
             const newScale = gsap.utils.interpolate(0, 1, revealProgress);
@@ -181,17 +181,16 @@ export default function GroomSection() {
               position: 'absolute',
               width: '400px',
               bottom: '150px',
-              left: 0,
+              left: "16px",
               right: 0,
               mx: 'auto',
               height: 0,
               opacity: 0,
               overflow: 'hidden',
-              textAlign: 'center',
               zIndex: 2,
             }}
           >
-            <Box component='h3' sx={{ mb: 2 }}>
+            <Box component='h3' sx={{ mb: 2, fontSize: "24px" }}>
               Nasser Maronie, S.Si.
             </Box>
           </Box>
@@ -238,13 +237,12 @@ export default function GroomSection() {
               position: 'absolute',
               width: '400px',
               bottom: '150px',
-              left: 0,
+              left: "16px",
               right: 0,
               mx: 'auto',
               height: 0,
               opacity: 0,
               overflow: 'hidden',
-              textAlign: 'center',
               zIndex: 2,
             }}
           >
@@ -273,13 +271,12 @@ export default function GroomSection() {
               position: 'absolute',
               width: '400px',
               bottom: '150px',
-              left: 0,
+              left: "16px",
               right: 0,
               opacity: 0,
               mx: 'auto',
               height: 0,
               overflow: 'hidden',
-              textAlign: 'center',
               zIndex: 2,
             }}
           >
