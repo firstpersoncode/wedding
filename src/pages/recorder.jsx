@@ -277,7 +277,8 @@ export default function Recorder() {
               Jika dialog izin kamera tidak muncul atau Anda sebelumnya telah
               menolak izin, ikuti langkah-langkah berikut:
             </p>
-            <h4>1. Muat Ulang Halaman Web</h4>
+            <h4>1. Pastikan Anda mengakses halaman ini melalui browser HP Anda, dan bukan dari aplikasi Instagram, dll.</h4>
+            <h4>2. Muat Ulang Halaman Web</h4>
             <ul>
               <li>
                 Klik tombol <strong>&lsquo;Muat Ulang&lsquo;</strong> di browser
@@ -296,7 +297,7 @@ export default function Recorder() {
               </li>
               <li>Coba akses kamera lagi.</li>
             </ul>
-            <h4>2. Periksa dan Reset Izin Kamera</h4>
+            <h4>3. Periksa dan Reset Izin Kamera</h4>
             <ul>
               <li>
                 Buka <strong>Pengaturan Browser</strong>:
