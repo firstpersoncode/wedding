@@ -9,7 +9,7 @@ import { BottomSheet } from 'react-spring-bottom-sheet';
 import Close from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import MapIcon from '@mui/icons-material/Map';
-import { Button } from '@mui/material';
+import { Button, CircularProgress } from '@mui/material';
 
 export default function LocationSection() {
   const [bottomSheet, setBottomSheet] = useState(false);
@@ -194,6 +194,21 @@ export default function LocationSection() {
               Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus
               Ibukota Jakarta 12210.
             </Box>
+          </Box>
+
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <CircularProgress />
           </Box>
 
           <Box
