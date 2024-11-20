@@ -57,13 +57,11 @@ export default function BrideSection() {
             gsap.set(showCaseTwoRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 50,
-              delay: 0.05,
             });
 
             gsap.set(showCaseThreeRef.current.querySelector('.showcase-copy'), {
               opacity: newScale,
               height: newHeight - 100,
-              delay: 0.1,
             });
           }
         },
@@ -188,6 +186,7 @@ export default function BrideSection() {
               opacity: 0,
               overflow: 'hidden',
               zIndex: 2,
+              willChange: "height, opacity"
             }}
           >
             <Box component='h3' sx={{ mb: 2, fontSize: "24px" }}>
@@ -244,6 +243,7 @@ export default function BrideSection() {
               opacity: 0,
               overflow: 'hidden',
               zIndex: 2,
+              willChange: "height, opacity"
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>
@@ -278,6 +278,7 @@ export default function BrideSection() {
               height: 0,
               overflow: 'hidden',
               zIndex: 2,
+              willChange: "height, opacity"
             }}
           >
             <Box sx={{ fontSize: '14px' }} component='p'>

@@ -102,10 +102,11 @@ export default function Recorder() {
 
   useEffect(() => {
     if (!!currStory) {
-      replace({
-        pathname: '/',
-        query: { recipient: _recipient, recs: 'MSUploaded' },
-      });
+      // replace({
+      //   pathname: '/',
+      //   query: { recipient: _recipient, recs: 'MSUploaded' },
+      // });
+      window.location.href= `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`
       return;
     }
 
@@ -121,7 +122,7 @@ export default function Recorder() {
         await clearAllRecordings();
       })();
     };
-  }, [currStory, _recipient, replace]);
+  }, [currStory, _recipient]);
 
   useEffect(() => {
     if (totalSeconds >= 30) {
@@ -137,12 +138,13 @@ export default function Recorder() {
   useEffect(() => {
     if (createStory.isSuccess) {
       setOpenDialog(false);
-      replace({
-        pathname: '/',
-        query: { recipient: _recipient, recs: 'MSUploaded' },
-      });
+      // replace({
+      //   pathname: '/',
+      //   query: { recipient: _recipient, recs: 'MSUploaded' },
+      // });
+      window.location.href= `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`
     }
-  }, [createStory.isSuccess, replace]);
+  }, [createStory.isSuccess, _recipient]);
 
   return (
     <>

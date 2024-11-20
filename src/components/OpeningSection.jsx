@@ -18,6 +18,7 @@ export default function OpeningSection() {
   const { data } = useGetRecipient();
   const _recipient = data?.recipient;
   const [muted, setMuted] = useState(false);
+  const [isPlayed, setIsPlayed] = useState(false);
   const [visibleSound, setVisibleSound] = useState(false);
 
   const toggleMuted = () => {
@@ -34,6 +35,14 @@ export default function OpeningSection() {
     // window.scrollTo({ top: elRect.top, behavior: 'smooth' });
     scroll.scrollTo(elRect.top, { duration: 3000, smooth: true }); // Scrolling to 100px from the top of the page.
   };
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) audioRef.current.pause();
+      setVisibleSound(false)
+      setIsPlayed(false)
+    }
+  }, [])
 
   useGSAP(
     () => {
@@ -106,8 +115,12 @@ export default function OpeningSection() {
             // gsap.set(stickyRef.current.querySelector('.heading'), {
             //   opacity: newOpacity,
             // });
+          }
 
+          if (progress >= 2.5 / steps) {
             setVisibleSound(true);
+            setIsPlayed(true)
+            audioRef.current.play();
           }
         },
       });
@@ -285,10 +298,7 @@ export default function OpeningSection() {
           >
             <Button
               size='large'
-              onClick={() => {
-                toNextSection()
-                audioRef.current.play();
-              }}
+              onClick={toNextSection}
               variant='contained'
               sx={{ textTransform: 'unset' }}
             >
@@ -323,7 +333,7 @@ export default function OpeningSection() {
         ref={audioRef}
         id='audio'
         src='/audios/bg.mp3'
-        autoPlay
+        autoPlay={isPlayed}
         playsInline
         loop
       />
