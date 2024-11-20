@@ -156,8 +156,8 @@ export default function Recorder() {
           content='Sabtu, 7 Desember, 2024, 07:00 - 11:00 WIB, Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar. Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12210. Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.'
         />
         <link rel='icon' href='/favicon.ico' />
-        <meta property='image' content='/images/banner.jpg' />
-        <meta property='og:image' content='/images/banner.jpg' />
+        <meta property='image' content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`} />
+        <meta property='og:image' content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`} />
       </Head>
 
       <Box
