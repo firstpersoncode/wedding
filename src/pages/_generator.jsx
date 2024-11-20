@@ -36,16 +36,19 @@ Hormat Kami,
         flexDirection: 'column',
         gap: '12px',
         p: 2,
-        minHeight: "100vh"
+        minHeight: '100vh',
       }}
     >
       <TextField
+        label='Nama Penerima'
+        placeholder='Tanpa menggunakan Bapak/Ibu/Saudara/i. Contoh: Anindya Salsabila'
         fullWidth
         value={recipient}
         onChange={(e) => setRecipient(e.target.value)}
       />
 
       <TextField
+        label='Text Undangan'
         fullWidth
         multiline
         minRows={6}
