@@ -158,12 +158,6 @@ export default function Recorder() {
         <link rel='icon' href='/favicon.ico' />
         <meta property='image' content='/images/banner.jpg' />
         <meta property='og:image' content='/images/banner.jpg' />
-        <meta
-          property='og:image:alt'
-          content='A beautiful wedding invitation for Nindy & Nasser'
-        />
-        <meta property='og:image:width' content='1200' />
-        <meta property='og:image:height' content='630' />
       </Head>
 
       <Box
