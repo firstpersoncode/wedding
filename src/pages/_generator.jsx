@@ -11,20 +11,19 @@ export default function Generator() {
 
 Yth. _Bapak/Ibu/Saudara/i_ _*${recipient}*_
 
-Tanpa mengurangi rasa hormat, perkenankan kami mengundang Anda untuk menghadiri acara kami.
+Tanpa mengurangi rasa hormat, perkenankan Kami mengundang Anda untuk menghadiri acara pernikahan putra-putri Kami.
   
-Berikut link undangan kami, untuk info lengkap dari acara bisa kunjungi : 
+Berikut link undangan Kami, untuk info lengkap dari acara bisa kunjungi : 
 ${baseUrl}?recipient=${encodeURIComponent(recipient)}
   
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila _Bapak/Ibu/Saudara/i_ berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.
+Merupakan suatu kehormatan dan kebahagiaan bagi Kami apabila _Bapak/Ibu/Saudara/i_ berkenan hadir dan memberikan doa restu kepada putra-putri Kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.
   
 *Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.*
 
 Terima kasih banyak atas perhatiannya.
 
 Hormat Kami,
-> Nindy & Nasser
-> beserta keluarga besar.`;
+> Keluarga besar Nindy & Nasser`;
 
     setText(res);
   }
