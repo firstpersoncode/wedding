@@ -108,7 +108,6 @@ export default function DateSection() {
                 .querySelectorAll('.spinner .spinner-inner'),
               {
                 rotateZ: 360,
-                stagger: 0.5,
                 duration: 5,
                 delay: 0.2,
               }
@@ -187,14 +186,11 @@ export default function DateSection() {
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
-                // alignItems: 'center',
                 justifyContent: 'center',
                 width: '320px',
                 height: '100%',
                 position: 'relative',
                 zIndex: 2,
-                // transform: 'scale(0.5)',
-                willChange: 'transform',
               }}
             >
               <Box
@@ -230,6 +226,7 @@ export default function DateSection() {
                       borderLeftWidth: 0,
                       borderTopWidth: 0,
                       transform: 'scale(0.8)',
+                      willChange: "transform"
                     }}
                   />
 
@@ -244,6 +241,7 @@ export default function DateSection() {
                       height: '100%',
                       borderRightWidth: 0,
                       borderBottomWidth: 0,
+                      willChange: "transform"
                     }}
                   />
                 </Box>
@@ -255,6 +253,7 @@ export default function DateSection() {
                     textAlign: 'left',
                     height: 0,
                     overflow: 'hidden',
+                    willChange: "height"
                   }}
                 >
                   The
@@ -267,6 +266,7 @@ export default function DateSection() {
                     height: 0,
                     overflow: 'hidden',
                     textAlign: 'center',
+                    willChange: "height"
                   }}
                 >
                   {' '}
@@ -279,6 +279,7 @@ export default function DateSection() {
                     textAlign: 'right',
                     height: 0,
                     overflow: 'hidden',
+                    willChange: "height"
                   }}
                 >
                   Wedding

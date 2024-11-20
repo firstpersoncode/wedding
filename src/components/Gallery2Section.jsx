@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -59,6 +59,114 @@ export default function Gallery2Section() {
     }
   );
 
+  const media = useMemo(() => {
+    return [
+      [
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          url: '/videos/bride-0.mp4',
+          type: 'video',
+        },
+        {
+          url: '/images/bride-groom-6.jpg',
+          type: 'image',
+        },
+        {
+          url: '/videos/bride-groom-0.mp4',
+          type: 'video',
+        },
+        {
+          type: 'block',
+        },
+      ],
+      [
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          url: '/images/bride-2.jpg',
+          type: 'image',
+        },
+        {
+          url: '/videos/groom-0.mp4',
+          type: 'video',
+        },
+        {
+          url: '/images/bride-groom-1.jpg',
+          type: 'image',
+        },
+        {
+          url: '/videos/bride-groom-1.mp4',
+          type: 'video',
+        },
+        {
+          url: '/images/groom-0.jpg',
+          type: 'image',
+        },
+        {
+          type: 'block',
+        },
+      ],
+      [
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+        {
+          url: '/images/groom-1.jpg',
+          type: 'image',
+        },
+        {
+          url: '/images/bride-0.jpg',
+          type: 'image',
+        },
+        {
+          url: '/images/bride-groom-0.jpg',
+          type: 'image',
+        },
+        {
+          url: '/images/bride-groom-2.jpg',
+          type: 'image',
+        },
+        {
+          url: '/images/bride-groom-3.jpg',
+          type: 'image',
+        },
+        {
+          type: 'block',
+        },
+        {
+          type: 'block',
+        },
+      ],
+    ];
+  }, []);
+
   return (
     <Box
       ref={sectionColRef}
@@ -67,60 +175,8 @@ export default function Gallery2Section() {
         position: 'relative',
         height: '200vh',
         backgroundColor: '#fcfcfc !important',
-        // overflow: 'hidden',
-
-        // overflow: 'hidden',
-        // borderBottomLeftRadius: "60%",
-        // borderBottomRightRadius: "40%",
-        // borderTopLeftRadius: "35%",
-        // borderTopRightRadius: "70%",
-        // backgroundImage: 'url(/images/img-4.jpg)',
-        // backgroundSize: 'cover',
-        // backgroundPosition: 'center',
-        // backgroundAttachment: 'fixed',
-        // backgroundColor: "#000"
       }}
     >
-      {/* <Box
-        ref={titleRef}
-        sx={{
-          position: 'fixed',
-          opacity: 0,
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          transform: 'translateY(500px)',
-          p: 2,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          willChange: 'transform',
-        }}
-      >
-        <Box
-          component='h4'
-          className='monsieur'
-          sx={{
-            fontSize: { xs: '30px', lg: '50px' },
-            color: '#000',
-            textAlign: 'center',
-          }}
-        >
-          Nindy & Nasser
-        </Box>
-      </Box> */}
-
-      {/* <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0,0,0,0.75)',
-        }}
-      /> */}
 
       <Box
         ref={columnsRef}
@@ -139,6 +195,7 @@ export default function Gallery2Section() {
           // filter: 'blur(2.5px)',
 
           '& .col-item': {
+            backgroundColor: theme => theme.palette.primary.main,
             width: { xs: '40vw', lg: '25vw' },
             height: { xs: '40vw', lg: '25vw' },
           },
@@ -148,573 +205,86 @@ export default function Gallery2Section() {
           },
         }}
       >
-        <Box
-          className='column-wrap'
-          sx={{
-            position: 'flex',
-            flexDirection: 'column',
-            pt: '5vh',
-            px: 0,
-            pb: '15vh',
-          }}
-        >
+        {media.map((m, i) => (
           <Box
-            className='column'
+            key={i}
+            className='column-wrap'
             sx={{
-              position: 'relative',
+              position: 'flex',
+              flexDirection: 'column',
+              pt: '5vh',
+              px: 0,
+              pb: '15vh',
+              mt: i < 2 ? '20vh' : '50vh',
             }}
           >
-            <Card
-              className='col-item'
+            <Box
+              className='column'
               sx={{
                 position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
               }}
             >
-              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-4.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
-              </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/bride-0.mp4' type='video/mp4' />
-              </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-6.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/bride-groom-1.mp4' type='video/mp4' />
-              </Box>
-            </Card>
+              {m.map((e, k) =>
+                e.type === 'video' ? (
+                  <Card
+                    key={k}
+                    className='col-item'
+                    sx={{
+                      position: 'relative',
+                      overflow: 'hidden',
+                      mx: 0,
+                      mb: '2.5vw',
+                    }}
+                  >
+                    <Box
+                      component='video'
+                      preload='auto'
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      sx={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                      }}
+                    >
+                      <source src={e.url} type='video/mp4' />
+                    </Box>
+                  </Card>
+                ) : e.type === 'image' ? (
+                  <Card
+                    key={k}
+                    className='col-item'
+                    sx={{
+                      position: 'relative',
+                      overflow: 'hidden',
+                      mx: 0,
+                      mb: '2.5vw',
+                    }}
+                  >
+                    <Image priority src={e.url} alt='' fill objectFit='cover' />
+                  </Card>
+                ) : (
+                  <Card
+                    key={k}
+                    className='col-item'
+                    sx={{
+                      position: 'relative',
+                      overflow: 'hidden',
+                      mx: 0,
+                      mb: '2.5vw',
+                      
+                    }}
+                  ></Card>
+                )
+              )}
+            </Box>
           </Box>
-        </Box>
-
-        <Box
-          className='column-wrap'
-          sx={{
-            position: 'flex',
-            flexDirection: 'column',
-            pt: '5vh',
-            px: 0,
-            pb: '15vh',
-            mt: '20vh',
-          }}
-        >
-          <Box
-            className='column'
-            sx={{
-              position: 'relative',
-            }}
-          >
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-5.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/bride-0.mp4' type='video/mp4' />
-              </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/groom-0.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/groom-0.mp4' type='video/mp4' />
-              </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-4.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-          </Box>
-        </Box>
-
-        <Box
-          className='column-wrap'
-          sx={{
-            position: 'flex',
-            flexDirection: 'column',
-            pt: '5vh',
-            px: 0,
-            pb: '15vh',
-            mt: '50vh',
-          }}
-        >
-          <Box
-            className='column'
-            sx={{
-              position: 'relative',
-            }}
-          >
-              <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-groom-4.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-4.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-0.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image
-                src='/images/bride-groom-0.jpg'
-                alt=''
-                fill
-                objectFit='cover'
-              />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Box
-                component='video' preload='auto'
-                autoPlay
-                loop
-                muted
-                playsInline
-                sx={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
-              >
-                <source src='/videos/bride-groom-0.mp4' type='video/mp4' />
-              </Box>
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-groom-1.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-groom-2.jpg' alt='' fill objectFit='cover' />
-            </Card>
-
-            <Card
-              className='col-item'
-              sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                mx: 0,
-                mb: '2.5vw',
-              }}
-            >
-              <Image priority src='/images/bride-groom-3.jpg' alt='' fill objectFit='cover' />
-            </Card>
-          </Box>
-        </Box>
+        ))}
       </Box>
     </Box>
   );

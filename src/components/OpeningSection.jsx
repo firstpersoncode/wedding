@@ -20,6 +20,7 @@ export default function OpeningSection() {
   const [muted, setMuted] = useState(false);
   const [isPlayed, setIsPlayed] = useState(false);
   const [visibleSound, setVisibleSound] = useState(false);
+  const [isOpening, setIsOpening] = useState(false)
 
   const toggleMuted = () => {
     setMuted((v) => {
@@ -30,10 +31,15 @@ export default function OpeningSection() {
 
   const toNextSection = () => {
     window.scrollTo({ top: 0 });
+    setIsOpening(true)
     const dateSection = document.getElementById('date-section');
     const elRect = dateSection.getBoundingClientRect();
     // window.scrollTo({ top: elRect.top, behavior: 'smooth' });
-    scroll.scrollTo(elRect.top, { duration: 3000, smooth: true }); // Scrolling to 100px from the top of the page.
+    scroll.scrollTo(elRect.top, { duration: 2000, smooth: 'easeInOutQuad' }); // Scrolling to 100px from the top of the page.
+    setTimeout(() => {
+      setIsOpening(false)
+    }, 2000)
+    
   };
 
   useEffect(() => {
@@ -46,7 +52,7 @@ export default function OpeningSection() {
 
   useGSAP(
     () => {
-      let steps = 3;
+      let steps = 2.5;
       const pinnedHeight = window.innerHeight * steps;
 
       ScrollTrigger.create({
@@ -60,8 +66,8 @@ export default function OpeningSection() {
         onUpdate: (self) => {
           const progress = self.progress;
 
-          if (progress >= 0 / steps && progress < 1.5 / steps) {
-            const aProgress = (progress - 0 / steps) / (1.5 / steps);
+          if (progress >= 0 / steps && progress < 1 / steps) {
+            const aProgress = (progress - 0 / steps) / (1 / steps);
             const newHeight = gsap.utils.interpolate(0, 10, aProgress);
             const newWidth = gsap.utils.interpolate(50, 100, aProgress);
             const _newOpacity = gsap.utils.interpolate(1, 0, aProgress);
@@ -96,16 +102,15 @@ export default function OpeningSection() {
             );
 
             gsap.set(stickyRef.current.querySelector('.intro-copy'), {
-              scale: gsap.utils.interpolate(1, 1.2, aProgress),
               filter: `invert(${gsap.utils.interpolate(0, 1, aProgress)})`,
             });
           }
 
-          if (progress >= 1.5 / steps) {
+          if (progress >= 1 / steps) {
             // stickyRef.current.querySelector('.info-scroll').innerHTML =
             //   'Geser terus';
 
-            const aProgress = (progress - 1.5 / steps) / (1.5 / steps);
+            const aProgress = (progress - 1 / steps) / (1 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
             // const newOpacity = gsap.utils.interpolate(1, 0, aProgress);
             gsap.set(stickyRef.current.querySelector('.bar'), {
@@ -117,7 +122,7 @@ export default function OpeningSection() {
             // });
           }
 
-          if (progress >= 2.5 / steps) {
+          if (progress >= 2 / steps) {
             setVisibleSound(true);
             setIsPlayed(true)
             audioRef.current.play();
@@ -250,8 +255,8 @@ export default function OpeningSection() {
             <Box
               sx={{
                 position: 'absolute',
-                transform: 'scale(1) translateY(80px)',
-                willChange: 'transform',
+                transform: 'translateY(80px)',
+                willChange: 'filter',
                 px: 2,
                 '& p': {
                   textAlign: 'center',
@@ -297,6 +302,7 @@ export default function OpeningSection() {
             }}
           >
             <Button
+              disabled={isOpening}
               size='large'
               onClick={toNextSection}
               variant='contained'

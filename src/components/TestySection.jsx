@@ -287,6 +287,18 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.onwaiting = () => {
+        console.log("Loading ...")
+      }
+
+      videoRef.current.onplaying = () => {
+        console.log("Playing ...")
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     if (play) {
       videoRef.current?.play?.();
     } else {

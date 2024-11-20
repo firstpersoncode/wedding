@@ -24,7 +24,7 @@ export default function LocationSection() {
 
       ScrollTrigger.create({
         trigger: triggerRef.current,
-        start: 'top 15%',
+        start: 'top 30%',
         end: `+=${pinnedHeight}`,
         scrub: true,
 
@@ -125,7 +125,7 @@ export default function LocationSection() {
                     position: 'relative',
                     marginTop: '0.75rem',
                     lineHeight: '130%',
-                    opacity: 0,
+                    opacity: 0.15,
                     // color: '#888',
                   }}
                 >
