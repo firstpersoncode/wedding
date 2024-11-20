@@ -93,8 +93,8 @@ export default function ClosingSection() {
         <Box sx={{ textAlign: 'center' }}>&</Box>
 
         <Box sx={{ textAlign: 'center' }}>
-          <Box>Bpk. Jimmy Maronie, SH. MH.</Box>
-          <Box>Ibu. Nurlenny Muin.</Box>
+          <Box>Bpk. H. Jimmy Maronie, SH. MH.</Box>
+          <Box>Ibu. Hj. Nurlenny Muin.</Box>
         </Box>
       </Box>
     </Box>

@@ -97,8 +97,19 @@ export default function GiftSection() {
             gap: '12px',
           }}
         >
-          <Image src='/images/border-0.png' alt='' width={200} height={30} />
-          <Box sx={{ color: '#000', mb: 2 }}>Wedding Gift</Box>
+          <Box sx={{ textAlign: 'center' }}>
+            <Image src='/images/border-1.png' alt='' width={200} height={30} />
+            <Box
+              className='corinthia'
+              sx={{ color: '#000', my: 2, fontSize: '30px' }}
+            >
+              Wedding Gift
+            </Box>
+          </Box>
+          <Box sx={{ color: '#000', mb: 4, textAlign: 'center' }}>
+            Untuk keluarga dan teman-teman yang ingin mengirimkan hadiah, kami
+            akan dengan senang hati menerimanya.
+          </Box>
           <TextField
             label='Pengirim *'
             fullWidth

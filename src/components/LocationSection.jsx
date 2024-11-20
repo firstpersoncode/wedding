@@ -186,7 +186,7 @@ export default function LocationSection() {
             position: 'relative',
           }}
         >
-          {/* <Box sx={{ mb: 1, p: 2 }}>
+          <Box sx={{ mb: 1, p: 2 }}>
             <Box component='p' sx={{ mb: 1 }}>
               Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar.
             </Box>
@@ -194,7 +194,7 @@ export default function LocationSection() {
               Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus
               Ibukota Jakarta 12210.
             </Box>
-          </Box> */}
+          </Box>
 
           <Box
             sx={{
@@ -230,7 +230,7 @@ export default function LocationSection() {
               alignItems: 'center',
               position: 'absolute',
               bottom: '20px',
-              right: '50px',
+              right: '65px',
               zIndex: 15,
               p: 0,
               backgroundColor: '#fcfcfc',
@@ -239,7 +239,7 @@ export default function LocationSection() {
             onClick={() => {
               // open google map in new tab
               window.open(
-                'https://www.google.com/maps/search/?api=1&query=Restaurant+Kampung+Kecil+Senayan,+Jl.+Tentara+Pelajar,+Grogol+Utara,+Kec.+Kby.+Lama,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12210',
+                'https://www.google.com/maps?ll=-6.220685,106.7909&z=17&t=m&hl=en&gl=ID&mapclient=embed&cid=207706592544067229',
                 '_blank'
               );
             }}

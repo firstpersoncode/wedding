@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {
   Button,
   Card,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -285,18 +286,32 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(false);
   const [play, setPlay] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+
+  const onWaiting = () => {
+    setIsBuffering(true);
+  };
+
+  const onPlay = () => {
+    setIsBuffering(false);
+  };
 
   useEffect(() => {
     if (videoRef.current) {
-      videoRef.current.onwaiting = () => {
-        console.log("Loading ...")
+      videoRef.current.addEventListener('waiting', onWaiting);
+      videoRef.current.addEventListener('play', onPlay);
+      videoRef.current.addEventListener('playing', onPlay);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        videoRef.current.removeEventListener('waiting', onWaiting);
+      videoRef.current.removeEventListener('play', onPlay);
+      videoRef.current.removeEventListener('playing', onPlay);
       }
 
-      videoRef.current.onplaying = () => {
-        console.log("Playing ...")
-      }
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (play) {
@@ -337,7 +352,6 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
           }}
           ref={videoRef}
           component='video'
-          preload='auto'
           playsInline
           muted={muted}
           onEnded={() => {
@@ -350,10 +364,30 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
             position: 'absolute',
             top: 0,
             left: 0,
+            // opacity: isBuffering ? 0.5 : 1,
           }}
           src={story.url}
           type={`video/${story.url.split('.').pop()}`}
         />
+
+        {play && isBuffering && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(255,255,255,0.5)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        )}
 
         <Box
           sx={{

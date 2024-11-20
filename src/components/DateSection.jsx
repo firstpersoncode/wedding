@@ -7,32 +7,15 @@ import { useGSAP } from '@gsap/react';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import CloseIcon from '@mui/icons-material/Close';
 import { BottomSheet } from 'react-spring-bottom-sheet';
+import { Card, CircularProgress } from '@mui/material';
 
 export default function DateSection() {
+  const [isMounted, setIsMounted] = useState(false);
   const [bottomSheet, setBottomSheet] = useState(false);
-  // const [isMuted, setIsMuted] = useState(true);
   const [countDown, setCountDown] = useState('');
-  // const audioRef = useRef(null);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
-  // const soundRef = useRef(null);
   const dateRef = useRef(null);
-
-  // const handlePlay = () => {
-  //   setIsMuted((v) => {
-  //     let currValue = !v;
-
-  //     if (audioRef.current) {
-  //       if (!currValue) {
-  //         audioRef.current.play();
-  //       } else {
-  //         audioRef.current.pause();
-  //       }
-  //     }
-
-  //     return currValue;
-  //   });
-  // };
 
   const calculateCountdown = () => {
     const targetDate = new Date('2024-12-07T07:00:00'); // Set your target date here
@@ -45,10 +28,19 @@ export default function DateSection() {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
+    return {
+      months,
+      days,
+      hours,
+      minutes,
+      seconds,
+    };
+
+    // return `${months} bulan, ${days} hari, ${hours.toString()} jam, ${minutes.toString()} menit, ${seconds.toString()} detik`;
   };
 
   useEffect(() => {
+    setIsMounted(true);
     const interval = setInterval(() => {
       setCountDown(calculateCountdown());
     }, 1000);
@@ -226,7 +218,7 @@ export default function DateSection() {
                       borderLeftWidth: 0,
                       borderTopWidth: 0,
                       transform: 'scale(0.8)',
-                      willChange: "transform"
+                      willChange: 'transform',
                     }}
                   />
 
@@ -241,7 +233,7 @@ export default function DateSection() {
                       height: '100%',
                       borderRightWidth: 0,
                       borderBottomWidth: 0,
-                      willChange: "transform"
+                      willChange: 'transform',
                     }}
                   />
                 </Box>
@@ -253,7 +245,7 @@ export default function DateSection() {
                     textAlign: 'left',
                     height: 0,
                     overflow: 'hidden',
-                    willChange: "height"
+                    willChange: 'height',
                   }}
                 >
                   The
@@ -266,7 +258,7 @@ export default function DateSection() {
                     height: 0,
                     overflow: 'hidden',
                     textAlign: 'center',
-                    willChange: "height"
+                    willChange: 'height',
                   }}
                 >
                   {' '}
@@ -279,7 +271,7 @@ export default function DateSection() {
                     textAlign: 'right',
                     height: 0,
                     overflow: 'hidden',
-                    willChange: "height"
+                    willChange: 'height',
                   }}
                 >
                   Wedding
@@ -328,35 +320,17 @@ export default function DateSection() {
                   sx={{
                     position: 'relative',
                     marginTop: '0.75rem',
-                    lineHeight: '130%',
-                    // color: '#888',
                   }}
                 >
-                  {countDown}
+                  {isMounted && (
+                    <CountDown justifyContent='center' countDown={countDown} />
+                  )}
                 </Box>
               </Box>
             </Box>
           </Box>
         </Box>
       </Box>
-
-      {/* <audio ref={audioRef} id='audio' src='/audios/bg.mp3' loop /> */}
-
-      {/* <Box
-        ref={soundRef}
-        sx={{
-          position: 'fixed',
-          bottom: '50%',
-          right: '50%',
-          opacity: 0,
-          zIndex: 3,
-          scale: 5,
-        }}
-      >
-        <IconButton sx={{ color: '#888' }} onClick={handlePlay}>
-          {!isMuted ? <VolumeUpIcon /> : <VolumeOffIcon />}
-        </IconButton>
-      </Box> */}
 
       <Box
         ref={dateRef}
@@ -394,18 +368,45 @@ export default function DateSection() {
             position: 'relative',
           }}
         >
+          <Box sx={{ mb: 1, p: 2 }}>
+            <Box component='p' sx={{ mb: 1 }}>
+              Sabtu, 7 Desember, 2024.
+            </Box>
+            <Box component='p' sx={{ mb: 1 }}>
+              07:00 Pagi - 11:00 Siang. WIB.
+            </Box>
+            {isMounted && (
+              <CountDown justifyContent='flex-start' countDown={countDown} />
+            )}
+          </Box>
+
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <CircularProgress />
+          </Box>
+
           <Box
             sx={{
               position: 'relative',
               width: '100%',
               height: '300px',
-              mb: '-30px',
+              // mb: '-30px',
               overflow: 'hidden',
               '& .RBhz2': { display: 'none !important' },
             }}
           >
             <iframe
-              src='https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FJakarta&showPrint=0&mode=AGENDA&showNav=0&showTabs=0&hl=en&showDate=0&src=bmFzc2VyLm1hcm9uaWVAZ21haWwuY29t&color=%237986CB'
+              src='https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FJakarta&mode=AGENDA&hl=id&src=bmFzc2VyLm1hcm9uaWVAZ21haWwuY29t&color=%237986CB'
               style={{
                 border: 'none',
                 position: 'absolute',
@@ -418,28 +419,97 @@ export default function DateSection() {
               width='100%'
               height='100%'
               frameborder='0'
-              scrolling='no'
+              // scrolling='no'
               allowfullscreen=''
               loading='lazy'
               referrerpolicy='no-referrer-when-downgrade'
             ></iframe>
-
-            <Box
-              sx={{
-                p: 2,
-                position: 'absolute',
-                top: "150px",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                backgroundColor: '#fcfcfc',
-              }}
-            >
-              <Box component='p' sx={{textAlign: "center"}}>{countDown}</Box>
-            </Box>
           </Box>
         </Box>
       </BottomSheet>
     </>
+  );
+}
+
+function CountDown({ countDown, justifyContent }) {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        justifyContent,
+      }}
+    >
+      <Card>
+        <Box
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: '#fcfcfc',
+            p: 1,
+            fontSize: '14px',
+          }}
+        >
+          Bulan
+        </Box>
+        <Box sx={{ p: 1 }}>{countDown.months}</Box>
+      </Card>
+
+      <Card>
+        <Box
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: '#fcfcfc',
+            p: 1,
+            fontSize: '14px',
+          }}
+        >
+          Hari
+        </Box>
+        <Box sx={{ p: 1 }}>{countDown.days}</Box>
+      </Card>
+
+      <Card>
+        <Box
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: '#fcfcfc',
+            p: 1,
+            fontSize: '14px',
+          }}
+        >
+          Jam
+        </Box>
+        <Box sx={{ p: 1 }}>{countDown.hours}</Box>
+      </Card>
+
+      <Card>
+        <Box
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: '#fcfcfc',
+            p: 1,
+            fontSize: '14px',
+          }}
+        >
+          Menit
+        </Box>
+        <Box sx={{ p: 1 }}>{countDown.minutes}</Box>
+      </Card>
+
+      <Card>
+        <Box
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: '#fcfcfc',
+            p: 1,
+            fontSize: '14px',
+          }}
+        >
+          Detik
+        </Box>
+        <Box sx={{ p: 1 }}>{countDown.seconds}</Box>
+      </Card>
+    </Box>
   );
 }

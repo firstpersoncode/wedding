@@ -285,7 +285,7 @@ export default function GroomSection() {
               Adalah putra kedua
             </Box>
             <Box sx={{ fontSize: '14px' }} component='p'>
-              dari pasangan Bpk. Jimmy Maronie, SH. MH.<br/>dan Ibu. Nurlenny Muin
+              dari pasangan Bpk. H. Jimmy Maronie, SH. MH.<br/>dan Ibu. Hj. Nurlenny Muin
             </Box>
           </Box>
         </Box>
