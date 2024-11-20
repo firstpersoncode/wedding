@@ -22,7 +22,7 @@ export default function ClosingSection() {
         }}
       >
         <Box sx={{ textAlign: 'center' }}>
-          Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
           berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas
           kehadiran dan doa restunya kami ucapkan terima kasih.
         </Box>

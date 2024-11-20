@@ -1,8 +1,6 @@
 'use client';
 
-import Slider from 'react-slick';
 import Box from '@mui/material/Box';
-import Image from 'next/image';
 import {
   Button,
   ButtonGroup,
@@ -12,32 +10,20 @@ import {
   DialogContent,
   Divider,
   IconButton,
-  Portal,
   TextField,
 } from '@mui/material';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Stories from 'react-insta-stories';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowBack,
-  CameraAlt,
   RadioButtonChecked,
   Refresh,
   StopCircle,
 } from '@mui/icons-material';
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/dist/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { useRecordWebcam } from 'react-record-webcam';
-import CloseIcon from '@mui/icons-material/Close';
-import { BottomSheet } from 'react-spring-bottom-sheet';
-import {
-  useGetRecipient,
-  useGetRecipients,
-} from '@/services/recipient.service';
+import { useGetRecipient } from '@/services/recipient.service';
 import { useRouter } from 'next/router';
 import { useCreateStory, useGetStory } from '@/services/stories.service';
 import { useSearchParams } from 'next/navigation';
-import Head from 'next/head';
 
 export default function Recorder() {
   const [recordingCam, setRecordingCam] = useState(null);
@@ -149,17 +135,6 @@ export default function Recorder() {
 
   return (
     <>
-      <Head>
-        <title>Nindy & Nasser&apos;s Wedding Invitation</title>
-        <meta
-          name='description'
-          content='Sabtu, 7 Desember, 2024, 07:00 - 11:00 WIB, Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar. Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12210. Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.'
-        />
-        <link rel='icon' href='/favicon.ico' />
-        <meta property='image' content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`} />
-        <meta property='og:image' content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`} />
-      </Head>
-
       <Box
         sx={{
           backgroundColor: '#fcfcfc',

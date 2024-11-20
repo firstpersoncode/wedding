@@ -64,16 +64,18 @@ export const metadata = {
 export default function App({ Component, pageProps }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider theme={createTheme({
-        palette: {
-          primary: {
-            main: "#664b40"
-          }
-        }
-      })}>
-      <ComponentWrapper>
-        <Component {...pageProps} />
-      </ComponentWrapper>
+      <ThemeProvider
+        theme={createTheme({
+          palette: {
+            primary: {
+              main: '#664b40',
+            },
+          },
+        })}
+      >
+        <ComponentWrapper>
+          <Component {...pageProps} />
+        </ComponentWrapper>
       </ThemeProvider>
     </QueryClientProvider>
   );
@@ -116,6 +118,21 @@ const ComponentWrapper = ({ children }) => {
           httpEquiv='ScreenOrientation'
           content='autoRotate:disabled'
         ></meta>
+
+        <title>Nindy & Nasser&apos;s Wedding Invitation</title>
+        <meta
+          name='description'
+          content='Sabtu, 7 Desember, 2024, 07:00 - 11:00 WIB, Restaurant Kampung Kecil Senayan, Jl. Tentara Pelajar. Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12210.'
+        />
+        <link rel='icon' href='/favicon.ico' />
+        <meta
+          property='image'
+          content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`}
+        />
+        <meta
+          property='og:image'
+          content={`${process.env.NEXT_PUBLIC_APP_URI}/images/banner.jpg`}
+        />
       </Head>
 
       <Box
@@ -153,7 +170,13 @@ const ComponentWrapper = ({ children }) => {
               gap: '12px',
             }}
           >
-            <ScreenRotationIcon  sx={{ width: '30px', height: '30px',  animation: 'rotated-portrait 1s infinite alternate', }} />
+            <ScreenRotationIcon
+              sx={{
+                width: '30px',
+                height: '30px',
+                animation: 'rotated-portrait 1s infinite alternate',
+              }}
+            />
             <Box>Putar layar Anda ke mode portrait</Box>
           </Box>
         )}
