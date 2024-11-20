@@ -20,7 +20,7 @@ export default function OpeningSection() {
   const [muted, setMuted] = useState(false);
   const [isPlayed, setIsPlayed] = useState(false);
   const [visibleSound, setVisibleSound] = useState(false);
-  const [isOpening, setIsOpening] = useState(false)
+  const [isOpening, setIsOpening] = useState(false);
 
   const toggleMuted = () => {
     setMuted((v) => {
@@ -31,24 +31,23 @@ export default function OpeningSection() {
 
   const toNextSection = () => {
     window.scrollTo({ top: 0 });
-    setIsOpening(true)
+    setIsOpening(true);
     const dateSection = document.getElementById('date-section');
     const elRect = dateSection.getBoundingClientRect();
     // window.scrollTo({ top: elRect.top, behavior: 'smooth' });
     scroll.scrollTo(elRect.top, { duration: 2000, smooth: 'easeInOutQuad' }); // Scrolling to 100px from the top of the page.
     setTimeout(() => {
-      setIsOpening(false)
-    }, 2000)
-    
+      setIsOpening(false);
+    }, 2000);
   };
 
   useEffect(() => {
     return () => {
       if (audioRef.current) audioRef.current.pause();
-      setVisibleSound(false)
-      setIsPlayed(false)
-    }
-  }, [])
+      setVisibleSound(false);
+      setIsPlayed(false);
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -106,7 +105,7 @@ export default function OpeningSection() {
             });
           }
 
-          if (progress >= 1 / steps & progress < 1.5 / steps) {
+          if ((progress >= 1 / steps) & (progress < 1.5 / steps)) {
             // stickyRef.current.querySelector('.info-scroll').innerHTML =
             //   'Geser terus';
 
@@ -124,7 +123,7 @@ export default function OpeningSection() {
 
           if (progress >= 1.5 / steps) {
             setVisibleSound(true);
-            setIsPlayed(true)
+            setIsPlayed(true);
             audioRef.current.play();
           }
         },
@@ -277,7 +276,18 @@ export default function OpeningSection() {
               <Box
                 component='p'
                 sx={{
+                  fontSize: '15px',
+                  mb: 1
+                }}
+              >
+                Bapak/Ibu/Saudara/i
+              </Box>
+
+              <Box
+                component='p'
+                sx={{
                   fontSize: '20px',
+                  mb: 1
                 }}
               >
                 {_recipient}
