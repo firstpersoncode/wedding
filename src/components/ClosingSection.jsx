@@ -6,14 +6,58 @@ export default function ClosingSection() {
     <Box
       sx={{
         backgroundColor: '#fcfcfc',
-        p: 2,
         position: 'relative',
         color: '#000',
         pt: '100px',
       }}
     >
+      <Box sx={{ position: 'relative' }}>
+      <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background:
+              'linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,1))',
+          }}
+        />
+
+        <Box
+          sx={{
+            width: '100vw',
+            pb: '40vh',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          <Image
+            src='/images/bride-groom-4.jpg'
+            objectFit='cover'
+            fill
+            alt=''
+          />
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '50%',
+            zIndex: 2,
+            background:
+              'linear-gradient(0deg, rgba(255,255,255,1), rgba(255,255,255,0))',
+          }}
+        />
+      </Box>
+
       <Box
         sx={{
+          p: 2,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -22,9 +66,10 @@ export default function ClosingSection() {
         }}
       >
         <Box sx={{ textAlign: 'center' }}>
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
-          berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas
-          kehadiran dan doa restunya kami ucapkan terima kasih.
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+          Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada
+          putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima
+          kasih.
         </Box>
         <Divider sx={{ width: '40%', borderColor: '#888', mb: 5 }} />
         <Box>Kami yang berbahagia</Box>
@@ -71,7 +116,7 @@ export default function ClosingSection() {
         </Box>
       </Box>
 
-      <Box sx={{ fontSize: '14px', my: 3, textAlign: 'center' }}>
+      <Box sx={{ px: 2, fontSize: '14px', my: 3, textAlign: 'center' }}>
         Beserta
         <br />
         Keluarga Besar
@@ -79,6 +124,7 @@ export default function ClosingSection() {
 
       <Box
         sx={{
+          px: 2,
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',

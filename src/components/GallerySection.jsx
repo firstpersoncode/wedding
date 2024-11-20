@@ -73,7 +73,7 @@ export default function GallerySection() {
         <Box className='landscape'>
           <Image
             className='item left'
-            src='/images/bride-groom-4.jpg'
+            src='/images/bride-groom-6.jpg'
             objectFit='cover'
             fill
             alt=""

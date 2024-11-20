@@ -23,6 +23,7 @@ export default function GiftSectionV1() {
         sx={{
           backgroundColor: '#fcfcfc',
           position: 'relative',
+          py: "50px"
         }}
       >
         <Box

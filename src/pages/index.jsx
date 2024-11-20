@@ -82,10 +82,10 @@ export default function Home() {
           <GallerySection />
           <RevealSection />
           <DotSection />
-          <ClosingSection />
           <Gallery2Section />
-          <TestySection />
+          <ClosingSection />
           <GiftSectionV1 />
+          <TestySection />
           {/* <GiftSection /> */}
         </Suspense>
       </ReactLenis>
