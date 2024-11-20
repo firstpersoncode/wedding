@@ -97,9 +97,15 @@ export default function Recorder() {
     setRecorded(r);
   };
 
+  const search = useSearchParams();
+  const _recipient = search.get('recipient');
+
   useEffect(() => {
     if (!!currStory) {
-      back();
+      replace({
+        pathname: '/',
+        query: { recipient: _recipient, recs: 'MSUploaded' },
+      });
       return;
     }
 
@@ -115,7 +121,7 @@ export default function Recorder() {
         await clearAllRecordings();
       })();
     };
-  }, [currStory, back]);
+  }, [currStory, _recipient, replace]);
 
   useEffect(() => {
     if (totalSeconds >= 30) {
@@ -128,9 +134,6 @@ export default function Recorder() {
     }
   }, [totalSeconds, recordingId]);
 
-  const search = useSearchParams();
-  const _recipient = search.get('recipient');
-
   useEffect(() => {
     if (createStory.isSuccess) {
       setOpenDialog(false);
@@ -139,7 +142,7 @@ export default function Recorder() {
         query: { recipient: _recipient, recs: 'MSUploaded' },
       });
     }
-  }, [createStory.isSuccess, _recipient, replace]);
+  }, [createStory.isSuccess, replace]);
 
   return (
     <>
