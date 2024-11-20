@@ -48,6 +48,7 @@ Hormat Kami,
           <TextField
             label='Password'
             fullWidth
+            type="password"
             value={password}
             onChange={(e) => {
               setError('');
