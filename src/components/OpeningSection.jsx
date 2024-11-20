@@ -1,19 +1,31 @@
 import Box from '@mui/material/Box';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import { useGetRecipient } from '@/services/recipient.service';
-import { Button } from '@mui/material';
+import { Button, IconButton } from '@mui/material';
 import { animateScroll as scroll } from 'react-scroll';
+import VolumeOffIcon from '@mui/icons-material/VolumeOff';
+import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 
 export default function OpeningSection() {
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
-
+  const audioRef = useRef(null);
+  const soundRef = useRef(null);
   const { data } = useGetRecipient();
   const _recipient = data?.recipient;
+  const [muted, setMuted] = useState(false);
+  const [visibleSound, setVisibleSound] = useState(false);
+
+  const toggleMuted = () => {
+    setMuted((v) => {
+      let currValue = !v;
+      return currValue;
+    });
+  };
 
   const toNextSection = () => {
     window.scrollTo({ top: 0 });
@@ -81,8 +93,8 @@ export default function OpeningSection() {
           }
 
           if (progress >= 1.5 / steps) {
-            stickyRef.current.querySelector('.info-scroll').innerHTML =
-              'Geser terus';
+            // stickyRef.current.querySelector('.info-scroll').innerHTML =
+            //   'Geser terus';
 
             const aProgress = (progress - 1.5 / steps) / (1.5 / steps);
             const newScale = gsap.utils.interpolate(1, 20, aProgress);
@@ -94,6 +106,8 @@ export default function OpeningSection() {
             // gsap.set(stickyRef.current.querySelector('.heading'), {
             //   opacity: newOpacity,
             // });
+
+            setVisibleSound(true);
           }
         },
       });
@@ -103,189 +117,237 @@ export default function OpeningSection() {
     }
   );
 
+  useEffect(() => {
+    if (visibleSound) {
+      gsap.to(soundRef.current, {
+        opacity: 1,
+        bottom: '30px',
+        right: '30px',
+        duration: 1,
+        scale: 1,
+      });
+    }
+  }, [visibleSound]);
+
   return (
-    <Box ref={containerRef} className='section-container'>
-      <Box
-        ref={stickyRef}
-        sx={{
-          position: 'sticky',
-          height: '100vh',
-          overflow: 'hidden',
-          backgroundColor: '#000',
-        }}
-      >
+    <>
+      <Box ref={containerRef} className='section-container'>
         <Box
+          ref={stickyRef}
           sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            flexDirection: 'column',
+            position: 'sticky',
             height: '100vh',
+            overflow: 'hidden',
+            backgroundColor: '#000',
           }}
         >
           <Box
-            className='heading'
             sx={{
-              position: 'absolute',
-              top: '50px',
-              textAlign: 'center',
-              zIndex: 2,
-            }}
-          >
-            <Box
-              component='p'
-              className='reemkufi'
-              sx={{
-                fontSize: '24px',
-                mb: 2,
-                color: '#555',
-              }}
-            >
-              بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
-            </Box>
-
-            <Box
-              component='p'
-              className='reemkufi'
-              sx={{
-                fontSize: '20px',
-                color: '#555',
-              }}
-            >
-              ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
-            </Box>
-          </Box>
-
-          <Image
-            className='border'
-            style={{ filter: 'invert(1)', marginBottom: '15px' }}
-            src='/images/border-1.png'
-            width={200}
-            height={30}
-          />
-
-          <Box className='greetings' sx={{ textAlign: 'center', px: 2 }}>
-            <Box
-              component='h1'
-              className='corinthia'
-              sx={{
-                fontSize: '56px',
-                mb: 1,
-              }}
-            >
-              Wedding Invitation
-            </Box>
-
-            <Box
-              component='p'
-              sx={{
-                fontWeight: 500,
-                '& span': { color: '#666' },
-                fontSize: '18px',
-              }}
-            >
-              Nindy <span>&</span> Nasser
-            </Box>
-          </Box>
-
-          <Box
-            className='bar'
-            sx={{
-              my: 3,
-              backgroundColor: '#fcfcfc',
-              width: '50%',
-              height: '1px',
-              willChange: 'transform',
-              transform: 'scale(1)',
-              opacity: 0.3,
-              borderBottom: '1px solid #fcfcfc',
-              overflow: 'hidden',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              mb: '120px',
+              flexDirection: 'column',
+              height: '100vh',
             }}
-          />
+          >
+            <Box
+              className='heading'
+              sx={{
+                position: 'absolute',
+                top: '50px',
+                textAlign: 'center',
+                zIndex: 2,
+              }}
+            >
+              <Box
+                component='p'
+                className='reemkufi'
+                sx={{
+                  fontSize: '24px',
+                  mb: 2,
+                  color: '#555',
+                }}
+              >
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ
+              </Box>
+
+              <Box
+                component='p'
+                className='reemkufi'
+                sx={{
+                  fontSize: '20px',
+                  color: '#555',
+                }}
+              >
+                ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
+              </Box>
+            </Box>
+
+            <Image
+              className='border'
+              style={{ filter: 'invert(1)', marginBottom: '15px' }}
+              src='/images/border-1.png'
+              width={200}
+              height={30}
+            />
+
+            <Box className='greetings' sx={{ textAlign: 'center', px: 2 }}>
+              <Box
+                component='h1'
+                className='corinthia'
+                sx={{
+                  fontSize: '56px',
+                  mb: 1,
+                }}
+              >
+                Wedding Invitation
+              </Box>
+
+              <Box
+                component='p'
+                sx={{
+                  fontWeight: 500,
+                  '& span': { color: '#666' },
+                  fontSize: '18px',
+                }}
+              >
+                Nindy <span>&</span> Nasser
+              </Box>
+            </Box>
+
+            <Box
+              className='bar'
+              sx={{
+                my: 3,
+                backgroundColor: '#fcfcfc',
+                width: '50%',
+                height: '1px',
+                willChange: 'transform',
+                transform: 'scale(1)',
+                opacity: 0.3,
+                borderBottom: '1px solid #fcfcfc',
+                overflow: 'hidden',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                mb: '120px',
+              }}
+            />
+
+            <Box
+              sx={{
+                position: 'absolute',
+                transform: 'scale(1) translateY(80px)',
+                willChange: 'transform',
+                px: 2,
+                '& p': {
+                  textAlign: 'center',
+                  color: '#fcfcfc',
+                },
+              }}
+              className='intro-copy'
+            >
+              <Box
+                component='p'
+                sx={{
+                  fontSize: '15px',
+                }}
+              >
+                Yth.
+              </Box>
+
+              <Box
+                component='p'
+                sx={{
+                  fontSize: '20px',
+                }}
+              >
+                {_recipient}
+              </Box>
+
+              <Box component='p'>di tempat</Box>
+            </Box>
+          </Box>
 
           <Box
             sx={{
               position: 'absolute',
-              transform: 'scale(1) translateY(80px)',
-              willChange: 'transform',
-              px: 2,
-              '& p': {
-                textAlign: 'center',
-                color: '#fcfcfc',
-              },
+              bottom: '80px',
+              width: '100%',
+              textAlign: 'center',
+              animation: 'bounce 1s infinite alternate',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '15px',
             }}
-            className='intro-copy'
           >
-            <Box
-              component='p'
+            <Button
+              size='large'
+              onClick={() => {
+                toNextSection()
+                audioRef.current.play();
+              }}
+              variant='contained'
+              sx={{ textTransform: 'unset' }}
+            >
+              Buka Undangan
+            </Button>
+
+            {/* <Box
+              component='span'
               sx={{
-                fontSize: '15px',
+                color: '#888',
+                fontSize: '14px',
               }}
             >
-              Yth.
+              Atau
             </Box>
 
             <Box
-              component='p'
+              className='info-scroll'
+              component='span'
               sx={{
-                fontSize: '20px',
+                color: '#888',
               }}
             >
-              {_recipient}
-            </Box>
-
-            <Box component='p'>di tempat</Box>
-          </Box>
-        </Box>
-
-        <Box
-          sx={{
-            position: 'absolute',
-            bottom: '80px',
-            width: '100%',
-            textAlign: 'center',
-            animation: 'bounce 1s infinite alternate',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: '15px',
-          }}
-        >
-          <Button
-            size='large'
-            onClick={toNextSection}
-            variant='contained'
-            sx={{ textTransform: 'unset' }}
-          >
-            Buka Undangan
-          </Button>
-
-          <Box
-            component='span'
-            sx={{
-              color: '#888',
-              fontSize: '14px',
-            }}
-          >
-            Atau
-          </Box>
-
-          <Box
-            className='info-scroll'
-            component='span'
-            sx={{
-              color: '#888',
-            }}
-          >
-            Geser ke bawah
+              Geser ke bawah
+            </Box> */}
           </Box>
         </Box>
       </Box>
-    </Box>
+
+      <audio
+        muted={muted}
+        ref={audioRef}
+        id='audio'
+        src='/audios/bg.mp3'
+        autoPlay
+        playsInline
+        loop
+      />
+
+      <Box
+        ref={soundRef}
+        sx={{
+          position: 'fixed',
+          bottom: '50%',
+          right: '50%',
+          opacity: 0,
+          zIndex: 3,
+          scale: 5,
+        }}
+      >
+        <IconButton
+          sx={{ color: '#888' }}
+          onClick={() => {
+            toggleMuted();
+          }}
+        >
+          {!muted ? <VolumeUpIcon /> : <VolumeOffIcon />}
+        </IconButton>
+      </Box>
+    </>
   );
 }

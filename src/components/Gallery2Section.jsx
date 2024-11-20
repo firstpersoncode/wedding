@@ -34,7 +34,7 @@ export default function Gallery2Section() {
           // }
 
           const newScale = gsap.utils.interpolate(1.5, 1, animationProgress);
-          const newOpacity = gsap.utils.interpolate(0.3, 1, animationProgress);
+          const newOpacity = gsap.utils.interpolate(0, 1, animationProgress);
 
           gsap.set(columnsRef.current, {
             // ease: 'none',
@@ -135,7 +135,7 @@ export default function Gallery2Section() {
           transform: 'rotate(-45deg)',
           alignItems: 'center',
           willChange: 'transform, opacity',
-          opacity: 0.3,
+          opacity: 0,
           // filter: 'blur(2.5px)',
 
           '& .col-item': {

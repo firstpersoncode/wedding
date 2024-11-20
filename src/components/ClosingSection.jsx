@@ -1,4 +1,5 @@
 import { Box, Divider } from '@mui/material';
+import Image from 'next/image';
 
 export default function ClosingSection() {
   return (
@@ -32,8 +33,28 @@ export default function ClosingSection() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
+            position: 'relative',
           }}
         >
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              transform: 'scale(2)',
+              opacity: 0.05,
+            }}
+          >
+            <Image
+              src='/images/heart-border.png'
+              alt=''
+              fill
+              objectFit='cover'
+            />
+          </Box>
+
           <Box
             className='monsieur'
             sx={{ fontSize: '45px', transform: 'translateX(-50px)' }}
@@ -50,17 +71,28 @@ export default function ClosingSection() {
         </Box>
       </Box>
 
+      <Box sx={{ fontSize: '14px', my: 3, textAlign: 'center' }}>
+        Beserta
+        <br />
+        Keluarga Besar
+      </Box>
+
       <Box
-        sx={{ display: 'flex', gap: '12px', justifyContent: 'space-between' }}
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          alignItems: 'center',
+        }}
       >
-        <Box>
-          <Box sx={{ fontSize: '14px', mb: 2 }}>Keluarga Besar</Box>
+        <Box sx={{ textAlign: 'center' }}>
           <Box>Bpk. Sugiyanto.</Box>
           <Box>Ibu. Elly Nurlaili.</Box>
         </Box>
 
-        <Box>
-          <Box sx={{ fontSize: '14px', mb: 2 }}>Keluarga Besar</Box>
+        <Box sx={{ textAlign: 'center' }}>&</Box>
+
+        <Box sx={{ textAlign: 'center' }}>
           <Box>Bpk. Jimmy Maronie, SH. MH.</Box>
           <Box>Ibu. Nurlenny Muin.</Box>
         </Box>

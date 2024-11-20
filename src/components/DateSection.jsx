@@ -4,8 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import VolumeOffIcon from '@mui/icons-material/VolumeOff';
-import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import CloseIcon from '@mui/icons-material/Close';
 import { BottomSheet } from 'react-spring-bottom-sheet';
@@ -100,7 +98,7 @@ export default function DateSection() {
               {
                 scale: 1,
                 duration: 2,
-                delay: 0.1
+                delay: 0.1,
               }
             );
 
@@ -112,7 +110,7 @@ export default function DateSection() {
                 rotateZ: 360,
                 stagger: 0.5,
                 duration: 5,
-                delay: 0.2
+                delay: 0.2,
               }
             );
 
@@ -126,7 +124,7 @@ export default function DateSection() {
 
             gsap.to(dateRef.current, {
               opacity: 1,
-              pointerEvents: "auto",
+              pointerEvents: 'auto',
               bottom: '80px',
               right: '30px',
               duration: 1,
@@ -144,10 +142,10 @@ export default function DateSection() {
   return (
     <>
       <Box
-        id="date-section"
+        id='date-section'
         ref={containerRef}
         className='section-container'
-        sx={{ position: "relative" }}
+        sx={{ position: 'relative' }}
       >
         <Box
           sx={{
@@ -157,10 +155,11 @@ export default function DateSection() {
             right: 0,
             height: '50%',
             zIndex: 2,
-            background: 'linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,1))',
+            background:
+              'linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,1))',
           }}
         />
-        
+
         <Box
           ref={triggerRef}
           sx={{
@@ -368,13 +367,10 @@ export default function DateSection() {
           zIndex: 3,
           scale: 5,
           display: !Boolean(bottomSheet) ? 'block' : 'none',
-          pointerEvents: "none"
+          pointerEvents: 'none',
         }}
       >
-        <IconButton
-          sx={{ color: '#888' }}
-          onClick={() => setBottomSheet(true)}
-        >
+        <IconButton sx={{ color: '#888' }} onClick={() => setBottomSheet(true)}>
           <CalendarMonthIcon />
         </IconButton>
       </Box>
@@ -394,19 +390,51 @@ export default function DateSection() {
           sx={{
             backgroundColor: '#fcfcfc',
             color: '#000 !important',
-            // minHeight: '300px',
-            p: 2,
-            pb: 4,
+            position: 'relative',
           }}
         >
-          <Box>
-            <Box component='p'>Sabtu,</Box>
-            <Box component='p'>7 Desember, 2024.</Box>
-            <Box component='p' sx={{ mb: 2 }}>
-              07:00 - 11:00 WIB
-            </Box>
-            <Box component='p' sx={{ fontSize: '12px' }}>
-              {countDown}
+          <Box
+            sx={{
+              position: 'relative',
+              width: '100%',
+              height: '300px',
+              mb: '-30px',
+              overflow: 'hidden',
+              '& .RBhz2': { display: 'none !important' },
+            }}
+          >
+            <iframe
+              src='https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FJakarta&showPrint=0&mode=AGENDA&showNav=0&showTabs=0&hl=en&showDate=0&src=bmFzc2VyLm1hcm9uaWVAZ21haWwuY29t&color=%237986CB'
+              style={{
+                border: 'none',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                overflow: 'hidden',
+              }}
+              width='100%'
+              height='100%'
+              frameborder='0'
+              scrolling='no'
+              allowfullscreen=''
+              loading='lazy'
+              referrerpolicy='no-referrer-when-downgrade'
+            ></iframe>
+
+            <Box
+              sx={{
+                p: 2,
+                position: 'absolute',
+                top: "150px",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                backgroundColor: '#fcfcfc',
+              }}
+            >
+              <Box component='p' sx={{textAlign: "center"}}>{countDown}</Box>
             </Box>
           </Box>
         </Box>

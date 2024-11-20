@@ -33,7 +33,12 @@ export default function GiftSectionV1() {
         >
           <Box sx={{ textAlign: 'center' }}>
             <Image src='/images/border-1.png' alt='' width={200} height={30} />
-            <Box className="corinthia" sx={{ color: '#000', my: 2, fontSize: "30px" }}>Wedding Gift</Box>
+            <Box
+              className='corinthia'
+              sx={{ color: '#000', my: 2, fontSize: '30px' }}
+            >
+              Wedding Gift
+            </Box>
           </Box>
           <Box sx={{ color: '#000', mb: 4, textAlign: 'center' }}>
             Untuk keluarga dan teman-teman yang ingin mengirimkan hadiah, kami
@@ -62,15 +67,15 @@ export default function GiftSectionV1() {
                     <Image
                       src='/images/bca.jpg'
                       alt=''
-                      width={100}
-                      height={50}
+                      width={80}
+                      height={35}
                       style={{ transform: 'translate(-15px, -15px)' }}
                     />
-                    <Box sx={{ flex: 1 }}>
+                    <Box sx={{ flex: 1, maxWidth: '205px' }}>
                       <Box className='arial' sx={{ mb: 2, fontWeight: 'bold' }}>
                         Anindya Salsabila
                       </Box>
-                      <Box className='arial' sx={{ fontSize: '20px' }}>
+                      <Box className='arial' sx={{ fontSize: '18px' }}>
                         8950391881
                       </Box>
                     </Box>
@@ -98,15 +103,15 @@ export default function GiftSectionV1() {
                     <Image
                       src='/images/mandiri.png'
                       alt=''
-                      width={100}
-                      height={50}
+                      width={80}
+                      height={35}
                       style={{ transform: 'translate(-5px, -15px)' }}
                     />
-                    <Box sx={{ flex: 1 }}>
+                    <Box sx={{ flex: 1, maxWidth: '205px' }}>
                       <Box className='arial' sx={{ mb: 2, fontWeight: 'bold' }}>
                         Nasser Maronie
                       </Box>
-                      <Box className='arial' sx={{ fontSize: '20px' }}>
+                      <Box className='arial' sx={{ fontSize: '18px' }}>
                         1090017816182
                       </Box>
                     </Box>
