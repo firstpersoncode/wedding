@@ -102,9 +102,8 @@ const ComponentWrapper = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    setIsMounted(isPortrait);
-    window.scrollTo({ top: 0 });
-  }, [isPortrait]);
+    setIsMounted(true);
+  }, [true]);
 
   return (
     <>

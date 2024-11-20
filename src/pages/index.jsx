@@ -19,6 +19,8 @@ import ClosingSection from '@/components/ClosingSection';
 
 export default function Home() {
   useEffect(() => {
+    window.scrollTo({ top: 0 });
+    
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
