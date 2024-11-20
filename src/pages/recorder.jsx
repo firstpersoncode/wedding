@@ -405,15 +405,15 @@ export default function Recorder() {
             label='Pesan'
             placeholder='Ucapan Anda'
             multiline
-            minRows={3}
-            maxRows={6}
+            minRows={6}
+            maxRows={8}
             slotProps={{
-              htmlInput: { maxLength: 125 },
+              htmlInput: { maxLength: 255 },
             }}
-            helperText={`${text.length} / 125 ${
-              text.length >= 125 ? 'Melebihi jumlah maksimum' : ''
+            helperText={`${text.length} / 255 ${
+              text.length >= 255 ? 'Melebihi jumlah maksimum' : ''
             }`}
-            error={text.length >= 125}
+            error={text.length >= 255}
             value={text}
             onChange={(e) => {
               setText(e.target.value);

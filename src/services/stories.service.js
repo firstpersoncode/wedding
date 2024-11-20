@@ -10,13 +10,15 @@ const uploadVideo = async ({
   file,
   configs,
 }) => {
-  await supabaseClient.storage
-    .from('wedding-storage')
-    .upload(path, file, configs);
+  if (path) {
+    await supabaseClient.storage
+      .from('wedding-storage')
+      .upload(path, file, configs);
+  }
 
   await supabaseClient.from('stories').insert({
     owner: recipient.id,
-    url: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/wedding-storage/${path}`,
+    url: path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/wedding-storage/${path}` : null,
     text,
     duration,
   });

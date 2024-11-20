@@ -11,6 +11,7 @@ import {
   DialogTitle,
   Divider,
   IconButton,
+  TextField,
 } from '@mui/material';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -22,7 +23,11 @@ import {
 } from '@mui/icons-material';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { useGetStories, useGetStory } from '@/services/stories.service';
+import {
+  useCreateStory,
+  useGetStories,
+  useGetStory,
+} from '@/services/stories.service';
 import { useRouter } from 'next/router';
 import { useSearchParams } from 'next/navigation';
 import { useGetRecipient } from '@/services/recipient.service';
@@ -32,9 +37,12 @@ export default function TestySection() {
   const { data: _stories = [] } = useGetStories();
   const [renderSlider, setRenderSlider] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
+  const [openDialogSuccess, setOpenDialogSuccess] = useState(false);
+  const [text, setText] = useState('');
 
   const { data: _recipient, isLoading, isFetched } = useGetRecipient();
   const { data: currStory } = useGetStory(_recipient);
+  const createStory = useCreateStory(_recipient);
 
   const stories = useMemo(() => {
     return [..._stories].map((story) => {
@@ -108,9 +116,15 @@ export default function TestySection() {
 
   useEffect(() => {
     if (status === 'MSUploaded' && isReady) {
-      setOpenDialog(true);
+      setOpenDialogSuccess(true);
     }
   }, [status, isReady]);
+
+  useEffect(() => {
+    if (createStory.isSuccess) {
+      setOpenDialog(false);
+    }
+  }, [createStory.isSuccess]);
 
   return (
     <>
@@ -229,13 +243,9 @@ export default function TestySection() {
             <Button
               variant='contained'
               onClick={() => {
-                router.push({
-                  pathname: '/recorder',
-                  query: { recipient },
-                });
+                setOpenDialog(true);
               }}
               sx={{ textTransform: 'unset' }}
-              startIcon={<Videocam />}
             >
               Kirim Ucapan
             </Button>
@@ -249,6 +259,66 @@ export default function TestySection() {
         open={openDialog}
         onClose={() => setOpenDialog(false)}
       >
+        <DialogTitle>Kirim ucapan Anda</DialogTitle>
+        <DialogContent>
+          <TextField
+            fullWidth
+            label='Pesan'
+            placeholder='Ucapan Anda'
+            multiline
+            minRows={6}
+            maxRows={8}
+            slotProps={{
+              htmlInput: { maxLength: 255 },
+            }}
+            helperText={`${text.length} / 255 ${
+              text.length >= 255 ? 'Melebihi jumlah maksimum' : ''
+            }`}
+            error={text.length >= 255}
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+            }}
+          />
+          <Button
+            disabled={!text}
+            size='large'
+            variant='contained'
+            fullWidth
+            sx={{ my: 2, textTransform: 'unset' }}
+            onClick={() => {
+              createStory.mutate({
+                duration: 0,
+                text,
+              });
+            }}
+          >
+            Kirim
+          </Button>
+          <Divider sx={{ mb: 2 }}>Atau</Divider>
+          <Button
+            onClick={() => {
+              router.push({
+                pathname: '/recorder',
+                query: { recipient },
+              });
+            }}
+            variant='outlined'
+            fullWidth
+            sx={{ textTransform: 'unset' }}
+            startIcon={<Videocam />}
+          >
+            Rekam Ucapan
+          </Button>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        maxWidth='xl'
+        fullWidth
+        open={openDialogSuccess}
+        onClose={() => setOpenDialogSuccess(false)}
+      >
         <DialogTitle>Terima kasih atas ucapan Anda</DialogTitle>
         <DialogContent>
           Klik tombol di bawah untuk melihat ucapan Anda.
@@ -259,7 +329,7 @@ export default function TestySection() {
               const el = document.getElementById('testy-section');
               const elRect = el.getBoundingClientRect();
               window.scrollTo({ top: elRect.top + 850, behavior: 'smooth' });
-              setOpenDialog(false);
+              setOpenDialogSuccess(false);
             }}
             variant='contained'
             sx={{ textTransform: 'unset' }}
@@ -269,7 +339,7 @@ export default function TestySection() {
 
           <Button
             onClick={() => {
-              setOpenDialog(false);
+              setOpenDialogSuccess(false);
             }}
             variant='text'
             sx={{ textTransform: 'unset' }}
@@ -278,6 +348,31 @@ export default function TestySection() {
           </Button>
         </DialogActions>
       </Dialog>
+
+      {createStory.isPending && (
+        <Box
+          sx={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 10000,
+            backgroundColor: 'rgba(255,255,255,0.5)',
+            backdropFilter: 'blur(5px)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: 'column',
+            gap: '12px',
+          }}
+        >
+          <CircularProgress />
+          <Box sx={{ color: '#000', textAlign: 'center' }}>
+            Mengirimkan Ucapan ...
+          </Box>
+        </Box>
+      )}
     </>
   );
 }
@@ -306,11 +401,10 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
     return () => {
       if (videoRef.current) {
         videoRef.current.removeEventListener('waiting', onWaiting);
-      videoRef.current.removeEventListener('play', onPlay);
-      videoRef.current.removeEventListener('playing', onPlay);
+        videoRef.current.removeEventListener('play', onPlay);
+        videoRef.current.removeEventListener('playing', onPlay);
       }
-
-    }
+    };
   }, []);
 
   useEffect(() => {
@@ -345,136 +439,164 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
           // p: 2,
         }}
       >
-        <Box
-          onClick={(e) => {
-            e.stopPropagation();
-            setPlay((v) => !v);
-          }}
-          ref={videoRef}
-          component='video'
-          playsInline
-          muted={muted}
-          onEnded={() => {
-            setPlay(false);
-          }}
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            // opacity: isBuffering ? 0.5 : 1,
-          }}
-          src={story.url}
-          type={`video/${story.url.split('.').pop()}`}
-        />
-
-        {play && isBuffering && (
-          <Box
-            sx={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              backgroundColor: 'rgba(255,255,255,0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              pointerEvents: 'none',
-            }}
-          >
-            <CircularProgress />
-          </Box>
-        )}
-
-        <Box
-          sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            p: 1,
-            pb: 2,
-            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
-
-            minHeight: '20%',
-
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'flex-start',
-            flexDirection: 'column',
-          }}
-        >
-          <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
-            {story.owner}
-          </Box>
-          <Divider sx={{ width: '50px', borderColor: '#fcfcfc', my: 1 }} />
-          <Box component='p' sx={{ color: '#fcfcfc' }}>
-            {story.text}
-          </Box>
-        </Box>
-
-        <Box
-          sx={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            p: 1,
-            pb: 2,
-            background: 'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
-            minHeight: '20%',
-
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'flex-end',
-          }}
-        >
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'flex-end',
-              mb: -1,
-            }}
-          >
-            <IconButton
+        {story.url ? (
+          <>
+            <Box
               onClick={(e) => {
                 e.stopPropagation();
                 setPlay((v) => !v);
               }}
-            >
-              {play ? (
-                <Pause
-                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
-                />
-              ) : (
-                <PlayArrowRounded
-                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
-                />
-              )}
-            </IconButton>
+              ref={videoRef}
+              component='video'
+              playsInline
+              muted={muted}
+              onEnded={() => {
+                setPlay(false);
+              }}
+              sx={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                // opacity: isBuffering ? 0.5 : 1,
+              }}
+              src={story.url}
+              type={`video/${story.url.split('.').pop()}`}
+            />
 
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                setMuted((v) => !v);
+            {play && isBuffering && (
+              <Box
+                sx={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: 'rgba(255,255,255,0.5)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  pointerEvents: 'none',
+                }}
+              >
+                <CircularProgress />
+              </Box>
+            )}
+
+            <Box
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                p: 1,
+                pb: 2,
+                background:
+                  'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
+
+                minHeight: '20%',
+
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'flex-start',
+                flexDirection: 'column',
               }}
             >
-              {muted ? (
-                <VolumeOff
-                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
-                />
-              ) : (
-                <VolumeUp
-                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
-                />
-              )}
-            </IconButton>
-          </Box>
-        </Box>
+              <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
+                {story.owner}
+              </Box>
+              <Divider sx={{ width: '50px', borderColor: '#fcfcfc', my: 1 }} />
+              <Box component='p' sx={{ color: '#fcfcfc' }}>
+                {story.text}
+              </Box>
+            </Box>
+
+            <Box
+              sx={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                p: 1,
+                pb: 2,
+                background:
+                  'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+                minHeight: '20%',
+
+                display: 'flex',
+                alignItems: 'flex-end',
+                justifyContent: 'flex-end',
+              }}
+            >
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  mb: -1,
+                }}
+              >
+                <IconButton
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPlay((v) => !v);
+                  }}
+                >
+                  {play ? (
+                    <Pause
+                      sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                    />
+                  ) : (
+                    <PlayArrowRounded
+                      sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                    />
+                  )}
+                </IconButton>
+
+                <IconButton
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMuted((v) => !v);
+                  }}
+                >
+                  {muted ? (
+                    <VolumeOff
+                      sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                    />
+                  ) : (
+                    <VolumeUp
+                      sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                    />
+                  )}
+                </IconButton>
+              </Box>
+            </Box>
+          </>
+        ) : (
+          <Box
+              sx={{
+                position: 'relative',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                // flexWrap: "wrap",
+                height: '100%',
+                width: '100%',
+                flexDirection: 'column',
+                overflowWrap: 'anywhere',
+                textAlign: "center",
+                backgroundColor: "#f5dbd0"
+              }}
+            >
+              <Box component='p' sx={{ px: 2 }}>
+                {story.text}
+              </Box>
+              <Divider sx={{ my: 1, borderColor: '#000', width: '50px' }} />
+              <Box sx={{ px: 2 }}>{story.owner}</Box>
+            </Box>
+        )}
 
         <Box
           sx={{
