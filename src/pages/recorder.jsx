@@ -88,15 +88,6 @@ export default function Recorder() {
   const _recipient = search.get('recipient');
 
   useEffect(() => {
-    if (!!currStory) {
-      // replace({
-      //   pathname: '/',
-      //   query: { recipient: _recipient, recs: 'MSUploaded' },
-      // });
-      window.location.href = `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`;
-      return;
-    }
-
     (async () => {
       const recording = await createRecording();
       setRecordingCam(recording);
@@ -109,6 +100,17 @@ export default function Recorder() {
         await clearAllRecordings();
       })();
     };
+  }, []);
+
+  useEffect(() => {
+    if (!!currStory) {
+      // replace({
+      //   pathname: '/',
+      //   query: { recipient: _recipient, recs: 'MSUploaded' },
+      // });
+      window.location.href = `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`;
+      return;
+    }
   }, [currStory, _recipient]);
 
   useEffect(() => {
@@ -132,6 +134,8 @@ export default function Recorder() {
       window.location.href = `${process.env.NEXT_PUBLIC_APP_URI}?recipient=${_recipient}&recs=MSUploaded`;
     }
   }, [createStory.isSuccess, _recipient]);
+
+  console.log(recordingCam?.status, activeRecordings);
 
   return (
     <>
@@ -176,6 +180,74 @@ export default function Recorder() {
           </Box>
         </Box>
 
+        {/* {recordingCam?.status && recordingCam.status !== 'INITIAL' && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              bottom: 0,
+              right: 0,
+              width: '100%',
+              height: '100vh',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexDirection: 'center',
+            }}
+          >
+            {activeRecordings.map((recording) => (
+              <Box
+                key={recording.id}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  flexDirection: 'center',
+                  width: '100%',
+                  height: '100%',
+                  position: 'relative',
+                }}
+              >
+                <Box
+                  component='video'
+                  sx={{
+                    position: 'absolute',
+                    objectFit: 'cover',
+                    width: '100%',
+                    height: '100%',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                  }}
+                  ref={recording.webcamRef}
+                  autoPlay
+                  muted
+                  playsInline
+                />
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    objectFit: 'cover',
+                    width: '100%',
+                    height: '100%',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                  }}
+                  component='video'
+                  ref={recording.previewRef}
+                  autoPlay
+                  loop
+                  playsInline
+                />
+              </Box>
+            ))}
+          </Box>
+        )} */}
+
         <Box
           sx={{
             position: 'absolute',
@@ -189,14 +261,10 @@ export default function Recorder() {
             justifyContent: 'center',
             alignItems: 'center',
             flexDirection: 'center',
-            opacity:
+            zIndex:
               !recordingCam?.status || recordingCam.status === 'INITIAL'
-                ? 0
+                ? -1
                 : 1,
-            pointerEvents:
-              !recordingCam?.status || recordingCam.status === 'INITIAL'
-                ? 'none'
-                : 'auto',
           }}
         >
           {activeRecordings.map((recording) => (
@@ -277,7 +345,10 @@ export default function Recorder() {
               Jika dialog izin kamera tidak muncul atau Anda sebelumnya telah
               menolak izin, ikuti langkah-langkah berikut:
             </p>
-            <h4>1. Pastikan Anda mengakses halaman ini melalui browser HP Anda, dan bukan dari aplikasi Instagram, dll.</h4>
+            <h4>
+              1. Pastikan Anda mengakses halaman ini melalui browser HP Anda,
+              dan bukan dari aplikasi Instagram, dll.
+            </h4>
             <h4>2. Muat Ulang Halaman Web</h4>
             <ul>
               <li>
