@@ -36,6 +36,7 @@ Hormat Kami,
         flexDirection: 'column',
         gap: '12px',
         p: 2,
+        minHeight: "100vh"
       }}
     >
       <TextField
@@ -55,7 +56,7 @@ Hormat Kami,
         }}
       />
 
-      <Button fullWidth onClick={generateText}>
+      <Button variant='contained' fullWidth onClick={generateText}>
         Generate
       </Button>
     </Box>
