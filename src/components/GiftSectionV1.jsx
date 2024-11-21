@@ -23,7 +23,7 @@ export default function GiftSectionV1() {
         sx={{
           backgroundColor: '#fcfcfc',
           position: 'relative',
-          py: "50px"
+          py: '50px',
         }}
       >
         <Box
@@ -65,19 +65,30 @@ export default function GiftSectionV1() {
                       gap: '12px',
                     }}
                   >
-                    <Image
-                      src='/images/bca.jpg'
-                      alt=''
-                      width={80}
-                      height={35}
-                      style={{ transform: 'translate(-15px, -15px)' }}
-                    />
-                    <Box sx={{ flex: 1, maxWidth: '205px' }}>
-                      <Box className='arial' sx={{ mb: 2, fontWeight: 'bold' }}>
-                        Anindya Salsabila
-                      </Box>
-                      <Box className='arial' sx={{ fontSize: '18px' }}>
-                        8950391881
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        flex: 1,
+                      }}
+                    >
+                      <Image
+                        src='/images/bca.jpg'
+                        alt=''
+                        width={80}
+                        height={35}
+                        style={{ transform: 'translate(-15px, -15px)' }}
+                      />
+                      <Box>
+                        <Box
+                          className='arial'
+                          sx={{ mb: 2, fontWeight: 'bold' }}
+                        >
+                          Anindya Salsabila
+                        </Box>
+                        <Box className='arial' sx={{ fontSize: '18px' }}>
+                          8950391881
+                        </Box>
                       </Box>
                     </Box>
                     <IconButton>
@@ -101,19 +112,26 @@ export default function GiftSectionV1() {
                       gap: '12px',
                     }}
                   >
-                    <Image
-                      src='/images/mandiri.png'
-                      alt=''
-                      width={80}
-                      height={35}
-                      style={{ transform: 'translate(-5px, -15px)' }}
-                    />
-                    <Box sx={{ flex: 1, maxWidth: '205px' }}>
-                      <Box className='arial' sx={{ mb: 2, fontWeight: 'bold' }}>
-                        Nasser Maronie
-                      </Box>
-                      <Box className='arial' sx={{ fontSize: '18px' }}>
-                        1090017816182
+                    <Box
+                      sx={{ display: 'flex', alignItems: 'center', flex: 1 }}
+                    >
+                      <Image
+                        src='/images/mandiri.png'
+                        alt=''
+                        width={80}
+                        height={35}
+                        style={{ transform: 'translate(-5px, -15px)' }}
+                      />
+                      <Box>
+                        <Box
+                          className='arial'
+                          sx={{ mb: 2, fontWeight: 'bold' }}
+                        >
+                          Nasser Maronie
+                        </Box>
+                        <Box className='arial' sx={{ fontSize: '18px' }}>
+                          1090017816182
+                        </Box>
                       </Box>
                     </Box>
                     <IconButton>
