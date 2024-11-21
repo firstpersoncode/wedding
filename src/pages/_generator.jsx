@@ -36,7 +36,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi Kami apabila _Bapak/Ibu/Saudara/
 Terima kasih banyak atas perhatiannya.
 
 Hormat Kami,
-> Keluarga besar Nindy & Nasser`;
+> Keluarga besar Anindya Salsabila & Nasser Maronie, S.Si.`;
 
     setText(res);
   }
