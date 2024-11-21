@@ -37,7 +37,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi Kami apabila _Bapak/Ibu/Saudara/
 Terima kasih banyak atas perhatiannya.
 
 Hormat Kami,
-> Keluarga besar Anindya Salsabila & Nasser Maronie, S.Si.`;
+> Keluarga besar Anindya Salsabila & Nasser Maronie, S. Si.`;
 
     const resPlain = `Assalamualaikum Wr. Wb.
 
@@ -55,7 +55,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi Kami apabila Bapak/Ibu/Saudara/i
 Terima kasih banyak atas perhatiannya.
 
 Hormat Kami,
-Keluarga besar Anindya Salsabila & Nasser Maronie, S.Si.`;
+Keluarga besar Anindya Salsabila & Nasser Maronie, S. Si.`;
 
     setText(res);
     setPlainText(resPlain);
