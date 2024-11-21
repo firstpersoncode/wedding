@@ -13,6 +13,7 @@ import { useState } from 'react';
 export default function Generator() {
   const [recipient, setRecipient] = useState('');
   const [text, setText] = useState('');
+  const [plainText, setPlainText] = useState('');
   const [isCopied, setIsCopied] = useState(false);
   const [eligible, setEligible] = useState(false);
   const [password, setPassword] = useState('');
@@ -38,7 +39,26 @@ Terima kasih banyak atas perhatiannya.
 Hormat Kami,
 > Keluarga besar Anindya Salsabila & Nasser Maronie, S.Si.`;
 
+    const resPlain = `Assalamualaikum Wr. Wb.
+
+Yth. Bapak/Ibu/Saudara/i ${recipient}
+
+Tanpa mengurangi rasa hormat, perkenankan Kami mengundang Anda untuk menghadiri acara pernikahan putra-putri Kami.
+  
+Berikut link undangan Kami, untuk info lengkap dari acara bisa kunjungi : 
+${baseUrl}?recipient=${encodeURIComponent(recipient)}
+  
+Merupakan suatu kehormatan dan kebahagiaan bagi Kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri Kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.
+  
+*Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.*
+
+Terima kasih banyak atas perhatiannya.
+
+Hormat Kami,
+Keluarga besar Anindya Salsabila & Nasser Maronie, S.Si.`;
+
     setText(res);
+    setPlainText(resPlain);
   }
 
   return (
@@ -48,7 +68,7 @@ Hormat Kami,
           <TextField
             label='Password'
             fullWidth
-            type="password"
+            type='password'
             value={password}
             onChange={(e) => {
               setError('');
@@ -105,6 +125,22 @@ Hormat Kami,
             onFocus={() => {
               if (text) {
                 navigator.clipboard.writeText(text);
+                setIsCopied(true);
+              }
+            }}
+          />
+
+          <TextField
+            label='Text Undangan'
+            fullWidth
+            multiline
+            minRows={6}
+            value={plainText}
+            disabled={!plainText}
+            // onChange={(e) => setText(e.target.value)}
+            onFocus={() => {
+              if (plainText) {
+                navigator.clipboard.writeText(plainText);
                 setIsCopied(true);
               }
             }}
