@@ -406,7 +406,7 @@ export default function DateSection() {
             }}
           >
             <iframe
-              src='https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FJakarta&mode=AGENDA&hl=id&src=bmFzc2VyLm1hcm9uaWVAZ21haWwuY29t&color=%237986CB'
+              src='https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FJakarta&mode=MONTH&hl=id&src=bmFzc2VyLm1hcm9uaWVAZ21haWwuY29t&color=%237986CB'
               style={{
                 border: 'none',
                 position: 'absolute',
