@@ -15,6 +15,8 @@ import {
 } from '@mui/material';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  KeyboardVoice,
+  Mic,
   Pause,
   PlayArrowRounded,
   Videocam,
@@ -291,25 +293,41 @@ export default function TestySection() {
             onClick={() => {
               createStory.mutate({
                 text,
+                type: "text"
               });
             }}
           >
             Kirim
           </Button>
           <Divider sx={{ mb: 2 }}>Atau</Divider>
+          
           <Button
             onClick={() => {
               router.push({
-                pathname: '/recorder',
+                pathname: '/recorder/audio',
                 query: { recipient },
               });
             }}
             variant='outlined'
             fullWidth
-            sx={{ textTransform: 'unset' }}
+            sx={{ textTransform: 'unset', mb: 2 }}
+            startIcon={<Mic />}
+          >
+            Voice Note
+          </Button>
+          <Button
+            onClick={() => {
+              router.push({
+                pathname: '/recorder/video',
+                query: { recipient },
+              });
+            }}
+            variant='outlined'
+            fullWidth
+            sx={{ textTransform: 'unset', mb: 2 }}
             startIcon={<Videocam />}
           >
-            Rekam Ucapan
+            Video Pendek
           </Button>
         </DialogContent>
       </Dialog>
@@ -329,7 +347,7 @@ export default function TestySection() {
             onClick={() => {
               const el = document.getElementById('testy-section');
               const elRect = el.getBoundingClientRect();
-              window.scrollTo({ top: elRect.top + 850, behavior: 'smooth' });
+              window.scrollTo({ top: elRect.top + 850 });
               setOpenDialogSuccess(false);
             }}
             variant='contained'

@@ -2,14 +2,7 @@ import supabaseClient from '@/libs/supabaseClient.browser';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-const uploadVideo = async ({
-  recipient,
-  duration,
-  text,
-  path,
-  file,
-  configs,
-}) => {
+const uploadStory = async ({ recipient, text, path, file, configs, type }) => {
   if (path) {
     await supabaseClient.storage
       .from('wedding-storage')
@@ -18,9 +11,11 @@ const uploadVideo = async ({
 
   await supabaseClient.from('stories').insert({
     owner: recipient.id,
-    url: path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/wedding-storage/${path}` : null,
+    url: path
+      ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/wedding-storage/${path}`
+      : null,
     text,
-    duration,
+    type,
   });
 };
 
@@ -61,8 +56,8 @@ export const useCreateStory = (recipient) => {
       queryClient.invalidateQueries({ queryKey: ['stories'] });
       queryClient.invalidateQueries({ queryKey: ['story', recipient.id] });
     },
-    mutationFn: async ({ duration, text, path, file, configs }) =>
-      uploadVideo({ recipient, duration, text, path, file, configs }),
+    mutationFn: async ({ text, path, file, configs, type }) =>
+      uploadStory({ recipient, text, path, file, configs, type }),
   });
 };
 

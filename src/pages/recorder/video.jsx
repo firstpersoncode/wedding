@@ -135,19 +135,12 @@ export default function Recorder() {
     }
   }, [createStory.isSuccess, _recipient]);
 
-  console.log(recordingCam?.status, activeRecordings);
-
   return (
     <>
       <Box
         sx={{
           backgroundColor: '#fcfcfc',
           minHeight: '100vh',
-          // position: 'relative',
-          // display: 'flex',
-          // flexDirection: 'column',
-          // justifyContent: 'center',
-          // alignItems: 'center',
         }}
       >
         <Box
@@ -179,74 +172,6 @@ export default function Recorder() {
             </Box>
           </Box>
         </Box>
-
-        {/* {recordingCam?.status && recordingCam.status !== 'INITIAL' && (
-          <Box
-            sx={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              bottom: 0,
-              right: 0,
-              width: '100%',
-              height: '100vh',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              flexDirection: 'center',
-            }}
-          >
-            {activeRecordings.map((recording) => (
-              <Box
-                key={recording.id}
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  flexDirection: 'center',
-                  width: '100%',
-                  height: '100%',
-                  position: 'relative',
-                }}
-              >
-                <Box
-                  component='video'
-                  sx={{
-                    position: 'absolute',
-                    objectFit: 'cover',
-                    width: '100%',
-                    height: '100%',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                  }}
-                  ref={recording.webcamRef}
-                  autoPlay
-                  muted
-                  playsInline
-                />
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    objectFit: 'cover',
-                    width: '100%',
-                    height: '100%',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                  }}
-                  component='video'
-                  ref={recording.previewRef}
-                  autoPlay
-                  loop
-                  playsInline
-                />
-              </Box>
-            ))}
-          </Box>
-        )} */}
 
         <Box
           sx={{
@@ -460,6 +385,7 @@ export default function Recorder() {
                     Hapus
                   </Button>
                   <Button
+                    color='info'
                     onClick={() => {
                       setOpenDialog(true);
                     }}
@@ -517,6 +443,7 @@ export default function Recorder() {
                 configs: {
                   contentType: recorded.mimeType,
                 },
+                type: "video"
               });
             }}
           >
