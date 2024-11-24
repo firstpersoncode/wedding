@@ -8,18 +8,26 @@ import {
   CircularProgress,
   IconButton,
 } from '@mui/material';
-import AudioReactRecorder, { RecordState } from 'audio-react-recorder';
+
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
+import { useAudioRecorder } from 'react-audio-voice-recorder';
+import { LiveAudioVisualizer } from 'react-audio-visualize';
 
 export default function Recorder() {
-  const [recordState, setRecordState] = useState(null);
   const [audioData, setAudioData] = useState(null);
-  const [recording, setRecording] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [totalSeconds, setTotalSeconds] = useState(0);
   const intervalRef = useRef(null);
+
+  const {
+    startRecording,
+    stopRecording,
+    recordingBlob,
+    isRecording,
+    mediaRecorder,
+  } = useAudioRecorder();
 
   const { back } = useRouter();
 
@@ -43,18 +51,11 @@ export default function Recorder() {
 
   const onStart = () => {
     startCountDown();
-    setRecording(true);
-    setRecordState(RecordState.START);
+    startRecording();
   };
   const onStop = () => {
     stopCountDown();
-    setRecording(false);
-    setRecordState(RecordState.STOP);
-  };
-
-  const onComplete = (data) => {
-    setRecording(false);
-    setAudioData(data);
+    stopRecording();
   };
 
   useEffect(() => {
@@ -87,11 +88,28 @@ export default function Recorder() {
     if (totalSeconds >= 30) {
       (async () => {
         stopCountDown();
-        setRecording(false);
-        setRecordState(RecordState.STOP);
       })();
     }
   }, [totalSeconds]);
+
+  useEffect(() => {
+    if (isRecording) {
+      startCountDown();
+    } else {
+      stopCountDown();
+    }
+  }, [isRecording]);
+
+  useEffect(() => {
+    if (!isRecording && recordingBlob) {
+      setAudioData({
+        blob: recordingBlob,
+        url: URL.createObjectURL(recordingBlob),
+      });
+    }
+  }, [isRecording, recordingBlob]);
+
+  console.log(mediaRecorder);
 
   return (
     <>
@@ -143,13 +161,14 @@ export default function Recorder() {
             position: 'relative',
           }}
         >
-          {isReady && (
-            <AudioReactRecorder
-              backgroundColor='#fcfcfc'
-              state={recordState}
-              onStop={onComplete}
+          {isRecording && mediaRecorder && (
+            <LiveAudioVisualizer
+              mediaRecorder={mediaRecorder}
+              width={250}
+              height={75}
             />
           )}
+
           {audioData && (
             <Box
               sx={{
@@ -193,9 +212,9 @@ export default function Recorder() {
 
             <IconButton
               sx={{ borderRadius: '50%', border: '1px solid #888' }}
-              onClick={recording ? onStop : onStart}
+              onClick={isRecording ? onStop : onStart}
             >
-              {recording ? (
+              {isRecording ? (
                 <StopCircle sx={{ width: '35px', height: '35px' }} />
               ) : (
                 <Mic sx={{ width: '35px', height: '35px' }} />
@@ -230,9 +249,8 @@ export default function Recorder() {
               <Button
                 color='info'
                 onClick={() => {
-                  const contentType = audioData.type;
                   const formData = new FormData();
-                  const path = `${Date.now()}.${contentType.split('/')[1]}`;
+                  const path = `${Date.now()}.webm`;
 
                   formData.append('file', audioData.blob, path);
 
@@ -240,7 +258,7 @@ export default function Recorder() {
                     path,
                     file: formData,
                     configs: {
-                      contentType,
+                      contentType: 'audio/webm;codecs=opus',
                     },
                     type: 'audio',
                   });
