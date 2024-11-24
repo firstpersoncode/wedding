@@ -75,19 +75,28 @@ export default function GiftSectionV1() {
                       <Image
                         src='/images/bca.jpg'
                         alt=''
-                        width={80}
-                        height={35}
-                        style={{ transform: 'translate(-15px, -15px)' }}
+                        width={65}
+                        height={30}
+                        // style={{ transform: 'translate(-15px, -15px)' }}
                       />
-                      <Box>
-                        <Box
-                          className='arial'
-                          sx={{ mb: 2, fontWeight: 'bold' }}
-                        >
-                          Anindya Salsabila
-                        </Box>
-                        <Box className='arial' sx={{ fontSize: '18px' }}>
-                          8950391881
+                      <Box
+                        sx={{
+                          flex: 1,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Box>
+                          <Box
+                            className='arial'
+                            sx={{ mb: 2, fontWeight: 'bold' }}
+                          >
+                            Anindya Salsabila
+                          </Box>
+                          <Box className='arial' sx={{ fontSize: '18px' }}>
+                            8950391881
+                          </Box>
                         </Box>
                       </Box>
                     </Box>
@@ -120,17 +129,26 @@ export default function GiftSectionV1() {
                         alt=''
                         width={80}
                         height={35}
-                        style={{ transform: 'translate(-5px, -15px)' }}
+                        // style={{ transform: 'translate(-5px, -15px)' }}
                       />
-                      <Box>
-                        <Box
-                          className='arial'
-                          sx={{ mb: 2, fontWeight: 'bold' }}
-                        >
-                          Nasser Maronie
-                        </Box>
-                        <Box className='arial' sx={{ fontSize: '18px' }}>
-                          1090017816182
+                      <Box
+                        sx={{
+                          flex: 1,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Box>
+                          <Box
+                            className='arial'
+                            sx={{ mb: 2, fontWeight: 'bold' }}
+                          >
+                            Nasser Maronie
+                          </Box>
+                          <Box className='arial' sx={{ fontSize: '18px' }}>
+                            1090017816182
+                          </Box>
                         </Box>
                       </Box>
                     </Box>

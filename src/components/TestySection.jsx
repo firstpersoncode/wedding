@@ -13,7 +13,7 @@ import {
   IconButton,
   TextField,
 } from '@mui/material';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Pause,
   PlayArrowRounded,
@@ -31,6 +31,7 @@ import {
 import { useRouter } from 'next/router';
 import { useSearchParams } from 'next/navigation';
 import { useGetRecipient } from '@/services/recipient.service';
+import { AudioVisualizer } from 'react-audio-visualize';
 
 export default function TestySection() {
   const [isMounted, setIsMounted] = useState(false);
@@ -49,9 +50,9 @@ export default function TestySection() {
       let normalize = {};
       normalize.id = story.id;
       normalize.owner = story.owner?.recipient ?? '';
-      normalize.duration = story.duration * 1000;
       normalize.url = story.url;
       normalize.text = story.text;
+      normalize.type = story.type;
 
       return normalize;
     });
@@ -223,7 +224,6 @@ export default function TestySection() {
             gap: '12px',
           }}
         >
-          {/* <Image src='/images/border-0.png' alt='' width={200} height={30} /> */}
           {currStory ? (
             <>
               {stories.length > 1 && (
@@ -290,7 +290,6 @@ export default function TestySection() {
             sx={{ my: 2, textTransform: 'unset' }}
             onClick={() => {
               createStory.mutate({
-                duration: 0,
                 text,
               });
             }}
@@ -380,6 +379,37 @@ export default function TestySection() {
 }
 
 const Story = ({ active, story, onPrevStory, onNextStory }) => {
+  if (story.type === 'video')
+    return (
+      <StoryVideo
+        active={active}
+        onNextStory={onNextStory}
+        onPrevStory={onPrevStory}
+        story={story}
+      />
+    );
+
+  if (story.type === 'audio')
+    return (
+      <StoryAudio
+        active={active}
+        onNextStory={onNextStory}
+        onPrevStory={onPrevStory}
+        story={story}
+      />
+    );
+
+  return (
+    <StoryText
+      active={active}
+      onNextStory={onNextStory}
+      onPrevStory={onPrevStory}
+      story={story}
+    />
+  );
+};
+
+const StoryVideo = ({ active, story, onPrevStory, onNextStory }) => {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(false);
   const [play, setPlay] = useState(false);
@@ -441,164 +471,476 @@ const Story = ({ active, story, onPrevStory, onNextStory }) => {
           // p: 2,
         }}
       >
-        {story.url ? (
-          <>
-            <Box
+        <Box
+          onClick={(e) => {
+            e.stopPropagation();
+            setPlay((v) => !v);
+          }}
+          ref={videoRef}
+          component='video'
+          playsInline
+          muted={muted}
+          onEnded={() => {
+            setPlay(false);
+          }}
+          sx={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            // opacity: isBuffering ? 0.5 : 1,
+          }}
+          src={story.url}
+          type={`video/${story.url.split('.').pop()}`}
+        />
+
+        {play && isBuffering && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(255,255,255,0.5)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        )}
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            p: 1,
+            pb: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
+
+            minHeight: '20%',
+
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+            flexDirection: 'column',
+          }}
+        >
+          <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
+            {story.owner}
+          </Box>
+          <Divider sx={{ width: '50px', borderColor: '#fcfcfc', my: 1 }} />
+          <Box component='p' sx={{ color: '#fcfcfc' }}>
+            {story.text}
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            p: 1,
+            pb: 2,
+            background: 'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+            minHeight: '20%',
+
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              mb: -1,
+            }}
+          >
+            <IconButton
               onClick={(e) => {
                 e.stopPropagation();
                 setPlay((v) => !v);
               }}
-              ref={videoRef}
-              component='video'
-              playsInline
-              muted={muted}
-              onEnded={() => {
-                setPlay(false);
-              }}
-              sx={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                // opacity: isBuffering ? 0.5 : 1,
-              }}
-              src={story.url}
-              type={`video/${story.url.split('.').pop()}`}
-            />
+            >
+              {play ? (
+                <Pause
+                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                />
+              ) : (
+                <PlayArrowRounded
+                  sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
+                />
+              )}
+            </IconButton>
 
-            {play && isBuffering && (
-              <Box
-                sx={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  backgroundColor: 'rgba(255,255,255,0.5)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  pointerEvents: 'none',
-                }}
-              >
-                <CircularProgress />
-              </Box>
-            )}
-
-            <Box
-              sx={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                p: 1,
-                pb: 2,
-                background:
-                  'linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0,0.6))',
-
-                minHeight: '20%',
-
-                display: 'flex',
-                alignItems: 'flex-start',
-                justifyContent: 'flex-start',
-                flexDirection: 'column',
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                setMuted((v) => !v);
               }}
             >
-              <Box component='p' sx={{ color: '#fcfcfc', fontSize: '18px' }}>
-                {story.owner}
-              </Box>
-              <Divider sx={{ width: '50px', borderColor: '#fcfcfc', my: 1 }} />
-              <Box component='p' sx={{ color: '#fcfcfc' }}>
-                {story.text}
-              </Box>
-            </Box>
+              {muted ? (
+                <VolumeOff
+                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                />
+              ) : (
+                <VolumeUp
+                  sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
+                />
+              )}
+            </IconButton>
+          </Box>
+        </Box>
 
-            <Box
-              sx={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                p: 1,
-                pb: 2,
-                background:
-                  'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
-                minHeight: '20%',
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            left: 0,
+            width: '15%',
+          }}
+          onClick={active ? onPrevStory : onNextStory}
+        />
 
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'flex-end',
-              }}
-            >
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-end',
-                  mb: -1,
-                }}
-              >
-                <IconButton
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setPlay((v) => !v);
-                  }}
-                >
-                  {play ? (
-                    <Pause
-                      sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
-                    />
-                  ) : (
-                    <PlayArrowRounded
-                      sx={{ color: '#fcfcfc', width: '30px', height: '30px' }}
-                    />
-                  )}
-                </IconButton>
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            right: 0,
+            width: '15%',
+          }}
+          onClick={active ? onNextStory : onPrevStory}
+        />
+      </Card>
+    </Box>
+  );
+};
 
-                <IconButton
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMuted((v) => !v);
-                  }}
-                >
-                  {muted ? (
-                    <VolumeOff
-                      sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
-                    />
-                  ) : (
-                    <VolumeUp
-                      sx={{ color: '#fcfcfc', width: '25px', height: '25px' }}
-                    />
-                  )}
-                </IconButton>
-              </Box>
-            </Box>
-          </>
-        ) : (
+const StoryAudio = ({ active, story, onPrevStory, onNextStory }) => {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(false);
+  const [play, setPlay] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [audioBlob, setAudioBlob] = useState(null);
+  const [currentTime, setCurrentTime] = useState(0);
+  const visualizerRef = useRef(null);
+
+  const onWaiting = () => {
+    setIsBuffering(true);
+  };
+
+  const onPlay = () => {
+    setIsBuffering(false);
+  };
+
+  async function fetchAudioAsBlob(audioUrl) {
+    try {
+      const response = await fetch(audioUrl);
+
+      // Check if the response is OK
+      if (!response.ok) {
+        throw new Error(
+          `Failed to fetch audio: ${response.status} ${response.statusText}`
+        );
+      }
+
+      // Convert the response to a Blob
+      const audioBlob = await response.blob();
+      return audioBlob;
+    } catch (error) {
+      console.error('Error fetching audio:', error);
+      throw error;
+    }
+  }
+
+  const timeUpdate = useCallback(
+    (event) => {
+      setCurrentTime(event.target.currentTime);
+    },
+    [setCurrentTime]
+  );
+
+  useEffect(() => {
+    fetchAudioAsBlob(story.url).then(setAudioBlob);
+  }, [story.url]);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.addEventListener('waiting', onWaiting);
+      videoRef.current.addEventListener('play', onPlay);
+      videoRef.current.addEventListener('playing', onPlay);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        videoRef.current.removeEventListener('waiting', onWaiting);
+        videoRef.current.removeEventListener('play', onPlay);
+        videoRef.current.removeEventListener('playing', onPlay);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (play) {
+      videoRef.current?.play?.();
+    } else {
+      videoRef.current?.pause?.();
+    }
+  }, [play]);
+
+  useEffect(() => {
+    if (!active && play) {
+      videoRef.current?.pause?.();
+      setPlay(false);
+    }
+  }, [active, play]);
+
+  return (
+    <Box
+      sx={{
+        // p: 2,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <Card
+        sx={{
+          position: 'relative',
+          width: '300px',
+          height: '500px',
+          // p: 2,
+          backgroundColor: '#f5dbd0',
+        }}
+      >
+        <Box
+          ref={videoRef}
+          component='audio'
+          playsInline
+          muted={muted}
+          // controls
+          onEnded={() => {
+            setPlay(false);
+          }}
+          onTimeUpdate={timeUpdate}
+          sx={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            // opacity: isBuffering ? 0.5 : 1,
+          }}
+          src={story.url}
+          // type={`video/${story.url.split('.').pop()}`}
+        />
+
+        {audioBlob && (
           <Box
-              sx={{
-                position: 'relative',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                // flexWrap: "wrap",
-                height: '100%',
-                width: '100%',
-                flexDirection: 'column',
-                overflowWrap: 'anywhere',
-                textAlign: "center",
-                backgroundColor: "#f5dbd0"
+            onClick={(e) => {
+              e.stopPropagation();
+              setPlay((v) => !v);
+            }}
+            sx={{
+              width: '100%',
+              height: '100%',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <AudioVisualizer
+              ref={visualizerRef}
+              blob={audioBlob}
+              width={250}
+              height={75}
+              barWidth={2}
+              gap={1}
+              barColor={'#ccc'}
+              barPlayedColor={'#000'}
+              currentTime={currentTime}
+            />
+          </Box>
+        )}
+
+        {play && isBuffering && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(255,255,255,0.5)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        )}
+
+        <Box
+          sx={{
+            top: '50px',
+            position: 'absolute',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            // flexWrap: "wrap",
+            height: '100%',
+            width: '100%',
+            flexDirection: 'column',
+            overflowWrap: 'anywhere',
+            textAlign: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <Box sx={{ py: 4, px: 2, fontSize: '14px' }}>{story.owner}</Box>
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            p: 1,
+            pb: 2,
+            // background: 'linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+            minHeight: '20%',
+
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              mb: -1,
+            }}
+          >
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                setPlay((v) => !v);
               }}
             >
-              <Box component='p' sx={{ px: 2 }}>
-                {story.text}
-              </Box>
-              <Divider sx={{ my: 1, borderColor: '#000', width: '50px' }} />
-              <Box sx={{ px: 2 }}>{story.owner}</Box>
-            </Box>
-        )}
+              {play ? (
+                <Pause sx={{ color: '#000', width: '30px', height: '30px' }} />
+              ) : (
+                <PlayArrowRounded
+                  sx={{ color: '#000', width: '30px', height: '30px' }}
+                />
+              )}
+            </IconButton>
+
+            <IconButton
+              onClick={(e) => {
+                e.stopPropagation();
+                setMuted((v) => !v);
+              }}
+            >
+              {muted ? (
+                <VolumeOff
+                  sx={{ color: '#000', width: '25px', height: '25px' }}
+                />
+              ) : (
+                <VolumeUp
+                  sx={{ color: '#000', width: '25px', height: '25px' }}
+                />
+              )}
+            </IconButton>
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            left: 0,
+            width: '15%',
+          }}
+          onClick={active ? onPrevStory : onNextStory}
+        />
+
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: '80px',
+            right: 0,
+            width: '15%',
+          }}
+          onClick={active ? onNextStory : onPrevStory}
+        />
+      </Card>
+    </Box>
+  );
+};
+
+const StoryText = ({ active, story, onPrevStory, onNextStory }) => {
+  return (
+    <Box
+      sx={{
+        // p: 2,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <Card
+        sx={{
+          position: 'relative',
+          width: '300px',
+          height: '500px',
+          // p: 2,
+        }}
+      >
+        <Box
+          sx={{
+            position: 'relative',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            // flexWrap: "wrap",
+            height: '100%',
+            width: '100%',
+            flexDirection: 'column',
+            overflowWrap: 'anywhere',
+            textAlign: 'center',
+            backgroundColor: '#f5dbd0',
+          }}
+        >
+          <Box component='p' sx={{ px: 2 }}>
+            {`"${story.text}"`}
+          </Box>
+          <Divider sx={{ my: 1, borderColor: '#000', width: '50px' }} />
+          <Box sx={{ py: 4, px: 2, fontSize: '14px' }}>{story.owner}</Box>
+        </Box>
 
         <Box
           sx={{

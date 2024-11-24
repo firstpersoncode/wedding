@@ -511,7 +511,6 @@ export default function Recorder() {
               );
 
               createStory.mutate({
-                duration: totalSeconds,
                 text,
                 path: `${recorded.fileName}.${recorded.fileType}`,
                 file: formData,

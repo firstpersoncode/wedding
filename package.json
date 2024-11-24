@@ -25,6 +25,7 @@
     "midtrans-client": "^1.4.2",
     "next": "14.2.16",
     "react": "^18",
+    "react-audio-visualize": "^1.2.0",
     "react-dom": "^18",
     "react-number-format": "^5.4.2",
     "react-record-webcam": "^1.1.5",

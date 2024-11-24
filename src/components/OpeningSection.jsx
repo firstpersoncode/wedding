@@ -344,7 +344,8 @@ export default function OpeningSection() {
         </Box>
       </Box>
 
-      <audio
+      <Box
+        component="audio"
         muted={muted}
         ref={audioRef}
         id='audio'
